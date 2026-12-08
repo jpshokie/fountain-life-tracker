@@ -49,7 +49,7 @@ const TABS = [
 const WD = D.weekdays;
 const compoundId = (n) => {
   const i = n.toLowerCase();
-  const r = [["frag", "frag-176-191"], ["hgh", "hgh"], ["testosterone", "testosterone"], ["glutathione", "glutathione"], ["nad", "nad+"], ["ipamorelin", "ipamorelin"], ["cjc", "cjc-1295"], ["tb-500", "tb-500"], ["bpc", "bpc-157"], ["retatrutide", "retatrutide"], ["hcg", "hcg"], ["cagrilintide", "cagrilintide"], ["ghk", "ghk-cu"], ["sildenafil", "sildenafil"], ["mounjaro", "mounjaro"], ["tirzepatide", "mounjaro"], ["tadalafil", "tadalafil"], ["finasteride", "finasteride"], ["hormone advantage", "hormone-advantage"], ["proomega", "proomega"], ["omega", "proomega"], ["homocysteine", "homocysteine-supreme"], ["creatine", "creatine"], ["multivitamin", "one-multi"], ["o.n.e", "one-multi"], ["dhea", "dhea"], ["coq", "coq10"]];
+  const r = [["frag", "frag-176-191"], ["hgh", "hgh"], ["testosterone", "testosterone"], ["glutathione", "glutathione"], ["nad", "nad+"], ["ipamorelin", "ipamorelin"], ["cjc", "cjc-1295"], ["tb-500", "tb-500"], ["bpc", "bpc-157"], ["retatrutide", "retatrutide"], ["hcg", "hcg"], ["cagrilintide", "cagrilintide"], ["ghk", "ghk-cu"], ["sildenafil", "sildenafil"], ["mounjaro", "mounjaro"], ["tirzepatide", "mounjaro"], ["tadalafil", "tadalafil"], ["finasteride", "finasteride"], ["hormone advantage", "hormone-advantage"], ["proomega", "proomega"], ["omega", "proomega"], ["homocysteine", "homocysteine-supreme"], ["creatine", "creatine"], ["multivitamin", "one-multi"], ["o.n.e", "one-multi"], ["dhea", "dhea"], ["coq", "coq10"], ["nutrafol", "nutrafol"]];
   for (const [k, v] of r) if (i.includes(k)) return v;
   return null;
 };

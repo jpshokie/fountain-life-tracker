@@ -1,1375 +1,1386 @@
-     1|<cursor_untrusted_data_1337 source="ReadCanvas">
-     2|
-     3|Canvas "Fountain Life Tracker" (https://cursor.com/canvas/store-7e8d150b-b1d9-46e1-858c-cf18ea4fc80a/a0433534-9ffa-4175-b6eb-474ec3b7bb45):
-     4|
-     5|import {
-     6|  Page,
-     7|  Section,
-     8|  Text,
-     9|  Button,
-    10|  Callout,
-    11|  Table,
-    12|  BulletList,
-    13|  Toggle,
-    14|  Fragment,
-    15|  useState,
-    16|  useGrokTheme,
-    17|  type CSSProperties,
-    18|  type MouseEvent,
-    19|  type ReactNode,
-    20|} from "grok/canvas";
-    21|
-    22|// ---------------------------------------------------------------------------
-    23|// REGIMEN DATA — edit this block to update the protocol.
-    24|// Daily orals and weekday injectable bases are composed into each weekday
-    25|// below. Add, remove, or change an item here; per-day extras (NAD+, TRT,
-    26|// CJC-1295, TB-500, Tirzepatide, Retatrutide) are attached on the days they are used.
-    27|// Set `active: false` to pause an item by default (still listed, dimmed, and
-    28|// excluded from adherence, item counts, and streaks). Tirzepatide is paused
-    29|// while Retatrutide is in use. Reloading the page restores these defaults.
-    30|// ---------------------------------------------------------------------------
-    31|
-    32|type Item = { name: string; dosage: string; notes: string; active: boolean };
-    33|type Slot = "Morning" | "Evening";
-    34|type Weekday =
-    35|  | "Monday"
-    36|  | "Tuesday"
-    37|  | "Wednesday"
-    38|  | "Thursday"
-    39|  | "Friday"
-    40|  | "Saturday"
-    41|  | "Sunday";
-    42|type Completions = Record<string, boolean>;
-    43|type Logs = Record<string, Completions>;
-    44|type Compound = {
-    45|  id: string;
-    46|  name: string;
-    47|  description: string;
-    48|  benefits: string[];
-    49|  mechanism: string;
-    50|};
-    51|
-    52|const WEEKDAYS: Weekday[] = [
-    53|  "Monday",
-    54|  "Tuesday",
-    55|  "Wednesday",
-    56|  "Thursday",
-    57|  "Friday",
-    58|  "Saturday",
-    59|  "Sunday",
-    60|];
-    61|
-    62|const DAILY_MORNING_ORALS: Item[] = [
-    63|  { name: "Finasteride", dosage: "5 mg", notes: "1 cap, prostate health", active: true },
-    64|  { name: "Hormone Advantage", dosage: "2 caps", notes: "With food — estrogen metabolism", active: true },
-    65|  { name: "ProOmega 2000", dosage: "2 caps", notes: "With food — omega-3", active: true },
-    66|  { name: "Homocysteine Supreme", dosage: "2 caps", notes: "With food — methylated B vitamins", active: true },
-    67|  { name: "O.N.E. Multivitamin", dosage: "1 cap", notes: "With food", active: true },
-    68|  { name: "Creatine (Thorne)", dosage: "5 g", notes: "1 scoop, anytime", active: true },
-    69|  { name: "DHEA Sulfate", dosage: "25 mg", notes: "1 cap", active: true },
-    70|  { name: "COQ10", dosage: "200 mg", notes: "2 caps", active: true },
-    71|];
-    72|
-    73|const DAILY_EVENING_ORALS: Item[] = [
-    74|  { name: "Tadalafil", dosage: "5 mg", notes: "1 cap, evening — prostate health", active: true },
-    75|];
-    76|
-    77|const WEEKDAY_MORNING_INJECTABLES: Item[] = [
-    78|  { name: "HGH", dosage: "12u (2.0 IU) · Kits4Less", notes: "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.", active: true },
-    79|  {
-    80|    name: "Fragment 176-191",
-    81|    dosage: "15 units (daily)",
-    82|    notes: "Paused for now — can be turned back on. 5 mg vial reconstituted with 2 mL bacteriostatic water — fat loss",
-    83|    active: false,
-    84|  },
-    85|  { name: "Glutathione", dosage: "50u (100 mg) · AgelessRx", notes: "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL, 10 mL vial, no mixing. 50u (0.50 mL) = 100 mg. Mon–Fri AM, alone. Use up the AgelessRx bottles first. Kits4Less 1,500 mg × 10 is frozen reserve (see Reserve stock).", active: true },
-    86|  { name: "BPC-157", dosage: "15 units", notes: "Paused for now — keep for injury. Gut lining, tendon/ligament repair", active: false },
-    87|];
-    88|
-    89|const WEEKDAY_EVENING_INJECTABLES: Item[] = [
-    90|  { name: "Ipamorelin", dosage: "10 units", notes: "Paused for now — keep for injury. Natural GH production and sleep", active: false },
-    91|  { name: "BPC-157", dosage: "15 units", notes: "Paused for now — keep for injury. Gut lining, tendon/ligament repair", active: false },
-    92|];
-    93|
-    94|const NAD: Item = {
-    95|  name: "NAD+",
-    96|  dosage: "40u (0.40 mL) = 80 mg (AgelessRx 200 mg/mL) · AgelessRx",
-    97|  notes: "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL. 40u (0.40 mL) = 80 mg, Mon/Wed/Fri AM, alone, inject slowly. If you want more, 50u (0.50 mL) = 100 mg. Use up the AgelessRx bottles first. Kits4Less NAD+ 1,000 mg × 10 is frozen reserve (see Reserve stock).",
-    98|  active: true,
-    99|};
-   100|const TESTOSTERONE: Item = {
-   101|  name: "Testosterone Cypionate",
-   102|  dosage: "38u (0.38 mL; 76 mg if 200 mg/mL)",
-   103|  notes: "200 mg/mL oil — IM, own syringe. Twice weekly: Sunday or Monday plus Wednesday or Thursday, 3–4 days apart. Listed here on Monday and Thursday mornings.",
-   104|  active: true,
-   105|};
-   106|const CJC: Item = {
-   107|  name: "CJC-1295",
-   108|  dosage: "40 units",
-   109|  notes: "Paused for now — keep for injury. GH/IGF-1 and sleep — mix with Ipamorelin",
-   110|  active: false,
-   111|};
-   112|const TB500: Item = {
-   113|  name: "TB-500",
-   114|  dosage: "50 units",
-   115|  notes: "Paused for now — keep for injury. Injury healing, inflammation, flexibility",
-   116|  active: false,
-   117|};
-   118|const TIRZEPATIDE: Item = {
-   119|  name: "Tirzepatide (Mounjaro)",
-   120|  dosage: "10-15 mg",
-   121|  notes: "Subcutaneous, once weekly — titrate from 10mg to 15mg",
-   122|  active: false,
-   123|};
-   124|const RETATRUTIDE_THU: Item = {
-   125|  name: "Retatrutide",
-   126|  dosage: "14u (4.2 mg) · Kits4Less",
-   127|  notes: "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 60 mg vial = 30 mg/mL. Thursday, with or after dinner: 14u (0.14 mL) = 4.2 mg. Split 20u Sun (6.0 mg) / 14u Thu (4.2 mg). Starting at about 10 mg/week (10.2 mg on 2-unit marks). Own syringe; never with Cagrilintide.",
-   128|  active: true,
-   129|};
-   130|const RETATRUTIDE_SUN: Item = {
-   131|  name: "Retatrutide",
-   132|  dosage: "20u (6.0 mg) · Kits4Less",
-   133|  notes: "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 60 mg vial = 30 mg/mL. Sunday, with or after dinner: 20u (0.20 mL) = 6.0 mg. Split 20u Sun (6.0 mg) / 14u Thu (4.2 mg). Starting at about 10 mg/week (10.2 mg on 2-unit marks). Own syringe; never with Cagrilintide.",
-   134|  active: true,
-   135|};
-   136|
-   137|const HCG: Item = {
-   138|  name: "HCG",
-   139|  dosage: "10u (500 IU) · Kits4Less",
-   140|  notes: "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 10,000 IU vial = 5,000 IU/mL. 500 IU = 10u (0.10 mL). On the Test Cyp days, AM, own syringe. Check estradiol.",
-   141|  active: true,
-   142|};
-   143|const CAGRILINTIDE: Item = {
-   144|  name: "Cagrilintide",
-   145|  dosage: "6u (0.3 mg) · Kits4Less",
-   146|  notes: "Vendor: Kits4Less (in use). Vial size not yet confirmed. 2 mL per 10 mg vial = 5 mg/mL. Tuesday evening, weekly, own syringe (never with Retatrutide). Current step: weeks 1–4 6u = 0.3 mg. Ramp: weeks 5–8 10u = 0.5 mg. Later vials, 1 mL (10 mg/mL): 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg. Don't titrate Cagrilintide and Retatrutide at the same time. Vials last 28 days after mixing.",
-   147|  active: true,
-   148|};
-   149|const GHK_CU: Item = {
-   150|  name: "GHK-Cu",
-   151|  dosage: "6u (1.2 mg) · Kits4Less",
-   152|  notes: "Vendor: Kits4Less (in use). Vial size not yet confirmed; if the vial is under 3 mL, use 2 mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. 2.5 mL per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg, then 10u = 2.0 mg. 30 days on, 30 days off. Own syringe. If it stings, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u.",
-   153|  active: true,
-   154|};
-   155|
-   156|const WEEKLY_SCHEDULE: Record<Weekday, { morning: Item[]; evening: Item[] }> = {
-   157|  Monday: {
-   158|    morning: [...WEEKDAY_MORNING_INJECTABLES, NAD, TESTOSTERONE, HCG, ...DAILY_MORNING_ORALS],
-   159|    evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, TB500, GHK_CU, ...DAILY_EVENING_ORALS],
-   160|  },
-   161|  Tuesday: {
-   162|    morning: [...WEEKDAY_MORNING_INJECTABLES, ...DAILY_MORNING_ORALS],
-   163|    evening: [...WEEKDAY_EVENING_INJECTABLES, CAGRILINTIDE, GHK_CU, ...DAILY_EVENING_ORALS],
-   164|  },
-   165|  Wednesday: {
-   166|    morning: [...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS],
-   167|    evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
-   168|  },
-   169|  Thursday: {
-   170|    morning: [...WEEKDAY_MORNING_INJECTABLES, TESTOSTERONE, HCG, ...DAILY_MORNING_ORALS],
-   171|    evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, RETATRUTIDE_THU, GHK_CU, ...DAILY_EVENING_ORALS],
-   172|  },
-   173|  Friday: {
-   174|    morning: [...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS],
-   175|    evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
-   176|  },
-   177|  Saturday: {
-   178|    morning: [...DAILY_MORNING_ORALS],
-   179|    evening: [GHK_CU, ...DAILY_EVENING_ORALS],
-   180|  },
-   181|  Sunday: {
-   182|    morning: [...DAILY_MORNING_ORALS],
-   183|    evening: [TIRZEPATIDE, RETATRUTIDE_SUN, GHK_CU, ...DAILY_EVENING_ORALS],
-   184|  },
-   185|};
-   186|
-   187|const COMPOUNDS: Record<string, Compound> = {
-   188|  hgh: {
-   189|    id: "hgh",
-   190|    name: "Human Growth Hormone (HGH)",
-   191|    description:
-   192|      "A vital peptide hormone that stimulates growth, cell reproduction, and cell regeneration.",
-   193|    benefits: [
-   194|      "Accelerated muscle recovery",
-   195|      "Fat loss (lipolysis)",
-   196|      "Improved skin elasticity",
-   197|      "Enhanced sleep quality",
-   198|      "Increased bone density",
-   199|    ],
-   200|    mechanism:
-   201|      "Stimulates the liver to produce IGF-1, which drives anabolic and regenerative effects throughout the body.",
-   202|  },
-   203|  "frag-176-191": {
-   204|    id: "frag-176-191",
-   205|    name: "Fragment 176-191",
-   206|    description:
-   207|      "A modified fragment of the HGH molecule isolated for its fat-burning properties without the glycemic side effects of full HGH.",
-   208|    benefits: [
-   209|      "Targeted fat loss",
-   210|      "Inhibits fat formation",
-   211|      "No effect on insulin sensitivity",
-   212|      "Does not increase appetite",
-   213|    ],
-   214|    mechanism:
-   215|      "Directly stimulates lipolysis and inhibits lipogenesis by mimicking the fat-metabolizing portion of the GH molecule.",
-   216|  },
-   217|  testosterone: {
-   218|    id: "testosterone",
-   219|    name: "Testosterone Cypionate",
-   220|    description: "Long-acting injectable testosterone ester used for testosterone replacement therapy.",
-   221|    benefits: [
-   222|      "Increased muscle mass and strength",
-   223|      "Enhanced libido and sexual function",
-   224|      "Improved mood and cognition",
-   225|      "Better energy levels",
-   226|    ],
-   227|    mechanism: "Binds to androgen receptors to promote protein synthesis and androgenic effects.",
-   228|  },
-   229|  glutathione: {
-   230|    id: "glutathione",
-   231|    name: "Glutathione",
-   232|    description: "The body's master antioxidant, crucial for detoxification and immune health.",
-   233|    benefits: [
-   234|      "Liver detoxification",
-   235|      "Reduces oxidative stress",
-   236|      "Brightens skin",
-   237|      "Supports immune function",
-   238|    ],
-   239|    mechanism:
-   240|      "Neutralizes free radicals and reactive oxygen species, and facilitates the excretion of toxins.",
-   241|  },
-   242|  "nad+": {
-   243|    id: "nad+",
-   244|    name: "NAD+",
-   245|    description:
-   246|      "Nicotinamide Adenine Dinucleotide, a coenzyme found in all living cells, essential for energy production.",
-   247|    benefits: [
-   248|      "DNA repair",
-   249|      "Mental clarity and focus",
-   250|      "Cellular energy (ATP)",
-   251|      "Metabolic function",
-   252|    ],
-   253|    mechanism:
-   254|      "Crucial for mitochondrial function and serves as a substrate for sirtuins and PARPs (DNA repair enzymes).",
-   255|  },
-   256|  ipamorelin: {
-   257|    id: "ipamorelin",
-   258|    name: "Ipamorelin",
-   259|    description:
-   260|      "A selective Growth Hormone Secretagogue that stimulates the release of natural growth hormone.",
-   261|    benefits: [
-   262|      "Increases natural GH production",
-   263|      "Improves sleep quality",
-   264|      "No significant rise in cortisol or hunger",
-   265|      "Supports recovery and anti-aging",
-   266|    ],
-   267|    mechanism: "Mimics ghrelin and binds the GHS receptor to pulse the pituitary into releasing GH.",
-   268|  },
-   269|  "cjc-1295": {
-   270|    id: "cjc-1295",
-   271|    name: "CJC-1295",
-   272|    description: "A synthetic GHRH analog that elevates growth hormone and IGF-1.",
-   273|    benefits: ["Elevated GH and IGF-1", "Increased protein synthesis", "Deeper sleep"],
-   274|    mechanism: "Stimulates the pituitary to secrete growth hormone over an extended window.",
-   275|  },
-   276|  "tb-500": {
-   277|    id: "tb-500",
-   278|    name: "TB-500",
-   279|    description:
-   280|      "A synthetic version of Thymosin Beta-4, a naturally occurring peptide involved in healing.",
-   281|    benefits: [
-   282|      "Tendon, ligament, and muscle healing",
-   283|      "Reduces inflammation",
-   284|      "Improves flexibility",
-   285|      "Promotes cell migration",
-   286|    ],
-   287|    mechanism: "Upregulates actin to promote tissue repair and reduce inflammation.",
-   288|  },
-   289|  "bpc-157": {
-   290|    id: "bpc-157",
-   291|    name: "BPC-157",
-   292|    description: "Body Protection Compound-157, a peptide derived from gastric juice known for healing.",
-   293|    benefits: [
-   294|      "Heals gut lining",
-   295|      "Tendon and ligament repair",
-   296|      "Protects organs",
-   297|      "Reduces inflammation",
-   298|    ],
-   299|    mechanism:
-   300|      "Promotes angiogenesis and upregulates growth hormone receptors in tendon fibroblasts.",
-   301|  },
-   302|  retatrutide: {
-   303|    id: "retatrutide",
-   304|    name: "Retatrutide (LY3437943)",
-   305|    description:
-   306|      "A once-weekly triple agonist of GIP, GLP-1, and glucagon receptors. Still investigational (Phase 3, not FDA-approved). Half-life is about 6 days. Take on the same days and time each week; evening is often preferred so gastrointestinal side effects can be slept through. 12 mg/week total equals the top dose studied in trials, which was given once weekly.",
-   307|    benefits: [
-   308|      "Weight and fat loss",
-   309|      "Appetite suppression",
-   310|      "Improved glycemic control",
-   311|      "Liver fat reduction",
-   312|    ],
-   313|    mechanism:
-   314|      "Activates GIP and GLP-1 receptors (satiety, insulin) plus the glucagon receptor (energy expenditure, hepatic fat oxidation).",
-   315|  },
-   316|  mounjaro: {
-   317|    id: "mounjaro",
-   318|    name: "Tirzepatide (Mounjaro)",
-   319|    description:
-   320|      "A dual GIP and GLP-1 receptor agonist used for body recomposition and blood sugar control.",
-   321|    benefits: [
-   322|      "Body recomposition",
-   323|      "Appetite suppression",
-   324|      "Improved insulin sensitivity",
-   325|      "Blood sugar regulation",
-   326|    ],
-   327|    mechanism: "Mimics GLP-1 and GIP to signal satiety to the brain and improve how the body handles sugar.",
-   328|  },
-   329|  tadalafil: {
-   330|    id: "tadalafil",
-   331|    name: "Tadalafil",
-   332|    description: "Long-acting PDE5 inhibitor used here for prostate health.",
-   333|    benefits: ["Prostate health", "Improved urinary flow", "Vascular support"],
-   334|    mechanism: "Inhibits PDE5, relaxing smooth muscle and improving blood flow.",
-   335|  },
-   336|  finasteride: {
-   337|    id: "finasteride",
-   338|    name: "Finasteride",
-   339|    description: "5-alpha-reductase inhibitor used for prostate health.",
-   340|    benefits: ["Reduces prostate size", "Supports urinary symptoms"],
-   341|    mechanism: "Blocks conversion of testosterone to dihydrotestosterone (DHT).",
-   342|  },
-   343|  "hormone-advantage": {
-   344|    id: "hormone-advantage",
-   345|    name: "Hormone Advantage",
-   346|    description: "Supplement supporting healthy estrogen metabolism while on testosterone.",
-   347|    benefits: ["Estrogen metabolism support", "Hormone balance"],
-   348|    mechanism:
-   349|      "Provides DIM and other co-factors that shift estrogen metabolism toward favorable pathways.",
-   350|  },
-   351|  proomega: {
-   352|    id: "proomega",
-   353|    name: "ProOmega 2000",
-   354|    description: "High-potency fish oil providing concentrated EPA and DHA.",
-   355|    benefits: ["Cardiovascular support", "Anti-inflammatory", "Brain and joint health"],
-   356|    mechanism: "Supplies long-chain omega-3 fatty acids that modulate inflammatory pathways.",
-   357|  },
-   358|  "homocysteine-supreme": {
-   359|    id: "homocysteine-supreme",
-   360|    name: "Homocysteine Supreme",
-   361|    description: "Methylated B-vitamin complex targeting healthy homocysteine levels.",
-   362|    benefits: ["Supports methylation", "Cardiovascular health", "Cognitive support"],
-   363|    mechanism: "Delivers active forms of B6, B12, and folate that drive homocysteine remethylation.",
-   364|  },
-   365|  creatine: {
-   366|    id: "creatine",
-   367|    name: "Creatine (Thorne)",
-   368|    description: "Creatine monohydrate, the most studied performance supplement.",
-   369|    benefits: ["Strength and power output", "Lean muscle support", "Cognitive support"],
-   370|    mechanism:
-   371|      "Saturates muscle phosphocreatine stores, accelerating ATP regeneration during high-intensity work.",
-   372|  },
-   373|  "one-multi": {
-   374|    id: "one-multi",
-   375|    name: "O.N.E. Multivitamin",
-   376|    description: "Once-daily multivitamin replacing 10x Optimize.",
-   377|    benefits: ["Daily micronutrient coverage", "Methylated B vitamins", "Antioxidant support"],
-   378|    mechanism: "Comprehensive vitamin and mineral blend in bioavailable forms.",
-   379|  },
-   380|  dhea: {
-   381|    id: "dhea",
-   382|    name: "DHEA Sulfate",
-   383|    description: "Adrenal-derived hormone precursor supporting hormonal balance.",
-   384|    benefits: ["Hormone precursor support", "Energy and mood"],
-   385|    mechanism: "Serves as a precursor for both androgens and estrogens in target tissues.",
-   386|  },
-   387|  hcg: {
-   388|    id: "hcg",
-   389|    name: "HCG (Human Chorionic Gonadotropin)",
-   390|    description:
-   391|      "A hormone that mimics LH and signals the testes to keep producing testosterone and sperm. Often paired with testosterone to limit testicular shrinkage and preserve fertility. Mixing: 2 mL BAC per 10,000 IU vial = 5,000 IU/mL, so 500 IU = 10u (0.10 mL). Taken on the Test Cyp days in the morning, in its own syringe. HCG may raise estradiol, so check estradiol labs.",
-   392|    benefits: [
-   393|      "Supports natural testosterone production in the testes",
-   394|      "Helps preserve fertility and testicular size on TRT",
-   395|    ],
-   396|    mechanism: "Binds LH receptors on testicular Leydig cells, stimulating intratesticular testosterone.",
-   397|  },
-   398|  cagrilintide: {
-   399|    id: "cagrilintide",
-   400|    name: "Cagrilintide",
-   401|    description:
-   402|      "A long-acting amylin analogue, injected once weekly, that increases fullness and reduces appetite. Mixing: 2 mL BAC per 10 mg vial = 5 mg/mL, Tuesday evening, own syringe, never with Retatrutide. Ramp, rounded to 2-unit marks: weeks 1–4 6u = 0.3 mg; weeks 5–8 10u = 0.5 mg; later vials mixed with 1 mL (10 mg/mL): 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg. Do not titrate Cagrilintide and Retatrutide at the same time, because both cause GI side effects. Mixed vials last 28 days.",
-   403|    benefits: ["Appetite and portion control", "Added weight loss when combined with GLP-1-type drugs in trials"],
-   404|    mechanism: "Activates amylin receptors in the brain to slow gastric emptying and increase satiety.",
-   405|  },
-   406|  "ghk-cu": {
-   407|    id: "ghk-cu",
-   408|    name: "GHK-Cu (Copper Peptide)",
-   409|    description:
-   410|      "A copper-binding tripeptide studied for skin, wound healing and tissue remodeling. Subcutaneous dosing of about 1–2 mg daily is clinic convention, not trial data. Mixing: 2.5 mL BAC per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg; then 10u = 2.0 mg. Cycle 30 days on, 30 days off. Own syringe. It often stings; if so, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u. Inject slowly, at room temperature, and rotate sites.",
-   411|    benefits: ["Skin quality and collagen support", "Wound healing and tissue repair"],
-   412|    mechanism: "Delivers copper and modulates genes involved in collagen production and tissue remodeling.",
-   413|  },
-   414|  sildenafil: {
-   415|    id: "sildenafil",
-   416|    name: "Sildenafil (Viagra) 100 mg",
-   417|    description:
-   418|      "An oral PDE5 inhibitor taken as needed, not on a schedule. Max 1 dose per 24 hours. Do not take it alongside daily Tadalafil without the prescriber's OK, and never with nitrates.",
-   419|    benefits: ["Supports erectile function when sexually stimulated"],
-   420|    mechanism: "Inhibits PDE5, increasing blood flow to erectile tissue.",
-   421|  },
-   422|  coq10: {
-   423|    id: "coq10",
-   424|    name: "CoQ10",
-   425|    description: "Ubiquinone, a mitochondrial coenzyme essential for cellular energy production.",
-   426|    benefits: ["Mitochondrial energy", "Cardiovascular support", "Antioxidant"],
-   427|    mechanism:
-   428|      "Shuttles electrons in the mitochondrial electron transport chain and quenches free radicals.",
-   429|  },
-   430|};
-   431|
-   432|const RECONSTITUTION: { item: string; instruction: string }[] = [
-   433|  { item: "HGH Titan (~33.6 IU Vial) · Kits4Less", instruction: "Confirmed 3 mL vial. Add 2.0mL BAC → 16.8 IU/mL → 2 IU = 12u (0.12mL). If cloudy, add 1mL and use 18u." },
-   434|  { item: "Glutathione · AgelessRx (in use)", instruction: "Premixed 200 mg/mL, 10 mL vial. No mixing. 50u (0.50mL) = 100 mg." },
-   435|  { item: "NAD+ · AgelessRx (in use)", instruction: "AgelessRx 200 mg/mL. No mixing. 40u (0.40mL) = 80 mg, Mon/Wed/Fri. If you want more, 50u (0.50mL) = 100 mg. Inject slowly." },
-   436|  { item: "Retatrutide (60mg Vial) · Kits4Less", instruction: "Confirmed 3 mL vial. Add 2mL BAC → 30 mg/mL → Sun 20u (0.20mL) = 6.0 mg, Thu 14u (0.14mL) = 4.2 mg. Starting at about 10 mg/week (10.2 mg on 2-unit marks)." },
-   437|  { item: "HCG (10,000 IU Vial) · Kits4Less", instruction: "Confirmed 3 mL vial. Add 2mL BAC → 5,000 IU/mL → 500 IU = 10u (0.10mL)" },
-   438|  { item: "Cagrilintide (10mg Vial) · Kits4Less", instruction: "Vial size not yet confirmed. Add 2mL BAC → 5 mg/mL → Weeks 1–4: 6u = 0.3 mg; weeks 5–8: 10u = 0.5 mg. Later vials 1mL (10 mg/mL): 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg." },
-   439|  { item: "GHK-Cu (50mg Vial) · Kits4Less", instruction: "Vial size not yet confirmed. Add 2.5mL BAC → 20 mg/mL → Days 1–14: 6u = 1.2 mg; then 10u = 2.0 mg. If the vial is under 3 mL, use 2mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. If it stings, use 5mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u." },
-   440|  { item: "Testosterone Cypionate (oil, 200 mg/mL)", instruction: "No mixing. 0.38mL = 38u per shot, twice weekly, own syringe, IM." },
-   441|  { item: "Frag 176-191 (2mg)", instruction: "Add 2.0mL water → 10u = 100mcg" },
-   442|  { item: "Ipamorelin (10mg)", instruction: "Add 3.0mL water → 10u ≈ 333mcg" },
-   443|  { item: "CJC-1295 DAC (5mg)", instruction: "Add 2.5mL water → 40u = 0.8mg" },
-   444|  { item: "BPC-157 (5mg Vial)", instruction: "Add 1.0mL water → 10u = 500mcg" },
-   445|  { item: "TB-500 (10mg Vial)", instruction: "Add 1.0mL water → 10u = 1mg" },
-   446|];
-   447|
-   448|const ADMINISTRATION_NOTES = [
-   449|  "Morning, fasted on waking, Mon–Fri: HGH 12u (2.0 IU, Kits4Less); Glutathione 50u (100 mg, AgelessRx); NAD+ 40u (0.40 mL) = 80 mg (AgelessRx 200 mg/mL) (Mon/Wed/Fri); Test Cyp 38u (0.38 mL) and HCG 10u (500 IU) (Mon/Thu). Each in its own syringe. Wait 30–60 minutes before eating.",
-   450|  "Evening, with or after dinner: Retatrutide Sun 20u (6.0 mg), Thu 14u (4.2 mg). Bedtime, 2–3 hours after food: GHK-Cu nightly (6u = 1.2 mg for days 1–14, then 10u = 2.0 mg; 30 days on, 30 days off); Cagrilintide Tuesday (current step 6u = 0.3 mg).",
-   451|  "Test Cyp: 0.38 mL (38u) twice weekly, Sunday or Monday plus Wednesday or Thursday, 3–4 days apart. Kept on Monday and Thursday in this tracker. HCG goes on the same days, in its own syringe.",
-   452|  "Syringe rules: never blend HGH, glutathione, NAD+, HCG, Test Cyp, GHK-Cu, Retatrutide or Cagrilintide with anything. Test Cyp is an oil and is always alone. Rotate sites around the abdomen, thighs and flanks, about 2 inches apart. U-100 syringes: 100u = 1 mL.",
-   453|  "Cagrilintide ramp: weeks 1–4 6u (0.3 mg); weeks 5–8 10u (0.5 mg); later vials at 1 mL: 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg. Don't titrate Cagrilintide and Retatrutide at the same time; hold a step if nauseous. Mixed vials last 28 days.",
-   454|  "Sildenafil 100 mg (as needed, not a scheduled daily item): max 1 dose per 24 hours. Not alongside daily Tadalafil without the prescriber's OK. No nitrates.",
-   455|  "Paused for now (kept so they can be turned back on): Fragment 176-191, BPC-157 (AM and PM), TB-500, Ipamorelin, CJC-1295. Tirzepatide stays paused.",
-   456|  "Retatrutide: 20u (6.0 mg) Sunday and 14u (4.2 mg) Thursday, with or after dinner. Starting at about 10 mg/week (10.2 mg on 2-unit marks).",
-   457|  "Rounding: doses are rounded up to the 2-unit marks of 1 mL U-100 syringes (100u = 1 mL). The mg shown is what the rounded draw actually delivers.",
-   458|];
-   459|
-   460|const WEEKLY_VIAL_USAGE: [string, string][] = [
-   461|  ["HGH Titan (~33.6 IU)", "~3.4 wks/vial (10 IU/wk); kit of 10 ~34 wks"],
-   462|  ["Glutathione · AgelessRx (10 mL, 200 mg/mL)", "20 doses = 4 wks/vial (2,000 mg per vial, 100 mg Mon–Fri); almost 2 bottles on hand"],
-   463|  ["NAD+ · AgelessRx (10 mL, 200 mg/mL)", "25 doses = ~8 wks/vial (2,000 mg per vial, 80 mg Mon/Wed/Fri); almost 2 bottles on hand"],
-   464|  ["Retatrutide (60 mg)", "~5.9 wks/vial by amount (10.2 mg/wk), but the 28-day use window applies, so each vial is used for about 4 weeks"],
-   465|  ["HCG (10,000 IU)", "~10 wks/vial at 1,000 IU/wk, limited by 30–60 day use window"],
-   466|  ["Cagrilintide (10 mg)", "28-day window after mixing: ~4 weekly shots per vial"],
-   467|  ["GHK-Cu (50 mg)", "~1 vial per 30-day cycle"],
-   468|  ["Paused: BPC-157, TB-500, Ipamorelin, CJC-1295, Frag 176-191", "not in use"],
-   469|];
-   470|
-   471|const RESERVE_STOCK = [
-   472|  "Kits4Less NAD+ 1,000 mg × 10 and Glutathione 1,500 mg × 10: kept as reserve. Use the AgelessRx bottles first.",
-   473|  "Storage: all unmixed Kits4Less powder is stored frozen on arrival. Thaw to room temperature before adding BAC. Reconstitute one vial at a time.",
-   474|  "When starting the reserve, confirm the vial size.",
-   475|  "Kits4Less NAD+ planned mix: 4 mL (250 mg/mL, 40u = 100 mg), or 3 mL (333 mg/mL, 30u = 100 mg) if it is a 3 mL vial.",
-   476|  "Kits4Less Glutathione planned mix: 5 mL (300 mg/mL, 34u = 102 mg) if the vial holds it; otherwise transfer to a larger sterile vial.",
-   477|];
-   478|
-   479|const FUTURE_PROTOCOL = [
-   480|  "HGH → 18u (3 IU)",
-   481|  "Frag → 75u (750mcg)",
-   482|  "Ipamorelin → 15u + Full CJC Vial",
-   483|  "TB-500 → 60u (after 6 weeks)",
-   484|];
-   485|
-   486|function defaultActiveMap(): Record<string, boolean> {
-   487|  const map: Record<string, boolean> = {};
-   488|  for (const day of WEEKDAYS) {
-   489|    const slots = WEEKLY_SCHEDULE[day];
-   490|    for (const item of [...slots.morning, ...slots.evening]) {
-   491|      if (item.active === false) map[item.name] = false;
-   492|      else if (!(item.name in map)) map[item.name] = true;
-   493|    }
-   494|  }
-   495|  return map;
-   496|}
-   497|
-   498|function scheduleLabel(name: string): string {
-   499|  const am = WEEKDAYS.filter((day) =>
-   500|    WEEKLY_SCHEDULE[day].morning.some((item) => item.name === name),
-   501|  );
-   502|  const pm = WEEKDAYS.filter((day) =>
-   503|    WEEKLY_SCHEDULE[day].evening.some((item) => item.name === name),
-   504|  );
-   505|  const fmt = (days: Weekday[], slot: string): string => {
-   506|    if (days.length === 7) return `Every ${slot}`;
-   507|    const weekdayOnly =
-   508|      days.length === 5 && days.every((day, index) => day === WEEKDAYS[index]);
-   509|    if (weekdayOnly) return `Mon–Fri ${slot}`;
-   510|    return `${days.map((day) => day.slice(0, 3)).join(", ")} ${slot}`;
-   511|  };
-   512|  const bits: string[] = [];
-   513|  if (am.length > 0) bits.push(fmt(am, "morning"));
-   514|  if (pm.length > 0) bits.push(fmt(pm, "evening"));
-   515|  return bits.join("; ");
-   516|}
-   517|
-   518|const PROTOCOL_ITEMS: { name: string; schedule: string }[] = (() => {
-   519|  const seen: string[] = [];
-   520|  for (const day of WEEKDAYS) {
-   521|    for (const item of [...WEEKLY_SCHEDULE[day].morning, ...WEEKLY_SCHEDULE[day].evening]) {
-   522|      if (!seen.includes(item.name)) seen.push(item.name);
-   523|    }
-   524|  }
-   525|  return seen.map((name) => ({ name, schedule: scheduleLabel(name) }));
-   526|})();
-   527|
-   528|// 19 historical check-off days imported from the live tracker (May 25–Sep 15, 2026).
-   529|const HISTORICAL_LOGS: Logs = {
-   530|  "2026-05-25": {
-   531|    "Morning_HGH": true,
-   532|    "Morning_NAD+": true,
-   533|    "Morning_BPC-157": true,
-   534|    "Morning_Finasteride": true,
-   535|    "Morning_Glutathione": true,
-   536|    "Morning_ProOmega 2000": true,
-   537|    "Morning_Fragment 176-191": true,
-   538|    "Morning_Hormone Advantage": true,
-   539|    "Morning_O.N.E. Multivitamin": true,
-   540|    "Morning_Homocysteine Supreme": true,
-   541|    "Morning_Testosterone Cypionate": true,
-   542|  },
-   543|  "2026-07-03": {
-   544|    "Morning_NAD+": true,
-   545|    "Morning_BPC-157": true,
-   546|    "Evening_Tadalafil": true,
-   547|    "Evening_Ipamorelin": true,
-   548|    "Morning_Finasteride": true,
-   549|    "Morning_Glutathione": true,
-   550|    "Morning_DHEA Sulfate": true,
-   551|    "Morning_ProOmega 2000": true,
-   552|    "Morning_Creatine (Thorne)": true,
-   553|    "Morning_Hormone Advantage": true,
-   554|    "Morning_O.N.E. Multivitamin": true,
-   555|    "Morning_Homocysteine Supreme": true,
-   556|  },
-   557|  "2026-07-05": {
-   558|    "Morning_Finasteride": true,
-   559|    "Morning_ProOmega 2000": true,
-   560|    "Morning_Hormone Advantage": true,
-   561|    "Morning_Homocysteine Supreme": true,
-   562|  },
-   563|  "2026-07-08": {
-   564|    "Morning_NAD+": true,
-   565|    "Morning_BPC-157": true,
-   566|    "Morning_Finasteride": true,
-   567|    "Morning_Glutathione": true,
-   568|    "Morning_ProOmega 2000": true,
-   569|    "Morning_Creatine (Thorne)": true,
-   570|    "Morning_Hormone Advantage": true,
-   571|    "Morning_O.N.E. Multivitamin": true,
-   572|    "Morning_Homocysteine Supreme": true,
-   573|  },
-   574|  "2026-08-01": {
-   575|    "Morning_Finasteride": true,
-   576|    "Morning_ProOmega 2000": true,
-   577|    "Morning_Creatine (Thorne)": true,
-   578|    "Morning_Hormone Advantage": true,
-   579|    "Morning_Homocysteine Supreme": true,
-   580|  },
-   581|  "2026-08-03": {
-   582|    "Morning_NAD+": true,
-   583|    "Morning_COQ10": true,
-   584|    "Evening_TB-500": true,
-   585|    "Evening_BPC-157": true,
-   586|    "Morning_BPC-157": true,
-   587|    "Evening_Tadalafil": true,
-   588|    "Evening_Ipamorelin": true,
-   589|    "Morning_Finasteride": true,
-   590|    "Morning_Glutathione": true,
-   591|    "Morning_DHEA Sulfate": true,
-   592|    "Morning_ProOmega 2000": true,
-   593|    "Morning_Hormone Advantage": false,
-   594|    "Morning_Homocysteine Supreme": true,
-   595|    "Morning_Testosterone Cypionate": true,
-   596|  },
-   597|  "2026-08-06": {
-   598|    "Evening_BPC-157": true,
-   599|    "Morning_BPC-157": false,
-   600|    "Evening_CJC-1295": true,
-   601|    "Evening_Ipamorelin": true,
-   602|    "Morning_Finasteride": true,
-   603|    "Morning_Glutathione": true,
-   604|    "Morning_DHEA Sulfate": true,
-   605|    "Morning_ProOmega 2000": true,
-   606|    "Morning_Hormone Advantage": true,
-   607|    "Morning_Homocysteine Supreme": true,
-   608|  },
-   609|  "2026-08-07": {
-   610|    "Morning_NAD+": true,
-   611|    "Morning_COQ10": true,
-   612|    "Evening_BPC-157": true,
-   613|    "Morning_BPC-157": true,
-   614|    "Morning_Finasteride": true,
-   615|    "Morning_Glutathione": true,
-   616|    "Morning_DHEA Sulfate": true,
-   617|    "Morning_ProOmega 2000": true,
-   618|    "Morning_Hormone Advantage": true,
-   619|    "Morning_Homocysteine Supreme": true,
-   620|  },
-   621|  "2026-08-09": {
-   622|    "Evening_Tadalafil": true,
-   623|    "Morning_Finasteride": true,
-   624|    "Morning_DHEA Sulfate": true,
-   625|    "Morning_ProOmega 2000": true,
-   626|    "Morning_Hormone Advantage": true,
-   627|    "Morning_O.N.E. Multivitamin": true,
-   628|    "Morning_Homocysteine Supreme": true,
-   629|  },
-   630|  "2026-08-10": {
-   631|    "Evening_TB-500": true,
-   632|    "Evening_BPC-157": true,
-   633|    "Evening_CJC-1295": true,
-   634|    "Evening_Ipamorelin": true,
-   635|  },
-   636|  "2026-08-12": {
-   637|    "Morning_NAD+": true,
-   638|    "Evening_BPC-157": true,
-   639|    "Morning_BPC-157": true,
-   640|    "Evening_Tadalafil": true,
-   641|    "Evening_Ipamorelin": true,
-   642|    "Morning_Finasteride": true,
-   643|    "Morning_Glutathione": true,
-   644|    "Morning_DHEA Sulfate": true,
-   645|    "Morning_ProOmega 2000": true,
-   646|    "Morning_Creatine (Thorne)": true,
-   647|    "Morning_Hormone Advantage": true,
-   648|    "Morning_O.N.E. Multivitamin": true,
-   649|    "Morning_Homocysteine Supreme": true,
-   650|  },
-   651|  "2026-08-13": {
-   652|    "Morning_COQ10": true,
-   653|    "Evening_BPC-157": true,
-   654|    "Morning_BPC-157": true,
-   655|    "Evening_Tadalafil": true,
-   656|    "Evening_Ipamorelin": true,
-   657|    "Morning_Finasteride": true,
-   658|    "Morning_Glutathione": true,
-   659|    "Morning_DHEA Sulfate": true,
-   660|    "Morning_ProOmega 2000": true,
-   661|    "Morning_Hormone Advantage": true,
-   662|    "Morning_O.N.E. Multivitamin": true,
-   663|    "Morning_Homocysteine Supreme": true,
-   664|    "Morning_Testosterone Cypionate": true,
-   665|  },
-   666|  "2026-08-17": {
-   667|    "Morning_HGH": true,
-   668|    "Morning_NAD+": true,
-   669|    "Morning_COQ10": true,
-   670|    "Evening_TB-500": true,
-   671|    "Evening_BPC-157": true,
-   672|    "Morning_BPC-157": true,
-   673|    "Evening_CJC-1295": true,
-   674|    "Evening_Tadalafil": true,
-   675|    "Evening_Ipamorelin": true,
-   676|    "Morning_Finasteride": true,
-   677|    "Morning_Glutathione": true,
-   678|    "Morning_DHEA Sulfate": true,
-   679|    "Morning_ProOmega 2000": true,
-   680|    "Morning_Fragment 176-191": true,
-   681|    "Morning_Creatine (Thorne)": true,
-   682|    "Morning_Hormone Advantage": true,
-   683|    "Morning_O.N.E. Multivitamin": true,
-   684|    "Morning_Homocysteine Supreme": true,
-   685|    "Morning_Testosterone Cypionate": true,
-   686|  },
-   687|  "2026-08-19": {
-   688|    "Morning_NAD+": true,
-   689|    "Morning_COQ10": true,
-   690|    "Evening_BPC-157": true,
-   691|    "Morning_BPC-157": false,
-   692|    "Evening_Tadalafil": true,
-   693|    "Evening_Ipamorelin": true,
-   694|    "Morning_Finasteride": true,
-   695|    "Morning_Glutathione": true,
-   696|    "Morning_DHEA Sulfate": true,
-   697|    "Morning_ProOmega 2000": true,
-   698|    "Morning_Hormone Advantage": true,
-   699|    "Morning_O.N.E. Multivitamin": true,
-   700|    "Morning_Homocysteine Supreme": true,
-   701|  },
-   702|  "2026-08-21": {
-   703|    "Morning_NAD+": true,
-   704|    "Morning_COQ10": true,
-   705|    "Evening_Tadalafil": true,
-   706|    "Morning_Finasteride": true,
-   707|    "Morning_Glutathione": true,
-   708|    "Morning_DHEA Sulfate": true,
-   709|    "Morning_ProOmega 2000": true,
-   710|    "Morning_Creatine (Thorne)": true,
-   711|    "Morning_Hormone Advantage": true,
-   712|    "Morning_O.N.E. Multivitamin": true,
-   713|    "Morning_Homocysteine Supreme": true,
-   714|  },
-   715|  "2026-08-22": {
-   716|    "Morning_Finasteride": true,
-   717|    "Morning_ProOmega 2000": true,
-   718|    "Morning_Creatine (Thorne)": true,
-   719|    "Morning_Hormone Advantage": true,
-   720|    "Morning_O.N.E. Multivitamin": true,
-   721|    "Morning_Homocysteine Supreme": true,
-   722|  },
-   723|  "2026-08-24": {
-   724|    "Morning_HGH": true,
-   725|    "Morning_NAD+": true,
-   726|    "Morning_COQ10": true,
-   727|    "Evening_TB-500": true,
-   728|    "Evening_CJC-1295": true,
-   729|    "Evening_Tadalafil": true,
-   730|    "Evening_Ipamorelin": false,
-   731|    "Morning_Finasteride": true,
-   732|    "Morning_Glutathione": true,
-   733|    "Morning_DHEA Sulfate": true,
-   734|    "Morning_ProOmega 2000": true,
-   735|    "Morning_Fragment 176-191": true,
-   736|    "Morning_Creatine (Thorne)": true,
-   737|    "Morning_Hormone Advantage": true,
-   738|    "Morning_O.N.E. Multivitamin": true,
-   739|    "Morning_Homocysteine Supreme": true,
-   740|    "Morning_Testosterone Cypionate": true,
-   741|  },
-   742|  "2026-09-10": {
-   743|    "Morning_Finasteride": true,
-   744|    "Morning_Glutathione": true,
-   745|    "Morning_ProOmega 2000": true,
-   746|    "Morning_Hormone Advantage": true,
-   747|    "Morning_O.N.E. Multivitamin": true,
-   748|    "Morning_Homocysteine Supreme": true,
-   749|    "Morning_Testosterone Cypionate": true,
-   750|  },
-   751|  "2026-09-15": {
-   752|    "Morning_Finasteride": true,
-   753|    "Morning_Glutathione": true,
-   754|    "Morning_DHEA Sulfate": true,
-   755|    "Morning_ProOmega 2000": true,
-   756|    "Morning_Creatine (Thorne)": true,
-   757|    "Morning_Hormone Advantage": true,
-   758|    "Morning_O.N.E. Multivitamin": true,
-   759|    "Morning_Homocysteine Supreme": true,
-   760|  },
-   761|};
-   762|
-   763|function compoundIdFor(name: string): string | undefined {
-   764|  const i = name.toLowerCase();
-   765|  if (i.includes("frag")) return "frag-176-191";
-   766|  if (i.includes("hgh")) return "hgh";
-   767|  if (i.includes("testosterone")) return "testosterone";
-   768|  if (i.includes("glutathione")) return "glutathione";
-   769|  if (i.includes("nad")) return "nad+";
-   770|  if (i.includes("ipamorelin")) return "ipamorelin";
-   771|  if (i.includes("cjc")) return "cjc-1295";
-   772|  if (i.includes("tb-500")) return "tb-500";
-   773|  if (i.includes("bpc")) return "bpc-157";
-   774|  if (i.includes("retatrutide")) return "retatrutide";
-   775|  if (i.includes("hcg")) return "hcg";
-   776|  if (i.includes("cagrilintide")) return "cagrilintide";
-   777|  if (i.includes("ghk")) return "ghk-cu";
-   778|  if (i.includes("sildenafil")) return "sildenafil";
-   779|  if (i.includes("mounjaro") || i.includes("tirzepatide")) return "mounjaro";
-   780|  if (i.includes("tadalafil")) return "tadalafil";
-   781|  if (i.includes("finasteride")) return "finasteride";
-   782|  if (i.includes("hormone advantage")) return "hormone-advantage";
-   783|  if (i.includes("proomega") || i.includes("omega")) return "proomega";
-   784|  if (i.includes("homocysteine")) return "homocysteine-supreme";
-   785|  if (i.includes("creatine")) return "creatine";
-   786|  if (i.includes("multivitamin") || i.includes("o.n.e")) return "one-multi";
-   787|  if (i.includes("dhea")) return "dhea";
-   788|  if (i.includes("coq")) return "coq10";
-   789|  return undefined;
-   790|}
-   791|
-   792|function logKey(slot: Slot, name: string): string {
-   793|  return `${slot}_${name}`;
-   794|}
-   795|
-   796|function weekdayOf(date: Date): Weekday {
-   797|  const d = date.getDay();
-   798|  return WEEKDAYS[d === 0 ? 6 : d - 1];
-   799|}
-   800|
-   801|function isoDate(date: Date): string {
-   802|  const y = date.getFullYear();
-   803|  const m = String(date.getMonth() + 1).padStart(2, "0");
-   804|  const d = String(date.getDate()).padStart(2, "0");
-   805|  return `${y}-${m}-${d}`;
-   806|}
-   807|
-   808|function startOfDay(date: Date): Date {
-   809|  const next = new Date(date);
-   810|  next.setHours(0, 0, 0, 0);
-   811|  return next;
-   812|}
-   813|
-   814|function shiftDate(date: Date, days: number): Date {
-   815|  const next = new Date(date);
-   816|  next.setDate(next.getDate() + days);
-   817|  return next;
-   818|}
-   819|
-   820|function protocolDateLabel(date: Date): string {
-   821|  const y = date.getFullYear();
-   822|  const m = String(date.getMonth() + 1).padStart(2, "0");
-   823|  const d = String(date.getDate()).padStart(2, "0");
-   824|  return `${y}.${m}.${d}`;
-   825|}
-   826|
-   827|function shortMonthDay(date: Date): string {
-   828|  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
-   829|  return `${months[date.getMonth()]} ${date.getDate()}`;
-   830|}
-   831|
-   832|function isScheduled(date: Date, slot: Slot, name: string): boolean {
-   833|  const day = WEEKLY_SCHEDULE[weekdayOf(date)];
-   834|  const items = slot === "Morning" ? day.morning : day.evening;
-   835|  return items.some((item) => item.name === name);
-   836|}
-   837|
-   838|function streakFor(
-   839|  logs: Logs,
-   840|  selected: Date,
-   841|  slot: Slot,
-   842|  name: string,
-   843|  active: boolean,
-   844|): number {
-   845|  const key = logKey(slot, name);
-   846|  let cursor = startOfDay(selected);
-   847|  if (!active) {
-   848|    let found = false;
-   849|    for (let i = 0; i < 365; i++) {
-   850|      if (!isScheduled(cursor, slot, name)) {
-   851|        cursor = shiftDate(cursor, -1);
-   852|        continue;
-   853|      }
-   854|      if (logs[isoDate(cursor)]?.[key]) {
-   855|        found = true;
-   856|        break;
-   857|      }
-   858|      cursor = shiftDate(cursor, -1);
-   859|    }
-   860|    if (!found) return 0;
-   861|  }
-   862|  let count = 0;
-   863|  for (let i = 0; i < 365; i++) {
-   864|    if (!isScheduled(cursor, slot, name)) {
-   865|      cursor = shiftDate(cursor, -1);
-   866|      continue;
-   867|    }
-   868|    if (logs[isoDate(cursor)]?.[key]) {
-   869|      count += 1;
-   870|      cursor = shiftDate(cursor, -1);
-   871|    } else {
-   872|      break;
-   873|    }
-   874|  }
-   875|  return count;
-   876|}
-   877|
-   878|function ItemCard(props: {
-   879|  item: Item;
-   880|  index: number;
-   881|  slot: Slot;
-   882|  completed: boolean;
-   883|  streak: number;
-   884|  active: boolean;
-   885|  onToggle: () => void;
-   886|  onToggleActive: () => void;
-   887|  onIntel: () => void;
-   888|}): ReactNode {
-   889|  const theme = useGrokTheme();
-   890|  const { item, index, slot, completed, streak, active, onToggle, onToggleActive, onIntel } = props;
-   891|  const accent = slot === "Morning" ? theme.dataviz.categorical[0] : theme.dataviz.categorical[1];
-   892|  const hasIntel = Boolean(compoundIdFor(item.name));
-   893|
-   894|  const card: CSSProperties = {
-   895|    position: "relative",
-   896|    display: "flex",
-   897|    alignItems: "flex-start",
-   898|    gap: 12,
-   899|    padding: "14px 16px",
-   900|    marginBottom: 8,
-   901|    background: !active
-   902|      ? theme.bg.subtle
-   903|      : completed
-   904|        ? theme.fill.successSubtle
-   905|        : theme.bg.elevated,
-   906|    border: `1px solid ${theme.border.default}`,
-   907|    borderLeft: `4px solid ${active ? accent : theme.border.strong}`,
-   908|    borderRadius: theme.radius.md,
-   909|    cursor: hasIntel ? "pointer" : "default",
-   910|    opacity: active ? 1 : 0.55,
-   911|  };
-   912|
-   913|  const check: CSSProperties = {
-   914|    flexShrink: 0,
-   915|    width: 32,
-   916|    height: 32,
-   917|    borderRadius: theme.radius.full,
-   918|    border: `1px solid ${completed && active ? theme.text.success : theme.border.strong}`,
-   919|    background: completed && active ? theme.fill.successSubtle : theme.bg.base,
-   920|    color: completed && active ? theme.text.success : theme.text.tertiary,
-   921|    display: "flex",
-   922|    alignItems: "center",
-   923|    justifyContent: "center",
-   924|    fontFamily: theme.font.mono,
-   925|    fontSize: 14,
-   926|    fontWeight: theme.weight.semibold,
-   927|    cursor: active ? "pointer" : "default",
-   928|  };
-   929|
-   930|  const onCheck = (e: MouseEvent<HTMLButtonElement>) => {
-   931|    e.preventDefault();
-   932|    e.stopPropagation();
-   933|    if (active) onToggle();
-   934|  };
-   935|
-   936|  const onPause = (e: MouseEvent<HTMLButtonElement>) => {
-   937|    e.preventDefault();
-   938|    e.stopPropagation();
-   939|    onToggleActive();
-   940|  };
-   941|
-   942|  return (
-   943|    <div style={card} onClick={hasIntel ? onIntel : undefined}>
-   944|      <button
-   945|        type="button"
-   946|        aria-label={active ? `Toggle ${item.name}` : `${item.name} is paused`}
-   947|        onClick={onCheck}
-   948|        style={check}
-   949|        disabled={!active}
-   950|      >
-   951|        {completed && active ? "✓" : ""}
-   952|      </button>
-   953|      <div style={{ flex: 1, minWidth: 0 }}>
-   954|        <div
-   955|          style={{
-   956|            display: "flex",
-   957|            flexWrap: "wrap",
-   958|            alignItems: "center",
-   959|            gap: 8,
-   960|            justifyContent: "space-between",
-   961|          }}
-   962|        >
-   963|          <div
-   964|            style={{
-   965|              ...theme.font.body1,
-   966|              fontFamily: theme.font.family,
-   967|              fontWeight: theme.weight.semibold,
-   968|              color: !active
-   969|                ? theme.text.tertiary
-   970|                : completed
-   971|                  ? theme.text.success
-   972|                  : theme.text.primary,
-   973|              textDecoration: completed && active ? "line-through" : "none",
-   974|              opacity: completed && active ? 0.8 : 1,
-   975|            }}
-   976|          >
-   977|            {item.name}
-   978|          </div>
-   979|          <div style={{ display: "inline-flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-   980|            {!active ? (
-   981|              <div
-   982|                style={{
-   983|                  padding: "2px 8px",
-   984|                  borderRadius: theme.radius.sm,
-   985|                  border: `1px solid ${theme.border.default}`,
-   986|                  background: theme.fill.secondary,
-   987|                  color: theme.text.tertiary,
-   988|                  fontFamily: theme.font.mono,
-   989|                  fontSize: 10,
-   990|                  fontWeight: theme.weight.semibold,
-   991|                  letterSpacing: "0.08em",
-   992|                  textTransform: "uppercase",
-   993|                }}
-   994|              >
-   995|                Paused
-   996|              </div>
-   997|            ) : null}
-   998|            <div
-   999|              style={{
-  1000|                display: "inline-flex",
-  1001|                alignItems: "center",
-  1002|                gap: 4,
-  1003|                padding: "2px 8px",
-  1004|                borderRadius: theme.radius.sm,
-  1005|                border: `1px solid ${streak > 0 && active ? theme.border.default : theme.border.subtle}`,
-  1006|                background: streak > 0 && active ? theme.fill.warningSubtle : theme.fill.secondary,
-  1007|                color: streak > 0 && active ? theme.text.warning : theme.text.tertiary,
-  1008|                fontFamily: theme.font.mono,
-  1009|                fontSize: 11,
-  1010|                fontWeight: theme.weight.semibold,
-  1011|                flexShrink: 0,
-  1012|              }}
-  1013|            >
-  1014|              {streak}
-  1015|            </div>
-  1016|          </div>
-  1017|        </div>
-  1018|        <div style={{ marginTop: 4, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "baseline" }}>
-  1019|          <span
-  1020|            style={{
-  1021|              fontFamily: theme.font.mono,
-  1022|              fontSize: 11,
-  1023|              letterSpacing: "0.08em",
-  1024|              textTransform: "uppercase",
-  1025|              color: theme.text.tertiary,
-  1026|            }}
-  1027|          >
-  1028|            Dosage
-  1029|          </span>
-  1030|          <span
-  1031|            style={{
-  1032|              fontFamily: theme.font.mono,
-  1033|              fontSize: 13,
-  1034|              fontWeight: theme.weight.medium,
-  1035|              color: completed && active ? theme.text.success : theme.text.primary,
-  1036|            }}
-  1037|          >
-  1038|            {item.dosage}
-  1039|          </span>
-  1040|        </div>
-  1041|        <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
-  1042|          {hasIntel ? (
-  1043|            <div
-  1044|              style={{
-  1045|                fontFamily: theme.font.mono,
-  1046|                fontSize: 10,
-  1047|                letterSpacing: "0.12em",
-  1048|                textTransform: "uppercase",
-  1049|                color: theme.text.accent,
-  1050|              }}
-  1051|            >
-  1052|              View intel
-  1053|            </div>
-  1054|          ) : null}
-  1055|          <button
-  1056|            type="button"
-  1057|            onClick={onPause}
-  1058|            style={{
-  1059|              border: `1px solid ${theme.border.default}`,
-  1060|              background: theme.fill.secondary,
-  1061|              color: theme.text.secondary,
-  1062|              borderRadius: theme.radius.sm,
-  1063|              padding: "3px 8px",
-  1064|              fontFamily: theme.font.mono,
-  1065|              fontSize: 10,
-  1066|              letterSpacing: "0.08em",
-  1067|              textTransform: "uppercase",
-  1068|              cursor: "pointer",
-  1069|            }}
-  1070|          >
-  1071|            {active ? "Turn off" : "Turn on"}
-  1072|          </button>
-  1073|        </div>
-  1074|      </div>
-  1075|      <div
-  1076|        style={{
-  1077|          position: "absolute",
-  1078|          top: 6,
-  1079|          right: 8,
-  1080|          fontFamily: theme.font.mono,
-  1081|          fontSize: 9,
-  1082|          color: theme.text.tertiary,
-  1083|          pointerEvents: "none",
-  1084|          opacity: 0.5,
-  1085|        }}
-  1086|      >
-  1087|        ITEM_{String(index).padStart(3, "0")}
-  1088|      </div>
-  1089|    </div>
-  1090|  );
-  1091|}
-  1092|
-  1093|function SlotBlock(props: {
-  1094|  title: string;
-  1095|  slot: Slot;
-  1096|  items: Item[];
-  1097|  iso: string;
-  1098|  logs: Logs;
-  1099|  selected: Date;
-  1100|  itemActive: Record<string, boolean>;
-  1101|  onToggle: (slot: Slot, name: string) => void;
-  1102|  onToggleActive: (name: string) => void;
-  1103|  onIntel: (name: string) => void;
-  1104|}): ReactNode {
-  1105|  const theme = useGrokTheme();
-  1106|  const accent = props.slot === "Morning" ? theme.dataviz.categorical[0] : theme.dataviz.categorical[1];
-  1107|  const dayLog = props.logs[props.iso] ?? {};
-  1108|  const activeCount = props.items.filter((item) => props.itemActive[item.name] !== false).length;
-  1109|  const pausedCount = props.items.length - activeCount;
-  1110|
-  1111|  return (
-  1112|    <div style={{ marginTop: 24 }}>
-  1113|      <div
-  1114|        style={{
-  1115|          display: "flex",
-  1116|          flexWrap: "wrap",
-  1117|          alignItems: "baseline",
-  1118|          gap: 12,
-  1119|          marginBottom: 12,
-  1120|          paddingBottom: 8,
-  1121|          borderBottom: `1px solid ${theme.border.subtle}`,
-  1122|        }}
-  1123|      >
-  1124|        <div
-  1125|          style={{
-  1126|            ...theme.font.heading3,
-  1127|            fontFamily: theme.font.family,
-  1128|            fontWeight: theme.weight.semibold,
-  1129|            color: theme.text.primary,
-  1130|            letterSpacing: "0.06em",
-  1131|            textTransform: "uppercase",
-  1132|          }}
-  1133|        >
-  1134|          {props.title}
-  1135|        </div>
-  1136|        <div
-  1137|          style={{
-  1138|            marginLeft: "auto",
-  1139|            fontFamily: theme.font.mono,
-  1140|            fontSize: 11,
-  1141|            letterSpacing: "0.14em",
-  1142|            textTransform: "uppercase",
-  1143|            color: accent,
-  1144|          }}
-  1145|        >
-  1146|          {activeCount} items{pausedCount > 0 ? ` · ${pausedCount} paused` : ""}
-  1147|        </div>
-  1148|      </div>
-  1149|      {props.items.map((item, index) => {
-  1150|        const active = props.itemActive[item.name] !== false;
-  1151|        return (
-  1152|          <ItemCard
-  1153|            key={`${props.slot}-${item.name}-${index}`}
-  1154|            item={item}
-  1155|            index={index}
-  1156|            slot={props.slot}
-  1157|            completed={Boolean(dayLog[logKey(props.slot, item.name)])}
-  1158|            streak={streakFor(props.logs, props.selected, props.slot, item.name, active)}
-  1159|            active={active}
-  1160|            onToggle={() => props.onToggle(props.slot, item.name)}
-  1161|            onToggleActive={() => props.onToggleActive(item.name)}
-  1162|            onIntel={() => props.onIntel(item.name)}
-  1163|          />
-  1164|        );
-  1165|      })}
-  1166|    </div>
-  1167|  );
-  1168|}
-  1169|
-  1170|export default function App() {
-  1171|  const theme = useGrokTheme();
-  1172|  const [selected, setSelected] = useState(() => startOfDay(new Date()));
-  1173|  const [logs, setLogs] = useState<Logs>(() => ({ ...HISTORICAL_LOGS }));
-  1174|  const [itemActive, setItemActive] = useState<Record<string, boolean>>(() => defaultActiveMap());
-  1175|  const [intelId, setIntelId] = useState<string | null>(null);
-  1176|
-  1177|  const iso = isoDate(selected);
-  1178|  const weekday = weekdayOf(selected);
-  1179|  const protocol = WEEKLY_SCHEDULE[weekday];
-  1180|  const todayIso = isoDate(startOfDay(new Date()));
-  1181|  const dayLog = logs[iso] ?? {};
-  1182|  const isOn = (name: string): boolean => itemActive[name] !== false;
-  1183|  const activeMorning = protocol.morning.filter((item) => isOn(item.name));
-  1184|  const activeEvening = protocol.evening.filter((item) => isOn(item.name));
-  1185|  const scheduledCount = activeMorning.length + activeEvening.length;
-  1186|  const checkedCount =
-  1187|    activeMorning.filter((item) => Boolean(dayLog[logKey("Morning", item.name)])).length +
-  1188|    activeEvening.filter((item) => Boolean(dayLog[logKey("Evening", item.name)])).length;
-  1189|  const adherence = scheduledCount > 0 ? Math.round((checkedCount / scheduledCount) * 100) : 0;
-  1190|  const intel = intelId ? COMPOUNDS[intelId] : undefined;
-  1191|
-  1192|  const toggle = (slot: Slot, name: string) => {
-  1193|    const key = logKey(slot, name);
-  1194|    setLogs((prev) => {
-  1195|      const current = { ...(prev[iso] ?? {}) };
-  1196|      current[key] = !current[key];
-  1197|      return { ...prev, [iso]: current };
-  1198|    });
-  1199|  };
-  1200|
-  1201|  const toggleActive = (name: string) => {
-  1202|    setItemActive((prev) => ({ ...prev, [name]: prev[name] === false }));
-  1203|  };
-  1204|
-  1205|  const setActive = (name: string, value: boolean) => {
-  1206|    setItemActive((prev) => ({ ...prev, [name]: value }));
-  1207|  };
-  1208|
-  1209|  const openIntel = (name: string) => {
-  1210|    const id = compoundIdFor(name);
-  1211|    if (id) setIntelId(id);
-  1212|  };
-  1213|
-  1214|  const headerMeta: CSSProperties = {
-  1215|    display: "flex",
-  1216|    flexWrap: "wrap",
-  1217|    gap: 16,
-  1218|    alignItems: "baseline",
-  1219|    marginTop: 8,
-  1220|  };
-  1221|
-  1222|  const intelSection = intel ? (
-  1223|    <Section
-  1224|      heading={`Intel: ${intel.name}`}
-  1225|      actions={<Button label="Back to regimen" onClick={() => setIntelId(null)} />}
-  1226|    >
-  1227|      <Text>{intel.description}</Text>
-  1228|      <Section heading="Benefits">
-  1229|        <BulletList items={intel.benefits} />
-  1230|      </Section>
-  1231|      <Section heading="Mechanism of action">
-  1232|        <Text>{intel.mechanism}</Text>
-  1233|      </Section>
-  1234|    </Section>
-  1235|  ) : null;
-  1236|
-  1237|  return (
-  1238|    <Page
-  1239|      title="Fountain Life Tracker"
-  1240|      summary="Daily bio-metric regimen: check off morning and evening items, pause or resume any item, review streaks from past logs, and open intel or mixing notes for each compound."
-  1241|      width="wide"
-  1242|      palette={["#22D3EE", "#A855F7"]}
-  1243|    >
-  1244|      <Section
-  1245|        heading={weekday}
-  1246|        actions={
-  1247|          <Fragment>
-  1248|            <Button label="Previous" onClick={() => setSelected((d) => startOfDay(shiftDate(d, -1)))} />
-  1249|            <Button
-  1250|              label="Today"
-  1251|              variant={iso === todayIso ? "primary" : undefined}
-  1252|              onClick={() => setSelected(startOfDay(new Date()))}
-  1253|            />
-  1254|            <Button label="Next" onClick={() => setSelected((d) => startOfDay(shiftDate(d, 1)))} />
-  1255|          </Fragment>
-  1256|        }
-  1257|      >
-  1258|        <div style={headerMeta}>
-  1259|          <div
-  1260|            style={{
-  1261|              fontFamily: theme.font.mono,
-  1262|              fontSize: 13,
-  1263|              letterSpacing: "0.16em",
-  1264|              textTransform: "uppercase",
-  1265|              color: theme.dataviz.categorical[0],
-  1266|            }}
-  1267|          >
-  1268|            Active protocol // {protocolDateLabel(selected)}
-  1269|          </div>
-  1270|          <div
-  1271|            style={{
-  1272|              fontFamily: theme.font.mono,
-  1273|              fontSize: 13,
-  1274|              letterSpacing: "0.12em",
-  1275|              color: theme.text.secondary,
-  1276|            }}
-  1277|          >
-  1278|            {shortMonthDay(selected)}
-  1279|          </div>
-  1280|          <div
-  1281|            style={{
-  1282|              marginLeft: "auto",
-  1283|              fontFamily: theme.font.mono,
-  1284|              fontSize: 13,
-  1285|              letterSpacing: "0.14em",
-  1286|              textTransform: "uppercase",
-  1287|              color:
-  1288|                adherence >= 100
-  1289|                  ? theme.text.success
-  1290|                  : adherence > 0
-  1291|                    ? theme.text.warning
-  1292|                    : theme.text.tertiary,
-  1293|            }}
-  1294|          >
-  1295|            Daily adherence {adherence}%
-  1296|          </div>
-  1297|        </div>
-  1298|        {SlotBlock({
-  1299|          title: "Morning",
-  1300|          slot: "Morning",
-  1301|          items: protocol.morning,
-  1302|          iso,
-  1303|          logs,
-  1304|          selected,
-  1305|          itemActive,
-  1306|          onToggle: toggle,
-  1307|          onToggleActive: toggleActive,
-  1308|          onIntel: openIntel,
-  1309|        })}
-  1310|        {SlotBlock({
-  1311|          title: "Evening",
-  1312|          slot: "Evening",
-  1313|          items: protocol.evening,
-  1314|          iso,
-  1315|          logs,
-  1316|          selected,
-  1317|          itemActive,
-  1318|          onToggle: toggle,
-  1319|          onToggleActive: toggleActive,
-  1320|          onIntel: openIntel,
-  1321|        })}
-  1322|      </Section>
-  1323|      <Section heading="Manage protocol" collapsible defaultOpen={true}>
-  1324|        <Text>
-  1325|          Pause or resume any pill or injectable. Paused items stay visible on their days, marked Paused, and do not count toward daily adherence or item counts. They also do not break streaks. Reloading this page restores the defaults. These start paused: Tirzepatide (Mounjaro), Fragment 176-191, BPC-157, TB-500, Ipamorelin and CJC-1295.
-  1326|        </Text>
-  1327|        <Table
-  1328|          columns={["Item", "Schedule", "Switch"]}
-  1329|          rows={PROTOCOL_ITEMS.map((entry) => {
-  1330|            const on = itemActive[entry.name] !== false;
-  1331|            return [
-  1332|              entry.name,
-  1333|              entry.schedule,
-  1334|              <Toggle
-  1335|                label={on ? "On" : "Paused"}
-  1336|                value={on}
-  1337|                onChange={(value: boolean) => setActive(entry.name, value)}
-  1338|              />,
-  1339|            ];
-  1340|          })}
-  1341|        />
-  1342|      </Section>
-  1343|      {intelSection}
-  1344|      <Section heading="Protocol notes and mixing instructions">
-  1345|        <Section heading="Reconstitution (once per vial)">
-  1346|          <Table
-  1347|            columns={["Item", "Instruction"]}
-  1348|            rows={RECONSTITUTION.map((row) => [row.item, row.instruction])}
-  1349|          />
-  1350|          <Text>
-  1351|            Fragment 176-191 item notes describe a 5 mg vial reconstituted with 2 mL bacteriostatic water; the reconstitution list above uses a 2 mg vial (10u = 100 mcg). Both figures are kept as recorded.
-  1352|          </Text>
-  1353|        </Section>
-  1354|        <Section heading="Administration notes">
-  1355|          <BulletList items={ADMINISTRATION_NOTES} />
-  1356|        </Section>
-  1357|        <Section heading="Weekly vial usage (current protocol)">
-  1358|          <Table columns={["Compound", "Rate"]} rows={WEEKLY_VIAL_USAGE} />
-  1359|        </Section>
-  1360|        <Section heading="Reserve stock">
-  1361|          <BulletList items={RESERVE_STOCK} />
-  1362|        </Section>
-  1363|        <Section heading="Future aggressive protocol (post-stock)">
-  1364|          <BulletList items={FUTURE_PROTOCOL} />
-  1365|        </Section>
-  1366|        <Callout tone="warning" lead="Advisory">
-  1367|          Verify all dosage units on an insulin syringe (100 units = 1 mL) before administration.
-  1368|        </Callout>
-  1369|      </Section>
-  1370|    </Page>
-  1371|  );
-  1372|}
-  1373|
-  1374|
-  1375|</cursor_untrusted_data_1337>
+<cursor_untrusted_data_1337 source="ReadCanvas">
+
+Canvas "Fountain Life Tracker" (https://cursor.com/canvas/store-7e8d150b-b1d9-46e1-858c-cf18ea4fc80a/a0433534-9ffa-4175-b6eb-474ec3b7bb45):
+
+import {
+  Page,
+  Section,
+  Text,
+  Button,
+  Callout,
+  Table,
+  BulletList,
+  Toggle,
+  Fragment,
+  useState,
+  useGrokTheme,
+  type CSSProperties,
+  type MouseEvent,
+  type ReactNode,
+} from "grok/canvas";
+
+// ---------------------------------------------------------------------------
+// REGIMEN DATA — edit this block to update the protocol.
+// Daily orals and weekday injectable bases are composed into each weekday
+// below. Add, remove, or change an item here; per-day extras (NAD+, TRT,
+// CJC-1295, TB-500, Tirzepatide, Retatrutide) are attached on the days they are used.
+// Set `active: false` to pause an item by default (still listed, dimmed, and
+// excluded from adherence, item counts, and streaks). Tirzepatide is paused
+// while Retatrutide is in use. Reloading the page restores these defaults.
+// ---------------------------------------------------------------------------
+
+type Item = { name: string; dosage: string; notes: string; active: boolean };
+type Slot = "Morning" | "Evening";
+type Weekday =
+  | "Monday"
+  | "Tuesday"
+  | "Wednesday"
+  | "Thursday"
+  | "Friday"
+  | "Saturday"
+  | "Sunday";
+type Completions = Record<string, boolean>;
+type Logs = Record<string, Completions>;
+type Compound = {
+  id: string;
+  name: string;
+  description: string;
+  benefits: string[];
+  mechanism: string;
+};
+
+const WEEKDAYS: Weekday[] = [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday",
+];
+
+const DAILY_MORNING_ORALS: Item[] = [
+  { name: "Finasteride", dosage: "5 mg", notes: "1 cap, prostate health", active: true },
+  { name: "Hormone Advantage", dosage: "2 caps", notes: "With food — estrogen metabolism", active: true },
+  { name: "ProOmega 2000", dosage: "2 caps", notes: "With food — omega-3", active: true },
+  { name: "Homocysteine Supreme", dosage: "2 caps", notes: "With food — methylated B vitamins", active: true },
+  { name: "O.N.E. Multivitamin", dosage: "1 cap", notes: "With food", active: true },
+  { name: "Creatine (Thorne)", dosage: "5 g", notes: "1 scoop, anytime", active: true },
+  { name: "DHEA Sulfate", dosage: "25 mg", notes: "1 cap", active: true },
+  { name: "COQ10", dosage: "200 mg", notes: "2 caps", active: true },
+];
+
+const DAILY_EVENING_ORALS: Item[] = [
+  { name: "Tadalafil", dosage: "5 mg", notes: "1 cap, evening — prostate health", active: true },
+  { name: "Nutrafol", dosage: "4 caps", notes: "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.", active: true },
+];
+
+const WEEKDAY_MORNING_INJECTABLES: Item[] = [
+  { name: "HGH", dosage: "12u (2.0 IU) · Kits4Less", notes: "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.", active: true },
+  {
+    name: "Fragment 176-191",
+    dosage: "15 units (daily)",
+    notes: "Paused for now — can be turned back on. 5 mg vial reconstituted with 2 mL bacteriostatic water — fat loss",
+    active: false,
+  },
+  { name: "Glutathione", dosage: "50u (100 mg) · AgelessRx", notes: "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL, 10 mL vial, no mixing. 50u (0.50 mL) = 100 mg. Mon–Fri AM, alone. Use up the AgelessRx bottles first. Kits4Less 1,500 mg × 10 is frozen reserve (see Reserve stock).", active: true },
+  { name: "BPC-157", dosage: "15 units", notes: "Paused for now — keep for injury. Gut lining, tendon/ligament repair", active: false },
+];
+
+const WEEKDAY_EVENING_INJECTABLES: Item[] = [
+  { name: "Ipamorelin", dosage: "10 units", notes: "Paused for now — keep for injury. Natural GH production and sleep", active: false },
+  { name: "BPC-157", dosage: "15 units", notes: "Paused for now — keep for injury. Gut lining, tendon/ligament repair", active: false },
+];
+
+const NAD: Item = {
+  name: "NAD+",
+  dosage: "40u (0.40 mL) = 80 mg (AgelessRx 200 mg/mL) · AgelessRx",
+  notes: "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL. 40u (0.40 mL) = 80 mg, Mon/Wed/Fri AM, alone, inject slowly. If you want more, 50u (0.50 mL) = 100 mg. Use up the AgelessRx bottles first. Kits4Less NAD+ 1,000 mg × 10 is frozen reserve (see Reserve stock).",
+  active: true,
+};
+const TESTOSTERONE: Item = {
+  name: "Testosterone Cypionate",
+  dosage: "38u (0.38 mL; 76 mg if 200 mg/mL)",
+  notes: "200 mg/mL oil — IM, own syringe. Twice weekly: Sunday or Monday plus Wednesday or Thursday, 3–4 days apart. Listed here on Monday and Thursday mornings.",
+  active: true,
+};
+const CJC: Item = {
+  name: "CJC-1295",
+  dosage: "40 units",
+  notes: "Paused for now — keep for injury. GH/IGF-1 and sleep — mix with Ipamorelin",
+  active: false,
+};
+const TB500: Item = {
+  name: "TB-500",
+  dosage: "50 units",
+  notes: "Paused for now — keep for injury. Injury healing, inflammation, flexibility",
+  active: false,
+};
+const TIRZEPATIDE: Item = {
+  name: "Tirzepatide (Mounjaro)",
+  dosage: "10-15 mg",
+  notes: "Subcutaneous, once weekly — titrate from 10mg to 15mg",
+  active: false,
+};
+const RETATRUTIDE_THU: Item = {
+  name: "Retatrutide",
+  dosage: "14u (4.2 mg) · Kits4Less",
+  notes: "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 60 mg vial = 30 mg/mL. Thursday, with or after dinner: 14u (0.14 mL) = 4.2 mg. Split 20u Sun (6.0 mg) / 14u Thu (4.2 mg). Starting at about 10 mg/week (10.2 mg on 2-unit marks). Own syringe; never with Cagrilintide.",
+  active: true,
+};
+const RETATRUTIDE_SUN: Item = {
+  name: "Retatrutide",
+  dosage: "20u (6.0 mg) · Kits4Less",
+  notes: "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 60 mg vial = 30 mg/mL. Sunday, with or after dinner: 20u (0.20 mL) = 6.0 mg. Split 20u Sun (6.0 mg) / 14u Thu (4.2 mg). Starting at about 10 mg/week (10.2 mg on 2-unit marks). Own syringe; never with Cagrilintide.",
+  active: true,
+};
+
+const HCG: Item = {
+  name: "HCG",
+  dosage: "10u (500 IU) · Kits4Less",
+  notes: "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 10,000 IU vial = 5,000 IU/mL. 500 IU = 10u (0.10 mL). On the Test Cyp days, AM, own syringe. Check estradiol.",
+  active: true,
+};
+const CAGRILINTIDE: Item = {
+  name: "Cagrilintide",
+  dosage: "6u (0.3 mg) · Kits4Less",
+  notes: "Vendor: Kits4Less (in use). Vial size not yet confirmed. 2 mL per 10 mg vial = 5 mg/mL. Tuesday evening, weekly, own syringe (never with Retatrutide). Current step: weeks 1–4 6u = 0.3 mg. Ramp: weeks 5–8 10u = 0.5 mg. Later vials, 1 mL (10 mg/mL): 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg. Don't titrate Cagrilintide and Retatrutide at the same time. Vials last 28 days after mixing.",
+  active: true,
+};
+const GHK_CU: Item = {
+  name: "GHK-Cu",
+  dosage: "6u (1.2 mg) · Kits4Less",
+  notes: "Vendor: Kits4Less (in use). Vial size not yet confirmed; if the vial is under 3 mL, use 2 mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. 2.5 mL per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg, then 10u = 2.0 mg. 30 days on, 30 days off. Own syringe. If it stings, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u.",
+  active: true,
+};
+
+const WEEKLY_SCHEDULE: Record<Weekday, { morning: Item[]; evening: Item[] }> = {
+  Monday: {
+    morning: [...WEEKDAY_MORNING_INJECTABLES, NAD, TESTOSTERONE, HCG, ...DAILY_MORNING_ORALS],
+    evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, TB500, GHK_CU, ...DAILY_EVENING_ORALS],
+  },
+  Tuesday: {
+    morning: [...WEEKDAY_MORNING_INJECTABLES, ...DAILY_MORNING_ORALS],
+    evening: [...WEEKDAY_EVENING_INJECTABLES, CAGRILINTIDE, GHK_CU, ...DAILY_EVENING_ORALS],
+  },
+  Wednesday: {
+    morning: [...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS],
+    evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
+  },
+  Thursday: {
+    morning: [...WEEKDAY_MORNING_INJECTABLES, TESTOSTERONE, HCG, ...DAILY_MORNING_ORALS],
+    evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, RETATRUTIDE_THU, GHK_CU, ...DAILY_EVENING_ORALS],
+  },
+  Friday: {
+    morning: [...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS],
+    evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
+  },
+  Saturday: {
+    morning: [...DAILY_MORNING_ORALS],
+    evening: [GHK_CU, ...DAILY_EVENING_ORALS],
+  },
+  Sunday: {
+    morning: [...DAILY_MORNING_ORALS],
+    evening: [TIRZEPATIDE, RETATRUTIDE_SUN, GHK_CU, ...DAILY_EVENING_ORALS],
+  },
+};
+
+const COMPOUNDS: Record<string, Compound> = {
+  hgh: {
+    id: "hgh",
+    name: "Human Growth Hormone (HGH)",
+    description:
+      "A vital peptide hormone that stimulates growth, cell reproduction, and cell regeneration.",
+    benefits: [
+      "Accelerated muscle recovery",
+      "Fat loss (lipolysis)",
+      "Improved skin elasticity",
+      "Enhanced sleep quality",
+      "Increased bone density",
+    ],
+    mechanism:
+      "Stimulates the liver to produce IGF-1, which drives anabolic and regenerative effects throughout the body.",
+  },
+  "frag-176-191": {
+    id: "frag-176-191",
+    name: "Fragment 176-191",
+    description:
+      "A modified fragment of the HGH molecule isolated for its fat-burning properties without the glycemic side effects of full HGH.",
+    benefits: [
+      "Targeted fat loss",
+      "Inhibits fat formation",
+      "No effect on insulin sensitivity",
+      "Does not increase appetite",
+    ],
+    mechanism:
+      "Directly stimulates lipolysis and inhibits lipogenesis by mimicking the fat-metabolizing portion of the GH molecule.",
+  },
+  testosterone: {
+    id: "testosterone",
+    name: "Testosterone Cypionate",
+    description: "Long-acting injectable testosterone ester used for testosterone replacement therapy.",
+    benefits: [
+      "Increased muscle mass and strength",
+      "Enhanced libido and sexual function",
+      "Improved mood and cognition",
+      "Better energy levels",
+    ],
+    mechanism: "Binds to androgen receptors to promote protein synthesis and androgenic effects.",
+  },
+  glutathione: {
+    id: "glutathione",
+    name: "Glutathione",
+    description: "The body's master antioxidant, crucial for detoxification and immune health.",
+    benefits: [
+      "Liver detoxification",
+      "Reduces oxidative stress",
+      "Brightens skin",
+      "Supports immune function",
+    ],
+    mechanism:
+      "Neutralizes free radicals and reactive oxygen species, and facilitates the excretion of toxins.",
+  },
+  "nad+": {
+    id: "nad+",
+    name: "NAD+",
+    description:
+      "Nicotinamide Adenine Dinucleotide, a coenzyme found in all living cells, essential for energy production.",
+    benefits: [
+      "DNA repair",
+      "Mental clarity and focus",
+      "Cellular energy (ATP)",
+      "Metabolic function",
+    ],
+    mechanism:
+      "Crucial for mitochondrial function and serves as a substrate for sirtuins and PARPs (DNA repair enzymes).",
+  },
+  ipamorelin: {
+    id: "ipamorelin",
+    name: "Ipamorelin",
+    description:
+      "A selective Growth Hormone Secretagogue that stimulates the release of natural growth hormone.",
+    benefits: [
+      "Increases natural GH production",
+      "Improves sleep quality",
+      "No significant rise in cortisol or hunger",
+      "Supports recovery and anti-aging",
+    ],
+    mechanism: "Mimics ghrelin and binds the GHS receptor to pulse the pituitary into releasing GH.",
+  },
+  "cjc-1295": {
+    id: "cjc-1295",
+    name: "CJC-1295",
+    description: "A synthetic GHRH analog that elevates growth hormone and IGF-1.",
+    benefits: ["Elevated GH and IGF-1", "Increased protein synthesis", "Deeper sleep"],
+    mechanism: "Stimulates the pituitary to secrete growth hormone over an extended window.",
+  },
+  "tb-500": {
+    id: "tb-500",
+    name: "TB-500",
+    description:
+      "A synthetic version of Thymosin Beta-4, a naturally occurring peptide involved in healing.",
+    benefits: [
+      "Tendon, ligament, and muscle healing",
+      "Reduces inflammation",
+      "Improves flexibility",
+      "Promotes cell migration",
+    ],
+    mechanism: "Upregulates actin to promote tissue repair and reduce inflammation.",
+  },
+  "bpc-157": {
+    id: "bpc-157",
+    name: "BPC-157",
+    description: "Body Protection Compound-157, a peptide derived from gastric juice known for healing.",
+    benefits: [
+      "Heals gut lining",
+      "Tendon and ligament repair",
+      "Protects organs",
+      "Reduces inflammation",
+    ],
+    mechanism:
+      "Promotes angiogenesis and upregulates growth hormone receptors in tendon fibroblasts.",
+  },
+  retatrutide: {
+    id: "retatrutide",
+    name: "Retatrutide (LY3437943)",
+    description:
+      "A once-weekly triple agonist of GIP, GLP-1, and glucagon receptors. Still investigational (Phase 3, not FDA-approved). Half-life is about 6 days. Take on the same days and time each week; evening is often preferred so gastrointestinal side effects can be slept through. 12 mg/week total equals the top dose studied in trials, which was given once weekly.",
+    benefits: [
+      "Weight and fat loss",
+      "Appetite suppression",
+      "Improved glycemic control",
+      "Liver fat reduction",
+    ],
+    mechanism:
+      "Activates GIP and GLP-1 receptors (satiety, insulin) plus the glucagon receptor (energy expenditure, hepatic fat oxidation).",
+  },
+  mounjaro: {
+    id: "mounjaro",
+    name: "Tirzepatide (Mounjaro)",
+    description:
+      "A dual GIP and GLP-1 receptor agonist used for body recomposition and blood sugar control.",
+    benefits: [
+      "Body recomposition",
+      "Appetite suppression",
+      "Improved insulin sensitivity",
+      "Blood sugar regulation",
+    ],
+    mechanism: "Mimics GLP-1 and GIP to signal satiety to the brain and improve how the body handles sugar.",
+  },
+  tadalafil: {
+    id: "tadalafil",
+    name: "Tadalafil",
+    description: "Long-acting PDE5 inhibitor used here for prostate health.",
+    benefits: ["Prostate health", "Improved urinary flow", "Vascular support"],
+    mechanism: "Inhibits PDE5, relaxing smooth muscle and improving blood flow.",
+  },
+  finasteride: {
+    id: "finasteride",
+    name: "Finasteride",
+    description: "5-alpha-reductase inhibitor used for prostate health.",
+    benefits: ["Reduces prostate size", "Supports urinary symptoms"],
+    mechanism: "Blocks conversion of testosterone to dihydrotestosterone (DHT).",
+  },
+  "hormone-advantage": {
+    id: "hormone-advantage",
+    name: "Hormone Advantage",
+    description: "Supplement supporting healthy estrogen metabolism while on testosterone.",
+    benefits: ["Estrogen metabolism support", "Hormone balance"],
+    mechanism:
+      "Provides DIM and other co-factors that shift estrogen metabolism toward favorable pathways.",
+  },
+  proomega: {
+    id: "proomega",
+    name: "ProOmega 2000",
+    description: "High-potency fish oil providing concentrated EPA and DHA.",
+    benefits: ["Cardiovascular support", "Anti-inflammatory", "Brain and joint health"],
+    mechanism: "Supplies long-chain omega-3 fatty acids that modulate inflammatory pathways.",
+  },
+  "homocysteine-supreme": {
+    id: "homocysteine-supreme",
+    name: "Homocysteine Supreme",
+    description: "Methylated B-vitamin complex targeting healthy homocysteine levels.",
+    benefits: ["Supports methylation", "Cardiovascular health", "Cognitive support"],
+    mechanism: "Delivers active forms of B6, B12, and folate that drive homocysteine remethylation.",
+  },
+  creatine: {
+    id: "creatine",
+    name: "Creatine (Thorne)",
+    description: "Creatine monohydrate, the most studied performance supplement.",
+    benefits: ["Strength and power output", "Lean muscle support", "Cognitive support"],
+    mechanism:
+      "Saturates muscle phosphocreatine stores, accelerating ATP regeneration during high-intensity work.",
+  },
+  "one-multi": {
+    id: "one-multi",
+    name: "O.N.E. Multivitamin",
+    description: "Once-daily multivitamin replacing 10x Optimize.",
+    benefits: ["Daily micronutrient coverage", "Methylated B vitamins", "Antioxidant support"],
+    mechanism: "Comprehensive vitamin and mineral blend in bioavailable forms.",
+  },
+  dhea: {
+    id: "dhea",
+    name: "DHEA Sulfate",
+    description: "Adrenal-derived hormone precursor supporting hormonal balance.",
+    benefits: ["Hormone precursor support", "Energy and mood"],
+    mechanism: "Serves as a precursor for both androgens and estrogens in target tissues.",
+  },
+  hcg: {
+    id: "hcg",
+    name: "HCG (Human Chorionic Gonadotropin)",
+    description:
+      "A hormone that mimics LH and signals the testes to keep producing testosterone and sperm. Often paired with testosterone to limit testicular shrinkage and preserve fertility. Mixing: 2 mL BAC per 10,000 IU vial = 5,000 IU/mL, so 500 IU = 10u (0.10 mL). Taken on the Test Cyp days in the morning, in its own syringe. HCG may raise estradiol, so check estradiol labs.",
+    benefits: [
+      "Supports natural testosterone production in the testes",
+      "Helps preserve fertility and testicular size on TRT",
+    ],
+    mechanism: "Binds LH receptors on testicular Leydig cells, stimulating intratesticular testosterone.",
+  },
+  cagrilintide: {
+    id: "cagrilintide",
+    name: "Cagrilintide",
+    description:
+      "A long-acting amylin analogue, injected once weekly, that increases fullness and reduces appetite. Mixing: 2 mL BAC per 10 mg vial = 5 mg/mL, Tuesday evening, own syringe, never with Retatrutide. Ramp, rounded to 2-unit marks: weeks 1–4 6u = 0.3 mg; weeks 5–8 10u = 0.5 mg; later vials mixed with 1 mL (10 mg/mL): 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg. Do not titrate Cagrilintide and Retatrutide at the same time, because both cause GI side effects. Mixed vials last 28 days.",
+    benefits: ["Appetite and portion control", "Added weight loss when combined with GLP-1-type drugs in trials"],
+    mechanism: "Activates amylin receptors in the brain to slow gastric emptying and increase satiety.",
+  },
+  "ghk-cu": {
+    id: "ghk-cu",
+    name: "GHK-Cu (Copper Peptide)",
+    description:
+      "A copper-binding tripeptide studied for skin, wound healing and tissue remodeling. Subcutaneous dosing of about 1–2 mg daily is clinic convention, not trial data. Mixing: 2.5 mL BAC per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg; then 10u = 2.0 mg. Cycle 30 days on, 30 days off. Own syringe. It often stings; if so, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u. Inject slowly, at room temperature, and rotate sites.",
+    benefits: ["Skin quality and collagen support", "Wound healing and tissue repair"],
+    mechanism: "Delivers copper and modulates genes involved in collagen production and tissue remodeling.",
+  },
+  sildenafil: {
+    id: "sildenafil",
+    name: "Sildenafil (Viagra) 100 mg",
+    description:
+      "An oral PDE5 inhibitor taken as needed, not on a schedule. Max 1 dose per 24 hours. Do not take it alongside daily Tadalafil without the prescriber's OK, and never with nitrates.",
+    benefits: ["Supports erectile function when sexually stimulated"],
+    mechanism: "Inhibits PDE5, increasing blood flow to erectile tissue.",
+  },
+  coq10: {
+    id: "coq10",
+    name: "CoQ10",
+    description: "Ubiquinone, a mitochondrial coenzyme essential for cellular energy production.",
+    benefits: ["Mitochondrial energy", "Cardiovascular support", "Antioxidant"],
+    mechanism:
+      "Shuttles electrons in the mitochondrial electron transport chain and quenches free radicals.",
+  },
+  nutrafol: {
+    id: "nutrafol",
+    name: "Nutrafol",
+    description:
+      "A hair-growth nutraceutical, taken orally as capsules. Normally taken with a meal. Your dose: 4 caps every evening.",
+    benefits: ["Supports hair growth", "Supports hair health"],
+    mechanism:
+      "Oral nutraceutical formulated with vitamins, minerals, and botanical extracts associated with hair growth.",
+  },
+};
+
+const RECONSTITUTION: { item: string; instruction: string }[] = [
+  { item: "HGH Titan (~33.6 IU Vial) · Kits4Less", instruction: "Confirmed 3 mL vial. Add 2.0mL BAC → 16.8 IU/mL → 2 IU = 12u (0.12mL). If cloudy, add 1mL and use 18u." },
+  { item: "Glutathione · AgelessRx (in use)", instruction: "Premixed 200 mg/mL, 10 mL vial. No mixing. 50u (0.50mL) = 100 mg." },
+  { item: "NAD+ · AgelessRx (in use)", instruction: "AgelessRx 200 mg/mL. No mixing. 40u (0.40mL) = 80 mg, Mon/Wed/Fri. If you want more, 50u (0.50mL) = 100 mg. Inject slowly." },
+  { item: "Retatrutide (60mg Vial) · Kits4Less", instruction: "Confirmed 3 mL vial. Add 2mL BAC → 30 mg/mL → Sun 20u (0.20mL) = 6.0 mg, Thu 14u (0.14mL) = 4.2 mg. Starting at about 10 mg/week (10.2 mg on 2-unit marks)." },
+  { item: "HCG (10,000 IU Vial) · Kits4Less", instruction: "Confirmed 3 mL vial. Add 2mL BAC → 5,000 IU/mL → 500 IU = 10u (0.10mL)" },
+  { item: "Cagrilintide (10mg Vial) · Kits4Less", instruction: "Vial size not yet confirmed. Add 2mL BAC → 5 mg/mL → Weeks 1–4: 6u = 0.3 mg; weeks 5–8: 10u = 0.5 mg. Later vials 1mL (10 mg/mL): 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg." },
+  { item: "GHK-Cu (50mg Vial) · Kits4Less", instruction: "Vial size not yet confirmed. Add 2.5mL BAC → 20 mg/mL → Days 1–14: 6u = 1.2 mg; then 10u = 2.0 mg. If the vial is under 3 mL, use 2mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. If it stings, use 5mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u." },
+  { item: "Testosterone Cypionate (oil, 200 mg/mL)", instruction: "No mixing. 0.38mL = 38u per shot, twice weekly, own syringe, IM." },
+  { item: "Frag 176-191 (2mg)", instruction: "Add 2.0mL water → 10u = 100mcg" },
+  { item: "Ipamorelin (10mg)", instruction: "Add 3.0mL water → 10u ≈ 333mcg" },
+  { item: "CJC-1295 DAC (5mg)", instruction: "Add 2.5mL water → 40u = 0.8mg" },
+  { item: "BPC-157 (5mg Vial)", instruction: "Add 1.0mL water → 10u = 500mcg" },
+  { item: "TB-500 (10mg Vial)", instruction: "Add 1.0mL water → 10u = 1mg" },
+];
+
+const ADMINISTRATION_NOTES = [
+  "Morning, fasted on waking, Mon–Fri: HGH 12u (2.0 IU, Kits4Less); Glutathione 50u (100 mg, AgelessRx); NAD+ 40u (0.40 mL) = 80 mg (AgelessRx 200 mg/mL) (Mon/Wed/Fri); Test Cyp 38u (0.38 mL) and HCG 10u (500 IU) (Mon/Thu). Each in its own syringe. Wait 30–60 minutes before eating.",
+  "Evening, with or after dinner: Retatrutide Sun 20u (6.0 mg), Thu 14u (4.2 mg). Bedtime, 2–3 hours after food: GHK-Cu nightly (6u = 1.2 mg for days 1–14, then 10u = 2.0 mg; 30 days on, 30 days off); Cagrilintide Tuesday (current step 6u = 0.3 mg).",
+  "Test Cyp: 0.38 mL (38u) twice weekly, Sunday or Monday plus Wednesday or Thursday, 3–4 days apart. Kept on Monday and Thursday in this tracker. HCG goes on the same days, in its own syringe.",
+  "Syringe rules: never blend HGH, glutathione, NAD+, HCG, Test Cyp, GHK-Cu, Retatrutide or Cagrilintide with anything. Test Cyp is an oil and is always alone. Rotate sites around the abdomen, thighs and flanks, about 2 inches apart. U-100 syringes: 100u = 1 mL.",
+  "Cagrilintide ramp: weeks 1–4 6u (0.3 mg); weeks 5–8 10u (0.5 mg); later vials at 1 mL: 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg. Don't titrate Cagrilintide and Retatrutide at the same time; hold a step if nauseous. Mixed vials last 28 days.",
+  "Sildenafil 100 mg (as needed, not a scheduled daily item): max 1 dose per 24 hours. Not alongside daily Tadalafil without the prescriber's OK. No nitrates.",
+  "Paused for now (kept so they can be turned back on): Fragment 176-191, BPC-157 (AM and PM), TB-500, Ipamorelin, CJC-1295. Tirzepatide stays paused.",
+  "Retatrutide: 20u (6.0 mg) Sunday and 14u (4.2 mg) Thursday, with or after dinner. Starting at about 10 mg/week (10.2 mg on 2-unit marks).",
+  "Rounding: doses are rounded up to the 2-unit marks of 1 mL U-100 syringes (100u = 1 mL). The mg shown is what the rounded draw actually delivers.",
+];
+
+const WEEKLY_VIAL_USAGE: [string, string][] = [
+  ["HGH Titan (~33.6 IU)", "~3.4 wks/vial (10 IU/wk); kit of 10 ~34 wks"],
+  ["Glutathione · AgelessRx (10 mL, 200 mg/mL)", "20 doses = 4 wks/vial (2,000 mg per vial, 100 mg Mon–Fri); almost 2 bottles on hand"],
+  ["NAD+ · AgelessRx (10 mL, 200 mg/mL)", "25 doses = ~8 wks/vial (2,000 mg per vial, 80 mg Mon/Wed/Fri); almost 2 bottles on hand"],
+  ["Retatrutide (60 mg)", "~5.9 wks/vial by amount (10.2 mg/wk), but the 28-day use window applies, so each vial is used for about 4 weeks"],
+  ["HCG (10,000 IU)", "~10 wks/vial at 1,000 IU/wk, limited by 30–60 day use window"],
+  ["Cagrilintide (10 mg)", "28-day window after mixing: ~4 weekly shots per vial"],
+  ["GHK-Cu (50 mg)", "~1 vial per 30-day cycle"],
+  ["Paused: BPC-157, TB-500, Ipamorelin, CJC-1295, Frag 176-191", "not in use"],
+];
+
+const RESERVE_STOCK = [
+  "Kits4Less NAD+ 1,000 mg × 10 and Glutathione 1,500 mg × 10: kept as reserve. Use the AgelessRx bottles first.",
+  "Storage: all unmixed Kits4Less powder is stored frozen on arrival. Thaw to room temperature before adding BAC. Reconstitute one vial at a time.",
+  "When starting the reserve, confirm the vial size.",
+  "Kits4Less NAD+ planned mix: 4 mL (250 mg/mL, 40u = 100 mg), or 3 mL (333 mg/mL, 30u = 100 mg) if it is a 3 mL vial.",
+  "Kits4Less Glutathione planned mix: 5 mL (300 mg/mL, 34u = 102 mg) if the vial holds it; otherwise transfer to a larger sterile vial.",
+];
+
+const FUTURE_PROTOCOL = [
+  "HGH → 18u (3 IU)",
+  "Frag → 75u (750mcg)",
+  "Ipamorelin → 15u + Full CJC Vial",
+  "TB-500 → 60u (after 6 weeks)",
+];
+
+function defaultActiveMap(): Record<string, boolean> {
+  const map: Record<string, boolean> = {};
+  for (const day of WEEKDAYS) {
+    const slots = WEEKLY_SCHEDULE[day];
+    for (const item of [...slots.morning, ...slots.evening]) {
+      if (item.active === false) map[item.name] = false;
+      else if (!(item.name in map)) map[item.name] = true;
+    }
+  }
+  return map;
+}
+
+function scheduleLabel(name: string): string {
+  const am = WEEKDAYS.filter((day) =>
+    WEEKLY_SCHEDULE[day].morning.some((item) => item.name === name),
+  );
+  const pm = WEEKDAYS.filter((day) =>
+    WEEKLY_SCHEDULE[day].evening.some((item) => item.name === name),
+  );
+  const fmt = (days: Weekday[], slot: string): string => {
+    if (days.length === 7) return `Every ${slot}`;
+    const weekdayOnly =
+      days.length === 5 && days.every((day, index) => day === WEEKDAYS[index]);
+    if (weekdayOnly) return `Mon–Fri ${slot}`;
+    return `${days.map((day) => day.slice(0, 3)).join(", ")} ${slot}`;
+  };
+  const bits: string[] = [];
+  if (am.length > 0) bits.push(fmt(am, "morning"));
+  if (pm.length > 0) bits.push(fmt(pm, "evening"));
+  return bits.join("; ");
+}
+
+const PROTOCOL_ITEMS: { name: string; schedule: string }[] = (() => {
+  const seen: string[] = [];
+  for (const day of WEEKDAYS) {
+    for (const item of [...WEEKLY_SCHEDULE[day].morning, ...WEEKLY_SCHEDULE[day].evening]) {
+      if (!seen.includes(item.name)) seen.push(item.name);
+    }
+  }
+  return seen.map((name) => ({ name, schedule: scheduleLabel(name) }));
+})();
+
+// 19 historical check-off days imported from the live tracker (May 25–Sep 15, 2026).
+const HISTORICAL_LOGS: Logs = {
+  "2026-05-25": {
+    "Morning_HGH": true,
+    "Morning_NAD+": true,
+    "Morning_BPC-157": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Fragment 176-191": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+    "Morning_Testosterone Cypionate": true,
+  },
+  "2026-07-03": {
+    "Morning_NAD+": true,
+    "Morning_BPC-157": true,
+    "Evening_Tadalafil": true,
+    "Evening_Ipamorelin": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Creatine (Thorne)": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-07-05": {
+    "Morning_Finasteride": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-07-08": {
+    "Morning_NAD+": true,
+    "Morning_BPC-157": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Creatine (Thorne)": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-08-01": {
+    "Morning_Finasteride": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Creatine (Thorne)": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-08-03": {
+    "Morning_NAD+": true,
+    "Morning_COQ10": true,
+    "Evening_TB-500": true,
+    "Evening_BPC-157": true,
+    "Morning_BPC-157": true,
+    "Evening_Tadalafil": true,
+    "Evening_Ipamorelin": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Hormone Advantage": false,
+    "Morning_Homocysteine Supreme": true,
+    "Morning_Testosterone Cypionate": true,
+  },
+  "2026-08-06": {
+    "Evening_BPC-157": true,
+    "Morning_BPC-157": false,
+    "Evening_CJC-1295": true,
+    "Evening_Ipamorelin": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-08-07": {
+    "Morning_NAD+": true,
+    "Morning_COQ10": true,
+    "Evening_BPC-157": true,
+    "Morning_BPC-157": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-08-09": {
+    "Evening_Tadalafil": true,
+    "Morning_Finasteride": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-08-10": {
+    "Evening_TB-500": true,
+    "Evening_BPC-157": true,
+    "Evening_CJC-1295": true,
+    "Evening_Ipamorelin": true,
+  },
+  "2026-08-12": {
+    "Morning_NAD+": true,
+    "Evening_BPC-157": true,
+    "Morning_BPC-157": true,
+    "Evening_Tadalafil": true,
+    "Evening_Ipamorelin": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Creatine (Thorne)": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-08-13": {
+    "Morning_COQ10": true,
+    "Evening_BPC-157": true,
+    "Morning_BPC-157": true,
+    "Evening_Tadalafil": true,
+    "Evening_Ipamorelin": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+    "Morning_Testosterone Cypionate": true,
+  },
+  "2026-08-17": {
+    "Morning_HGH": true,
+    "Morning_NAD+": true,
+    "Morning_COQ10": true,
+    "Evening_TB-500": true,
+    "Evening_BPC-157": true,
+    "Morning_BPC-157": true,
+    "Evening_CJC-1295": true,
+    "Evening_Tadalafil": true,
+    "Evening_Ipamorelin": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Fragment 176-191": true,
+    "Morning_Creatine (Thorne)": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+    "Morning_Testosterone Cypionate": true,
+  },
+  "2026-08-19": {
+    "Morning_NAD+": true,
+    "Morning_COQ10": true,
+    "Evening_BPC-157": true,
+    "Morning_BPC-157": false,
+    "Evening_Tadalafil": true,
+    "Evening_Ipamorelin": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-08-21": {
+    "Morning_NAD+": true,
+    "Morning_COQ10": true,
+    "Evening_Tadalafil": true,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Creatine (Thorne)": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-08-22": {
+    "Morning_Finasteride": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Creatine (Thorne)": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+  "2026-08-24": {
+    "Morning_HGH": true,
+    "Morning_NAD+": true,
+    "Morning_COQ10": true,
+    "Evening_TB-500": true,
+    "Evening_CJC-1295": true,
+    "Evening_Tadalafil": true,
+    "Evening_Ipamorelin": false,
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Fragment 176-191": true,
+    "Morning_Creatine (Thorne)": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+    "Morning_Testosterone Cypionate": true,
+  },
+  "2026-09-10": {
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+    "Morning_Testosterone Cypionate": true,
+  },
+  "2026-09-15": {
+    "Morning_Finasteride": true,
+    "Morning_Glutathione": true,
+    "Morning_DHEA Sulfate": true,
+    "Morning_ProOmega 2000": true,
+    "Morning_Creatine (Thorne)": true,
+    "Morning_Hormone Advantage": true,
+    "Morning_O.N.E. Multivitamin": true,
+    "Morning_Homocysteine Supreme": true,
+  },
+};
+
+function compoundIdFor(name: string): string | undefined {
+  const i = name.toLowerCase();
+  if (i.includes("frag")) return "frag-176-191";
+  if (i.includes("hgh")) return "hgh";
+  if (i.includes("testosterone")) return "testosterone";
+  if (i.includes("glutathione")) return "glutathione";
+  if (i.includes("nad")) return "nad+";
+  if (i.includes("ipamorelin")) return "ipamorelin";
+  if (i.includes("cjc")) return "cjc-1295";
+  if (i.includes("tb-500")) return "tb-500";
+  if (i.includes("bpc")) return "bpc-157";
+  if (i.includes("retatrutide")) return "retatrutide";
+  if (i.includes("hcg")) return "hcg";
+  if (i.includes("cagrilintide")) return "cagrilintide";
+  if (i.includes("ghk")) return "ghk-cu";
+  if (i.includes("sildenafil")) return "sildenafil";
+  if (i.includes("mounjaro") || i.includes("tirzepatide")) return "mounjaro";
+  if (i.includes("tadalafil")) return "tadalafil";
+  if (i.includes("finasteride")) return "finasteride";
+  if (i.includes("hormone advantage")) return "hormone-advantage";
+  if (i.includes("proomega") || i.includes("omega")) return "proomega";
+  if (i.includes("homocysteine")) return "homocysteine-supreme";
+  if (i.includes("creatine")) return "creatine";
+  if (i.includes("multivitamin") || i.includes("o.n.e")) return "one-multi";
+  if (i.includes("dhea")) return "dhea";
+  if (i.includes("coq")) return "coq10";
+  if (i.includes("nutrafol")) return "nutrafol";
+  return undefined;
+}
+
+function logKey(slot: Slot, name: string): string {
+  return `${slot}_${name}`;
+}
+
+function weekdayOf(date: Date): Weekday {
+  const d = date.getDay();
+  return WEEKDAYS[d === 0 ? 6 : d - 1];
+}
+
+function isoDate(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function startOfDay(date: Date): Date {
+  const next = new Date(date);
+  next.setHours(0, 0, 0, 0);
+  return next;
+}
+
+function shiftDate(date: Date, days: number): Date {
+  const next = new Date(date);
+  next.setDate(next.getDate() + days);
+  return next;
+}
+
+function protocolDateLabel(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}.${m}.${d}`;
+}
+
+function shortMonthDay(date: Date): string {
+  const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+  return `${months[date.getMonth()]} ${date.getDate()}`;
+}
+
+function isScheduled(date: Date, slot: Slot, name: string): boolean {
+  const day = WEEKLY_SCHEDULE[weekdayOf(date)];
+  const items = slot === "Morning" ? day.morning : day.evening;
+  return items.some((item) => item.name === name);
+}
+
+function streakFor(
+  logs: Logs,
+  selected: Date,
+  slot: Slot,
+  name: string,
+  active: boolean,
+): number {
+  const key = logKey(slot, name);
+  let cursor = startOfDay(selected);
+  if (!active) {
+    let found = false;
+    for (let i = 0; i < 365; i++) {
+      if (!isScheduled(cursor, slot, name)) {
+        cursor = shiftDate(cursor, -1);
+        continue;
+      }
+      if (logs[isoDate(cursor)]?.[key]) {
+        found = true;
+        break;
+      }
+      cursor = shiftDate(cursor, -1);
+    }
+    if (!found) return 0;
+  }
+  let count = 0;
+  for (let i = 0; i < 365; i++) {
+    if (!isScheduled(cursor, slot, name)) {
+      cursor = shiftDate(cursor, -1);
+      continue;
+    }
+    if (logs[isoDate(cursor)]?.[key]) {
+      count += 1;
+      cursor = shiftDate(cursor, -1);
+    } else {
+      break;
+    }
+  }
+  return count;
+}
+
+function ItemCard(props: {
+  item: Item;
+  index: number;
+  slot: Slot;
+  completed: boolean;
+  streak: number;
+  active: boolean;
+  onToggle: () => void;
+  onToggleActive: () => void;
+  onIntel: () => void;
+}): ReactNode {
+  const theme = useGrokTheme();
+  const { item, index, slot, completed, streak, active, onToggle, onToggleActive, onIntel } = props;
+  const accent = slot === "Morning" ? theme.dataviz.categorical[0] : theme.dataviz.categorical[1];
+  const hasIntel = Boolean(compoundIdFor(item.name));
+
+  const card: CSSProperties = {
+    position: "relative",
+    display: "flex",
+    alignItems: "flex-start",
+    gap: 12,
+    padding: "14px 16px",
+    marginBottom: 8,
+    background: !active
+      ? theme.bg.subtle
+      : completed
+        ? theme.fill.successSubtle
+        : theme.bg.elevated,
+    border: `1px solid ${theme.border.default}`,
+    borderLeft: `4px solid ${active ? accent : theme.border.strong}`,
+    borderRadius: theme.radius.md,
+    cursor: hasIntel ? "pointer" : "default",
+    opacity: active ? 1 : 0.55,
+  };
+
+  const check: CSSProperties = {
+    flexShrink: 0,
+    width: 32,
+    height: 32,
+    borderRadius: theme.radius.full,
+    border: `1px solid ${completed && active ? theme.text.success : theme.border.strong}`,
+    background: completed && active ? theme.fill.successSubtle : theme.bg.base,
+    color: completed && active ? theme.text.success : theme.text.tertiary,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontFamily: theme.font.mono,
+    fontSize: 14,
+    fontWeight: theme.weight.semibold,
+    cursor: active ? "pointer" : "default",
+  };
+
+  const onCheck = (e: MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (active) onToggle();
+  };
+
+  const onPause = (e: MouseEvent<HTMLButtonElement>) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onToggleActive();
+  };
+
+  return (
+    <div style={card} onClick={hasIntel ? onIntel : undefined}>
+      <button
+        type="button"
+        aria-label={active ? `Toggle ${item.name}` : `${item.name} is paused`}
+        onClick={onCheck}
+        style={check}
+        disabled={!active}
+      >
+        {completed && active ? "✓" : ""}
+      </button>
+      <div style={{ flex: 1, minWidth: 0 }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "center",
+            gap: 8,
+            justifyContent: "space-between",
+          }}
+        >
+          <div
+            style={{
+              ...theme.font.body1,
+              fontFamily: theme.font.family,
+              fontWeight: theme.weight.semibold,
+              color: !active
+                ? theme.text.tertiary
+                : completed
+                  ? theme.text.success
+                  : theme.text.primary,
+              textDecoration: completed && active ? "line-through" : "none",
+              opacity: completed && active ? 0.8 : 1,
+            }}
+          >
+            {item.name}
+          </div>
+          <div style={{ display: "inline-flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
+            {!active ? (
+              <div
+                style={{
+                  padding: "2px 8px",
+                  borderRadius: theme.radius.sm,
+                  border: `1px solid ${theme.border.default}`,
+                  background: theme.fill.secondary,
+                  color: theme.text.tertiary,
+                  fontFamily: theme.font.mono,
+                  fontSize: 10,
+                  fontWeight: theme.weight.semibold,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                }}
+              >
+                Paused
+              </div>
+            ) : null}
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+                padding: "2px 8px",
+                borderRadius: theme.radius.sm,
+                border: `1px solid ${streak > 0 && active ? theme.border.default : theme.border.subtle}`,
+                background: streak > 0 && active ? theme.fill.warningSubtle : theme.fill.secondary,
+                color: streak > 0 && active ? theme.text.warning : theme.text.tertiary,
+                fontFamily: theme.font.mono,
+                fontSize: 11,
+                fontWeight: theme.weight.semibold,
+                flexShrink: 0,
+              }}
+            >
+              {streak}
+            </div>
+          </div>
+        </div>
+        <div style={{ marginTop: 4, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "baseline" }}>
+          <span
+            style={{
+              fontFamily: theme.font.mono,
+              fontSize: 11,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: theme.text.tertiary,
+            }}
+          >
+            Dosage
+          </span>
+          <span
+            style={{
+              fontFamily: theme.font.mono,
+              fontSize: 13,
+              fontWeight: theme.weight.medium,
+              color: completed && active ? theme.text.success : theme.text.primary,
+            }}
+          >
+            {item.dosage}
+          </span>
+        </div>
+        <div style={{ marginTop: 8, display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center" }}>
+          {hasIntel ? (
+            <div
+              style={{
+                fontFamily: theme.font.mono,
+                fontSize: 10,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                color: theme.text.accent,
+              }}
+            >
+              View intel
+            </div>
+          ) : null}
+          <button
+            type="button"
+            onClick={onPause}
+            style={{
+              border: `1px solid ${theme.border.default}`,
+              background: theme.fill.secondary,
+              color: theme.text.secondary,
+              borderRadius: theme.radius.sm,
+              padding: "3px 8px",
+              fontFamily: theme.font.mono,
+              fontSize: 10,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              cursor: "pointer",
+            }}
+          >
+            {active ? "Turn off" : "Turn on"}
+          </button>
+        </div>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          top: 6,
+          right: 8,
+          fontFamily: theme.font.mono,
+          fontSize: 9,
+          color: theme.text.tertiary,
+          pointerEvents: "none",
+          opacity: 0.5,
+        }}
+      >
+        ITEM_{String(index).padStart(3, "0")}
+      </div>
+    </div>
+  );
+}
+
+function SlotBlock(props: {
+  title: string;
+  slot: Slot;
+  items: Item[];
+  iso: string;
+  logs: Logs;
+  selected: Date;
+  itemActive: Record<string, boolean>;
+  onToggle: (slot: Slot, name: string) => void;
+  onToggleActive: (name: string) => void;
+  onIntel: (name: string) => void;
+}): ReactNode {
+  const theme = useGrokTheme();
+  const accent = props.slot === "Morning" ? theme.dataviz.categorical[0] : theme.dataviz.categorical[1];
+  const dayLog = props.logs[props.iso] ?? {};
+  const activeCount = props.items.filter((item) => props.itemActive[item.name] !== false).length;
+  const pausedCount = props.items.length - activeCount;
+
+  return (
+    <div style={{ marginTop: 24 }}>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "baseline",
+          gap: 12,
+          marginBottom: 12,
+          paddingBottom: 8,
+          borderBottom: `1px solid ${theme.border.subtle}`,
+        }}
+      >
+        <div
+          style={{
+            ...theme.font.heading3,
+            fontFamily: theme.font.family,
+            fontWeight: theme.weight.semibold,
+            color: theme.text.primary,
+            letterSpacing: "0.06em",
+            textTransform: "uppercase",
+          }}
+        >
+          {props.title}
+        </div>
+        <div
+          style={{
+            marginLeft: "auto",
+            fontFamily: theme.font.mono,
+            fontSize: 11,
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
+            color: accent,
+          }}
+        >
+          {activeCount} items{pausedCount > 0 ? ` · ${pausedCount} paused` : ""}
+        </div>
+      </div>
+      {props.items.map((item, index) => {
+        const active = props.itemActive[item.name] !== false;
+        return (
+          <ItemCard
+            key={`${props.slot}-${item.name}-${index}`}
+            item={item}
+            index={index}
+            slot={props.slot}
+            completed={Boolean(dayLog[logKey(props.slot, item.name)])}
+            streak={streakFor(props.logs, props.selected, props.slot, item.name, active)}
+            active={active}
+            onToggle={() => props.onToggle(props.slot, item.name)}
+            onToggleActive={() => props.onToggleActive(item.name)}
+            onIntel={() => props.onIntel(item.name)}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+export default function App() {
+  const theme = useGrokTheme();
+  const [selected, setSelected] = useState(() => startOfDay(new Date()));
+  const [logs, setLogs] = useState<Logs>(() => ({ ...HISTORICAL_LOGS }));
+  const [itemActive, setItemActive] = useState<Record<string, boolean>>(() => defaultActiveMap());
+  const [intelId, setIntelId] = useState<string | null>(null);
+
+  const iso = isoDate(selected);
+  const weekday = weekdayOf(selected);
+  const protocol = WEEKLY_SCHEDULE[weekday];
+  const todayIso = isoDate(startOfDay(new Date()));
+  const dayLog = logs[iso] ?? {};
+  const isOn = (name: string): boolean => itemActive[name] !== false;
+  const activeMorning = protocol.morning.filter((item) => isOn(item.name));
+  const activeEvening = protocol.evening.filter((item) => isOn(item.name));
+  const scheduledCount = activeMorning.length + activeEvening.length;
+  const checkedCount =
+    activeMorning.filter((item) => Boolean(dayLog[logKey("Morning", item.name)])).length +
+    activeEvening.filter((item) => Boolean(dayLog[logKey("Evening", item.name)])).length;
+  const adherence = scheduledCount > 0 ? Math.round((checkedCount / scheduledCount) * 100) : 0;
+  const intel = intelId ? COMPOUNDS[intelId] : undefined;
+
+  const toggle = (slot: Slot, name: string) => {
+    const key = logKey(slot, name);
+    setLogs((prev) => {
+      const current = { ...(prev[iso] ?? {}) };
+      current[key] = !current[key];
+      return { ...prev, [iso]: current };
+    });
+  };
+
+  const toggleActive = (name: string) => {
+    setItemActive((prev) => ({ ...prev, [name]: prev[name] === false }));
+  };
+
+  const setActive = (name: string, value: boolean) => {
+    setItemActive((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const openIntel = (name: string) => {
+    const id = compoundIdFor(name);
+    if (id) setIntelId(id);
+  };
+
+  const headerMeta: CSSProperties = {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 16,
+    alignItems: "baseline",
+    marginTop: 8,
+  };
+
+  const intelSection = intel ? (
+    <Section
+      heading={`Intel: ${intel.name}`}
+      actions={<Button label="Back to regimen" onClick={() => setIntelId(null)} />}
+    >
+      <Text>{intel.description}</Text>
+      <Section heading="Benefits">
+        <BulletList items={intel.benefits} />
+      </Section>
+      <Section heading="Mechanism of action">
+        <Text>{intel.mechanism}</Text>
+      </Section>
+    </Section>
+  ) : null;
+
+  return (
+    <Page
+      title="Fountain Life Tracker"
+      summary="Daily bio-metric regimen: check off morning and evening items, pause or resume any item, review streaks from past logs, and open intel or mixing notes for each compound."
+      width="wide"
+      palette={["#22D3EE", "#A855F7"]}
+    >
+      <Section
+        heading={weekday}
+        actions={
+          <Fragment>
+            <Button label="Previous" onClick={() => setSelected((d) => startOfDay(shiftDate(d, -1)))} />
+            <Button
+              label="Today"
+              variant={iso === todayIso ? "primary" : undefined}
+              onClick={() => setSelected(startOfDay(new Date()))}
+            />
+            <Button label="Next" onClick={() => setSelected((d) => startOfDay(shiftDate(d, 1)))} />
+          </Fragment>
+        }
+      >
+        <div style={headerMeta}>
+          <div
+            style={{
+              fontFamily: theme.font.mono,
+              fontSize: 13,
+              letterSpacing: "0.16em",
+              textTransform: "uppercase",
+              color: theme.dataviz.categorical[0],
+            }}
+          >
+            Active protocol // {protocolDateLabel(selected)}
+          </div>
+          <div
+            style={{
+              fontFamily: theme.font.mono,
+              fontSize: 13,
+              letterSpacing: "0.12em",
+              color: theme.text.secondary,
+            }}
+          >
+            {shortMonthDay(selected)}
+          </div>
+          <div
+            style={{
+              marginLeft: "auto",
+              fontFamily: theme.font.mono,
+              fontSize: 13,
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color:
+                adherence >= 100
+                  ? theme.text.success
+                  : adherence > 0
+                    ? theme.text.warning
+                    : theme.text.tertiary,
+            }}
+          >
+            Daily adherence {adherence}%
+          </div>
+        </div>
+        {SlotBlock({
+          title: "Morning",
+          slot: "Morning",
+          items: protocol.morning,
+          iso,
+          logs,
+          selected,
+          itemActive,
+          onToggle: toggle,
+          onToggleActive: toggleActive,
+          onIntel: openIntel,
+        })}
+        {SlotBlock({
+          title: "Evening",
+          slot: "Evening",
+          items: protocol.evening,
+          iso,
+          logs,
+          selected,
+          itemActive,
+          onToggle: toggle,
+          onToggleActive: toggleActive,
+          onIntel: openIntel,
+        })}
+      </Section>
+      <Section heading="Manage protocol" collapsible defaultOpen={true}>
+        <Text>
+          Pause or resume any pill or injectable. Paused items stay visible on their days, marked Paused, and do not count toward daily adherence or item counts. They also do not break streaks. Reloading this page restores the defaults. These start paused: Tirzepatide (Mounjaro), Fragment 176-191, BPC-157, TB-500, Ipamorelin and CJC-1295.
+        </Text>
+        <Table
+          columns={["Item", "Schedule", "Switch"]}
+          rows={PROTOCOL_ITEMS.map((entry) => {
+            const on = itemActive[entry.name] !== false;
+            return [
+              entry.name,
+              entry.schedule,
+              <Toggle
+                label={on ? "On" : "Paused"}
+                value={on}
+                onChange={(value: boolean) => setActive(entry.name, value)}
+              />,
+            ];
+          })}
+        />
+      </Section>
+      {intelSection}
+      <Section heading="Protocol notes and mixing instructions">
+        <Section heading="Reconstitution (once per vial)">
+          <Table
+            columns={["Item", "Instruction"]}
+            rows={RECONSTITUTION.map((row) => [row.item, row.instruction])}
+          />
+          <Text>
+            Fragment 176-191 item notes describe a 5 mg vial reconstituted with 2 mL bacteriostatic water; the reconstitution list above uses a 2 mg vial (10u = 100 mcg). Both figures are kept as recorded.
+          </Text>
+        </Section>
+        <Section heading="Administration notes">
+          <BulletList items={ADMINISTRATION_NOTES} />
+        </Section>
+        <Section heading="Weekly vial usage (current protocol)">
+          <Table columns={["Compound", "Rate"]} rows={WEEKLY_VIAL_USAGE} />
+        </Section>
+        <Section heading="Reserve stock">
+          <BulletList items={RESERVE_STOCK} />
+        </Section>
+        <Section heading="Future aggressive protocol (post-stock)">
+          <BulletList items={FUTURE_PROTOCOL} />
+        </Section>
+        <Callout tone="warning" lead="Advisory">
+          Verify all dosage units on an insulin syringe (100 units = 1 mL) before administration.
+        </Callout>
+      </Section>
+    </Page>
+  );
+}
+
+
+</cursor_untrusted_data_1337>

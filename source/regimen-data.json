@@ -138,6 +138,12 @@
      "dosage": "5 mg",
      "notes": "1 cap, evening — prostate health",
      "active": true
+    },
+    {
+     "name": "Nutrafol",
+     "dosage": "4 caps",
+     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "active": true
     }
    ]
   },
@@ -246,6 +252,12 @@
      "dosage": "5 mg",
      "notes": "1 cap, evening — prostate health",
      "active": true
+    },
+    {
+     "name": "Nutrafol",
+     "dosage": "4 caps",
+     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "active": true
     }
    ]
   },
@@ -353,6 +365,12 @@
      "name": "Tadalafil",
      "dosage": "5 mg",
      "notes": "1 cap, evening — prostate health",
+     "active": true
+    },
+    {
+     "name": "Nutrafol",
+     "dosage": "4 caps",
+     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
      "active": true
     }
    ]
@@ -480,6 +498,12 @@
      "dosage": "5 mg",
      "notes": "1 cap, evening — prostate health",
      "active": true
+    },
+    {
+     "name": "Nutrafol",
+     "dosage": "4 caps",
+     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "active": true
     }
    ]
   },
@@ -588,6 +612,12 @@
      "dosage": "5 mg",
      "notes": "1 cap, evening — prostate health",
      "active": true
+    },
+    {
+     "name": "Nutrafol",
+     "dosage": "4 caps",
+     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "active": true
     }
    ]
   },
@@ -653,6 +683,12 @@
      "name": "Tadalafil",
      "dosage": "5 mg",
      "notes": "1 cap, evening — prostate health",
+     "active": true
+    },
+    {
+     "name": "Nutrafol",
+     "dosage": "4 caps",
+     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
      "active": true
     }
    ]
@@ -731,6 +767,12 @@
      "name": "Tadalafil",
      "dosage": "5 mg",
      "notes": "1 cap, evening — prostate health",
+     "active": true
+    },
+    {
+     "name": "Nutrafol",
+     "dosage": "4 caps",
+     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
      "active": true
     }
    ]
@@ -1003,6 +1045,16 @@
     "Antioxidant"
    ],
    "mechanism": "Shuttles electrons in the mitochondrial electron transport chain and quenches free radicals."
+  },
+  "nutrafol": {
+   "id": "nutrafol",
+   "name": "Nutrafol",
+   "description": "A hair-growth nutraceutical, taken orally as capsules. Normally taken with a meal. Your dose: 4 caps every evening.",
+   "benefits": [
+    "Supports hair growth",
+    "Supports hair health"
+   ],
+   "mechanism": "Oral nutraceutical formulated with vitamins, minerals, and botanical extracts associated with hair growth."
   }
  },
  "reconstitution": [
@@ -1371,6 +1423,7 @@
   "TB-500": "tb-500",
   "GHK-Cu": "ghk-cu",
   "Tadalafil": "tadalafil",
+  "Nutrafol": "nutrafol",
   "Cagrilintide": "cagrilintide",
   "Retatrutide": "retatrutide",
   "Tirzepatide (Mounjaro)": "mounjaro"
