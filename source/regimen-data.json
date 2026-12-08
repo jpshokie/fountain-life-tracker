@@ -60,6 +60,12 @@
      "active": true
     },
     {
+     "name": "MIC + B12 (Lipo)",
+     "dosage": "1.5 mL (150u) = 1.5 mg B12 · Precision Medication Inc.",
+     "notes": "Vendor: Precision Medication Inc. Methionine 15 mg, Inositol 50 mg, Choline chloride (strength per label), Methylcobalamin 1 mg/mL injection. Label: inject 1–2 mL intramuscularly 1–2 times per week. Jeff's dose: 1.5 mL IM, twice a week, Monday and Thursday mornings (the Test Cyp days). Separate shot from Test Cyp (oil, don't mix). Exceeds 1 mL syringe: 2 draws of 75u or use a 3 mL syringe. Store refrigerated, protected from light; discard if faded or cloudy.",
+     "active": true
+    },
+    {
      "name": "Finasteride",
      "dosage": "5 mg",
      "notes": "1 cap, prostate health",
@@ -453,6 +459,12 @@
      "name": "HCG",
      "dosage": "10u (500 IU) · Kits4Less",
      "notes": "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 10,000 IU vial = 5,000 IU/mL. 500 IU = 10u (0.10 mL). On the Test Cyp days, AM, own syringe. Check estradiol.",
+     "active": true
+    },
+    {
+     "name": "MIC + B12 (Lipo)",
+     "dosage": "1.5 mL (150u) = 1.5 mg B12 · Precision Medication Inc.",
+     "notes": "Vendor: Precision Medication Inc. Methionine 15 mg, Inositol 50 mg, Choline chloride (strength per label), Methylcobalamin 1 mg/mL injection. Label: inject 1–2 mL intramuscularly 1–2 times per week. Jeff's dose: 1.5 mL IM, twice a week, Monday and Thursday mornings (the Test Cyp days). Separate shot from Test Cyp (oil, don't mix). Exceeds 1 mL syringe: 2 draws of 75u or use a 3 mL syringe. Store refrigerated, protected from light; discard if faded or cloudy.",
      "active": true
     },
     {
@@ -1159,6 +1171,16 @@
     "Antioxidant support"
    ],
    "mechanism": "A blend of metabolic, antioxidant, and anti-inflammatory ingredients marketed for healthy aging."
+  },
+  "mic-b12": {
+   "id": "mic-b12",
+   "name": "MIC + B12 (Lipo)",
+   "description": "A compounded intramuscular injection from Precision Medication Inc. (Rx 61523143, filled 2026-10-27): Methionine 15 mg, Inositol 50 mg, Choline chloride (strength per label), Methylcobalamin 1 mg/mL. Label: inject 1–2 mL intramuscularly 1–2 times per week. Your dose: 1.5 mL IM, twice a week, Monday and Thursday mornings, same days as Test Cyp.",
+   "benefits": [
+    "Lipotropic ingredients (methionine, inositol, choline)",
+    "Vitamin B12 (methylcobalamin)"
+   ],
+   "mechanism": "Combines lipotropic compounds (methionine, inositol, choline) with methylcobalamin (vitamin B12)."
   }
  },
  "reconstitution": [
@@ -1224,7 +1246,8 @@
   "Sildenafil 100 mg (as needed, not a scheduled daily item): max 1 dose per 24 hours. Not alongside daily Tadalafil without the prescriber's OK. No nitrates.",
   "Paused for now (kept so they can be turned back on): Fragment 176-191, BPC-157 (AM and PM), TB-500, Ipamorelin, CJC-1295. Tirzepatide stays paused.",
   "Retatrutide: 20u (6.0 mg) Sunday and 14u (4.2 mg) Thursday, with or after dinner. Starting at about 10 mg/week (10.2 mg on 2-unit marks).",
-  "Rounding: doses are rounded up to the 2-unit marks of 1 mL U-100 syringes (100u = 1 mL). The mg shown is what the rounded draw actually delivers."
+  "Rounding: doses are rounded up to the 2-unit marks of 1 mL U-100 syringes (100u = 1 mL). The mg shown is what the rounded draw actually delivers.",
+  "Storage: Test Cyp: room temp, do not refrigerate. MIC+B12: refrigerate."
  ],
  "weeklyVialUsage": [
   [
@@ -1515,6 +1538,7 @@
   "NAD+": "nad+",
   "Testosterone Cypionate": "testosterone",
   "HCG": "hcg",
+  "MIC + B12 (Lipo)": "mic-b12",
   "Finasteride": "finasteride",
   "Hormone Advantage": "hormone-advantage",
   "ProOmega 2000": "proomega",

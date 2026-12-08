@@ -161,10 +161,16 @@ const GHK_CU: Item = {
   notes: "Vendor: Kits4Less (in use). Vial size not yet confirmed; if the vial is under 3 mL, use 2 mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. 2.5 mL per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg, then 10u = 2.0 mg. 30 days on, 30 days off. Own syringe. If it stings, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u.",
   active: true,
 };
+const MIC_B12: Item = {
+  name: "MIC + B12 (Lipo)",
+  dosage: "1.5 mL (150u) = 1.5 mg B12 · Precision Medication Inc.",
+  notes: "Vendor: Precision Medication Inc. Methionine 15 mg, Inositol 50 mg, Choline chloride (strength per label), Methylcobalamin 1 mg/mL injection. Label: inject 1–2 mL intramuscularly 1–2 times per week. Jeff's dose: 1.5 mL IM, twice a week, Monday and Thursday mornings (the Test Cyp days). Separate shot from Test Cyp (oil, don't mix). Exceeds 1 mL syringe: 2 draws of 75u or use a 3 mL syringe. Store refrigerated, protected from light; discard if faded or cloudy.",
+  active: true,
+};
 
 const WEEKLY_SCHEDULE: Record<Weekday, { morning: Item[]; evening: Item[] }> = {
   Monday: {
-    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, TESTOSTERONE, HCG, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, TESTOSTERONE, HCG, MIC_B12, ...DAILY_MORNING_ORALS],
     evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, TB500, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Tuesday: {
@@ -176,7 +182,7 @@ const WEEKLY_SCHEDULE: Record<Weekday, { morning: Item[]; evening: Item[] }> = {
     evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Thursday: {
-    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, TESTOSTERONE, HCG, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, TESTOSTERONE, HCG, MIC_B12, ...DAILY_MORNING_ORALS],
     evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, RETATRUTIDE_THU, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Friday: {
@@ -463,6 +469,15 @@ const COMPOUNDS: Record<string, Compound> = {
     mechanism:
       "A blend of metabolic, antioxidant, and anti-inflammatory ingredients marketed for healthy aging.",
   },
+  "mic-b12": {
+    id: "mic-b12",
+    name: "MIC + B12 (Lipo)",
+    description:
+      "A compounded intramuscular injection from Precision Medication Inc. (Rx 61523143, filled 2026-10-27): Methionine 15 mg, Inositol 50 mg, Choline chloride (strength per label), Methylcobalamin 1 mg/mL. Label: inject 1–2 mL intramuscularly 1–2 times per week. Your dose: 1.5 mL IM, twice a week, Monday and Thursday mornings, same days as Test Cyp.",
+    benefits: ["Lipotropic ingredients (methionine, inositol, choline)", "Vitamin B12 (methylcobalamin)"],
+    mechanism:
+      "Combines lipotropic compounds (methionine, inositol, choline) with methylcobalamin (vitamin B12).",
+  },
 };
 
 const RECONSTITUTION: { item: string; instruction: string }[] = [
@@ -491,6 +506,7 @@ const ADMINISTRATION_NOTES = [
   "Paused for now (kept so they can be turned back on): Fragment 176-191, BPC-157 (AM and PM), TB-500, Ipamorelin, CJC-1295. Tirzepatide stays paused.",
   "Retatrutide: 20u (6.0 mg) Sunday and 14u (4.2 mg) Thursday, with or after dinner. Starting at about 10 mg/week (10.2 mg on 2-unit marks).",
   "Rounding: doses are rounded up to the 2-unit marks of 1 mL U-100 syringes (100u = 1 mL). The mg shown is what the rounded draw actually delivers.",
+  "Storage: Test Cyp: room temp, do not refrigerate. MIC+B12: refrigerate.",
 ];
 
 const WEEKLY_VIAL_USAGE: [string, string][] = [
@@ -825,6 +841,7 @@ function compoundIdFor(name: string): string | undefined {
   if (i.includes("nutrafol")) return "nutrafol";
   if (i.includes("armour")) return "armour-thyroid";
   if (i.includes("infinite")) return "infinite-longevity";
+  if (i.includes("mic")) return "mic-b12";
   return undefined;
 }
 

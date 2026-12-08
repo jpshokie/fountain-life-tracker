@@ -14,12 +14,12 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const slug = (id) => id.replace(/\+/g, "-plus");
 const linkifyDesc = (s) => esc(s).split(/(https:\/\/\S+)/).map((part) => /^https:\/\//.test(part) ? `<a href="${part}" target="_blank" rel="noopener">${part}</a>` : part.replace(/Kits4Less|AgelessRx/g, (v) => `<a class="vendor-link" href="${VENDORS[v]}" target="_blank" rel="noopener">${v}</a>`)).join("");
 const linkify = (s) =>
-  esc(s).replace(/Kits4Less|AgelessRx/g, (v) => `<a class="vendor-link" href="${VENDORS[v]}" target="_blank" rel="noopener">${v}</a>`);
+  esc(s).replace(/Kits4Less|AgelessRx|Precision Medication Inc\./g, (v) => VENDORS[v] ? `<a class="vendor-link" href="${VENDORS[v]}" target="_blank" rel="noopener">${v}</a>` : `<span class="vendor-link novendor">${v}</span>`);
 const vendorOf = (item) => {
-  const m = /Vendor: (Kits4Less|AgelessRx)/.exec(item.notes) || /· (Kits4Less|AgelessRx)/.exec(item.dosage);
+  const m = /Vendor: (Kits4Less|AgelessRx|Precision Medication Inc\.)/.exec(item.notes) || /· (Kits4Less|AgelessRx|Precision Medication Inc\.)/.exec(item.dosage);
   return m ? m[1] : null;
 };
-const vendorBadge = (v) => (v ? `<a class="badge vendor" href="${VENDORS[v]}" target="_blank" rel="noopener">${v} ↗</a>` : "");
+const vendorBadge = (v) => (v && !VENDORS[v] ? `<span class="badge vendor">${v}</span>` : v ? `<a class="badge vendor" href="${VENDORS[v]}" target="_blank" rel="noopener">${v} ↗</a>` : "");
 
 // lucide-style inline icons
 const svg = (inner, cls = "") => `<svg class="ic ${cls}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
@@ -51,7 +51,7 @@ const TABS = [
 const WD = D.weekdays;
 const compoundId = (n) => {
   const i = n.toLowerCase();
-  const r = [["frag", "frag-176-191"], ["hgh", "hgh"], ["testosterone", "testosterone"], ["glutathione", "glutathione"], ["nad", "nad+"], ["ipamorelin", "ipamorelin"], ["cjc", "cjc-1295"], ["tb-500", "tb-500"], ["bpc", "bpc-157"], ["retatrutide", "retatrutide"], ["hcg", "hcg"], ["cagrilintide", "cagrilintide"], ["ghk", "ghk-cu"], ["sildenafil", "sildenafil"], ["mounjaro", "mounjaro"], ["tirzepatide", "mounjaro"], ["tadalafil", "tadalafil"], ["finasteride", "finasteride"], ["hormone advantage", "hormone-advantage"], ["proomega", "proomega"], ["omega", "proomega"], ["homocysteine", "homocysteine-supreme"], ["creatine", "creatine"], ["multivitamin", "one-multi"], ["o.n.e", "one-multi"], ["dhea", "dhea"], ["coq", "coq10"], ["nutrafol", "nutrafol"], ["armour", "armour-thyroid"], ["infinite", "infinite-longevity"]];
+  const r = [["frag", "frag-176-191"], ["hgh", "hgh"], ["testosterone", "testosterone"], ["glutathione", "glutathione"], ["nad", "nad+"], ["ipamorelin", "ipamorelin"], ["cjc", "cjc-1295"], ["tb-500", "tb-500"], ["bpc", "bpc-157"], ["retatrutide", "retatrutide"], ["hcg", "hcg"], ["cagrilintide", "cagrilintide"], ["ghk", "ghk-cu"], ["sildenafil", "sildenafil"], ["mounjaro", "mounjaro"], ["tirzepatide", "mounjaro"], ["tadalafil", "tadalafil"], ["finasteride", "finasteride"], ["hormone advantage", "hormone-advantage"], ["proomega", "proomega"], ["omega", "proomega"], ["homocysteine", "homocysteine-supreme"], ["creatine", "creatine"], ["multivitamin", "one-multi"], ["o.n.e", "one-multi"], ["dhea", "dhea"], ["coq", "coq10"], ["nutrafol", "nutrafol"], ["armour", "armour-thyroid"], ["infinite", "infinite-longevity"], ["mic", "mic-b12"]];
   for (const [k, v] of r) if (i.includes(k)) return v;
   return null;
 };
@@ -81,7 +81,7 @@ const fmtDays = (days, slot) => {
 };
 const schedLabel = (o) => [o.am.length ? fmtDays(o.am, "morning") : null, o.pm.length ? fmtDays(o.pm, "evening") : null].filter(Boolean).join("; ");
 
-const injectable = (name) => { const b = name.toLowerCase(); return /testosterone|hgh|frag|bpc|tb-500|mounjaro|tirzepatide|nad|glutathione|hcg|retatrutide|cagrilintide|ghk|ipamorelin|cjc/.test(b); };
+const injectable = (name) => { const b = name.toLowerCase(); return /testosterone|hgh|frag|bpc|tb-500|mounjaro|tirzepatide|nad|glutathione|hcg|retatrutide|cagrilintide|ghk|ipamorelin|cjc|mic/.test(b); };
 const itemIcon = (name) => injectable(name)
   ? svg('<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/>')
   : svg('<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>');
@@ -283,6 +283,12 @@ page({
     b += `<section class="glass pad" id="${v.toLowerCase()}"><h2>${v}</h2><p><a class="btn" href="${url}" target="_blank" rel="noopener">Open ${url.replace("https://", "")} ↗</a></p>
 <h3 class="subh">In use</h3><ul>${inUse.map(li).join("") || "<li class='dim'>None</li>"}</ul>
 <h3 class="subh">Reserve</h3><ul>${reserve.map((r) => `<li>${linkify(r)}</li>`).join("") || "<li class='dim'>None</li>"}</ul></section>`;
+  }
+  const noUrl = [...new Set(uniq.map((o) => vendorOf(o.item)).filter((v) => v && !VENDORS[v]))];
+  for (const v of noUrl) {
+    const inUse = uniq.filter((o) => vendorOf(o.item) === v);
+    b += `<section class="glass pad" id="${v.toLowerCase().replace(/[^a-z0-9]+/g, "-")}"><h2>${v}</h2><p class="note">No vendor website recorded.</p>
+<h3 class="subh">In use</h3><ul>${inUse.map(li).join("")}</ul></section>`;
   }
   b += `<section class="glass pad"><h2>Vendor not recorded</h2><ul>${uniq.filter((o) => !vendorOf(o.item)).map(li).join("")}</ul></section></div>`;
   page({ file: "vendors.html", title: "Vendors", body: b });
