@@ -70,6 +70,13 @@ const DAILY_MORNING_ORALS: Item[] = [
   { name: "COQ10", dosage: "200 mg", notes: "2 caps", active: true },
 ];
 
+const ARMOUR_THYROID: Item = {
+  name: "Armour Thyroid",
+  dosage: "90 mg (1 tablet)",
+  notes: "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+  active: true,
+};
+
 const DAILY_EVENING_ORALS: Item[] = [
   { name: "Tadalafil", dosage: "5 mg", notes: "1 cap, evening — prostate health", active: true },
   { name: "Nutrafol", dosage: "4 caps", notes: "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.", active: true },
@@ -156,31 +163,31 @@ const GHK_CU: Item = {
 
 const WEEKLY_SCHEDULE: Record<Weekday, { morning: Item[]; evening: Item[] }> = {
   Monday: {
-    morning: [...WEEKDAY_MORNING_INJECTABLES, NAD, TESTOSTERONE, HCG, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, TESTOSTERONE, HCG, ...DAILY_MORNING_ORALS],
     evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, TB500, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Tuesday: {
-    morning: [...WEEKDAY_MORNING_INJECTABLES, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, ...DAILY_MORNING_ORALS],
     evening: [...WEEKDAY_EVENING_INJECTABLES, CAGRILINTIDE, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Wednesday: {
-    morning: [...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS],
     evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Thursday: {
-    morning: [...WEEKDAY_MORNING_INJECTABLES, TESTOSTERONE, HCG, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, TESTOSTERONE, HCG, ...DAILY_MORNING_ORALS],
     evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, RETATRUTIDE_THU, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Friday: {
-    morning: [...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS],
     evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Saturday: {
-    morning: [...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...DAILY_MORNING_ORALS],
     evening: [GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Sunday: {
-    morning: [...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...DAILY_MORNING_ORALS],
     evening: [TIRZEPATIDE, RETATRUTIDE_SUN, GHK_CU, ...DAILY_EVENING_ORALS],
   },
 };
@@ -436,6 +443,15 @@ const COMPOUNDS: Record<string, Compound> = {
     benefits: ["Supports hair growth", "Supports hair health"],
     mechanism:
       "Oral nutraceutical formulated with vitamins, minerals, and botanical extracts associated with hair growth.",
+  },
+  "armour-thyroid": {
+    id: "armour-thyroid",
+    name: "Armour Thyroid",
+    description:
+      "Desiccated porcine thyroid, a prescription thyroid hormone replacement containing both T4 (thyroxine) and T3 (triiodothyronine). Your dose: 90 mg (1 tablet) every morning.",
+    benefits: ["Thyroid hormone replacement", "Supports metabolism"],
+    mechanism:
+      "Supplies thyroid hormones (T4 and T3) to replace or supplement what the thyroid gland makes.",
   },
 };
 
@@ -797,6 +813,7 @@ function compoundIdFor(name: string): string | undefined {
   if (i.includes("dhea")) return "dhea";
   if (i.includes("coq")) return "coq10";
   if (i.includes("nutrafol")) return "nutrafol";
+  if (i.includes("armour")) return "armour-thyroid";
   return undefined;
 }
 

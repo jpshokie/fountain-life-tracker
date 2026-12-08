@@ -12,6 +12,12 @@
   "Monday": {
    "morning": [
     {
+     "name": "Armour Thyroid",
+     "dosage": "90 mg (1 tablet)",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "active": true
+    },
+    {
      "name": "HGH",
      "dosage": "12u (2.0 IU) · Kits4Less",
      "notes": "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.",
@@ -150,6 +156,12 @@
   "Tuesday": {
    "morning": [
     {
+     "name": "Armour Thyroid",
+     "dosage": "90 mg (1 tablet)",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "active": true
+    },
+    {
      "name": "HGH",
      "dosage": "12u (2.0 IU) · Kits4Less",
      "notes": "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.",
@@ -264,6 +276,12 @@
   "Wednesday": {
    "morning": [
     {
+     "name": "Armour Thyroid",
+     "dosage": "90 mg (1 tablet)",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "active": true
+    },
+    {
      "name": "HGH",
      "dosage": "12u (2.0 IU) · Kits4Less",
      "notes": "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.",
@@ -377,6 +395,12 @@
   },
   "Thursday": {
    "morning": [
+    {
+     "name": "Armour Thyroid",
+     "dosage": "90 mg (1 tablet)",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "active": true
+    },
     {
      "name": "HGH",
      "dosage": "12u (2.0 IU) · Kits4Less",
@@ -510,6 +534,12 @@
   "Friday": {
    "morning": [
     {
+     "name": "Armour Thyroid",
+     "dosage": "90 mg (1 tablet)",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "active": true
+    },
+    {
      "name": "HGH",
      "dosage": "12u (2.0 IU) · Kits4Less",
      "notes": "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.",
@@ -624,6 +654,12 @@
   "Saturday": {
    "morning": [
     {
+     "name": "Armour Thyroid",
+     "dosage": "90 mg (1 tablet)",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "active": true
+    },
+    {
      "name": "Finasteride",
      "dosage": "5 mg",
      "notes": "1 cap, prostate health",
@@ -695,6 +731,12 @@
   },
   "Sunday": {
    "morning": [
+    {
+     "name": "Armour Thyroid",
+     "dosage": "90 mg (1 tablet)",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "active": true
+    },
     {
      "name": "Finasteride",
      "dosage": "5 mg",
@@ -1055,6 +1097,16 @@
     "Supports hair health"
    ],
    "mechanism": "Oral nutraceutical formulated with vitamins, minerals, and botanical extracts associated with hair growth."
+  },
+  "armour-thyroid": {
+   "id": "armour-thyroid",
+   "name": "Armour Thyroid",
+   "description": "Desiccated porcine thyroid, a prescription thyroid hormone replacement containing both T4 (thyroxine) and T3 (triiodothyronine). Your dose: 90 mg (1 tablet) every morning.",
+   "benefits": [
+    "Thyroid hormone replacement",
+    "Supports metabolism"
+   ],
+   "mechanism": "Supplies thyroid hormones (T4 and T3) to replace or supplement what the thyroid gland makes."
   }
  },
  "reconstitution": [
@@ -1403,6 +1455,7 @@
   }
  },
  "compoundMap": {
+  "Armour Thyroid": "armour-thyroid",
   "HGH": "hgh",
   "Fragment 176-191": "frag-176-191",
   "Glutathione": "glutathione",
