@@ -8,9 +8,11 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const D = JSON.parse(fs.readFileSync(path.join(root, "source/regimen-data.json"), "utf8"));
 const OUT = path.join(root, "site");
 const VENDORS = { Kits4Less: "https://kits4less.is", AgelessRx: "https://www.agelessrx.com" };
+const PRODUCTS = { "Infinite Premium Longevity Support": "https://agelessrx.com/infinite-longevity-support/" };
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const slug = (id) => id.replace(/\+/g, "-plus");
+const linkifyDesc = (s) => esc(s).split(/(https:\/\/\S+)/).map((part) => /^https:\/\//.test(part) ? `<a href="${part}" target="_blank" rel="noopener">${part}</a>` : part.replace(/Kits4Less|AgelessRx/g, (v) => `<a class="vendor-link" href="${VENDORS[v]}" target="_blank" rel="noopener">${v}</a>`)).join("");
 const linkify = (s) =>
   esc(s).replace(/Kits4Less|AgelessRx/g, (v) => `<a class="vendor-link" href="${VENDORS[v]}" target="_blank" rel="noopener">${v}</a>`);
 const vendorOf = (item) => {
@@ -49,7 +51,7 @@ const TABS = [
 const WD = D.weekdays;
 const compoundId = (n) => {
   const i = n.toLowerCase();
-  const r = [["frag", "frag-176-191"], ["hgh", "hgh"], ["testosterone", "testosterone"], ["glutathione", "glutathione"], ["nad", "nad+"], ["ipamorelin", "ipamorelin"], ["cjc", "cjc-1295"], ["tb-500", "tb-500"], ["bpc", "bpc-157"], ["retatrutide", "retatrutide"], ["hcg", "hcg"], ["cagrilintide", "cagrilintide"], ["ghk", "ghk-cu"], ["sildenafil", "sildenafil"], ["mounjaro", "mounjaro"], ["tirzepatide", "mounjaro"], ["tadalafil", "tadalafil"], ["finasteride", "finasteride"], ["hormone advantage", "hormone-advantage"], ["proomega", "proomega"], ["omega", "proomega"], ["homocysteine", "homocysteine-supreme"], ["creatine", "creatine"], ["multivitamin", "one-multi"], ["o.n.e", "one-multi"], ["dhea", "dhea"], ["coq", "coq10"], ["nutrafol", "nutrafol"], ["armour", "armour-thyroid"]];
+  const r = [["frag", "frag-176-191"], ["hgh", "hgh"], ["testosterone", "testosterone"], ["glutathione", "glutathione"], ["nad", "nad+"], ["ipamorelin", "ipamorelin"], ["cjc", "cjc-1295"], ["tb-500", "tb-500"], ["bpc", "bpc-157"], ["retatrutide", "retatrutide"], ["hcg", "hcg"], ["cagrilintide", "cagrilintide"], ["ghk", "ghk-cu"], ["sildenafil", "sildenafil"], ["mounjaro", "mounjaro"], ["tirzepatide", "mounjaro"], ["tadalafil", "tadalafil"], ["finasteride", "finasteride"], ["hormone advantage", "hormone-advantage"], ["proomega", "proomega"], ["omega", "proomega"], ["homocysteine", "homocysteine-supreme"], ["creatine", "creatine"], ["multivitamin", "one-multi"], ["o.n.e", "one-multi"], ["dhea", "dhea"], ["coq", "coq10"], ["nutrafol", "nutrafol"], ["armour", "armour-thyroid"], ["infinite", "infinite-longevity"]];
   for (const [k, v] of r) if (i.includes(k)) return v;
   return null;
 };
@@ -151,9 +153,10 @@ function nameLink(name, rel = "") {
   const { info } = itemLinks(name, rel);
   return info ? `<a class="name-link" href="${info}">${esc(name)}</a>` : esc(name);
 }
+const productLink = (name) => (PRODUCTS[name] ? `<a class="lk prod" href="${PRODUCTS[name]}" target="_blank" rel="noopener">Product ↗</a>` : "");
 function linkRow(name, rel = "") {
   const { info, mix } = itemLinks(name, rel);
-  return `<div class="links">${info ? `<a class="lk info" href="${info}">ⓘ Info</a>` : ""}${mix ? `<a class="lk mix" href="${mix}">⚗ Mixing</a>` : ""}</div>`;
+  return `<div class="links">${info ? `<a class="lk info" href="${info}">ⓘ Info</a>` : ""}${mix ? `<a class="lk mix" href="${mix}">⚗ Mixing</a>` : ""}${productLink(name)}</div>`;
 }
 
 // glass card for static pages (Week)
@@ -215,7 +218,7 @@ page({
     const v = vendorOf(o.item);
     const { info, mix } = itemLinks(o.name);
     return `<tr data-item="${esc(o.name)}">
-<td><b>${info ? `<a class="name-link" href="${info}">${esc(o.name)}</a>` : esc(o.name)}</b><div class="links">${info ? `<a class="lk info" href="${info}">ⓘ Info</a>` : ""}${mix ? `<a class="lk mix" href="${mix}">⚗ Mixing</a>` : ""}</div></td>
+<td><b>${info ? `<a class="name-link" href="${info}">${esc(o.name)}</a>` : esc(o.name)}</b><div class="links">${info ? `<a class="lk info" href="${info}">ⓘ Info</a>` : ""}${mix ? `<a class="lk mix" href="${mix}">⚗ Mixing</a>` : ""}${productLink(o.name)}</div></td>
 <td>${esc(schedLabel(o))}</td>
 <td>${doseCell(o)}</td>
 <td>${v ? vendorBadge(v) : '<span class="dim">not recorded</span>'}</td>
@@ -272,7 +275,7 @@ page({
 
 // ===== Vendors =====
 {
-  const li = (o) => { const { info, mix } = itemLinks(o.name); return `<li>${info ? `<a class="name-link" href="${info}">${esc(o.name)}</a>` : esc(o.name)} — ${esc(o.item.dosage)}${o.active ? "" : " (paused)"}${mix ? ` · <a class="lk mix" href="${mix}">⚗ Mixing</a>` : ""}</li>`; };
+  const li = (o) => { const { info, mix } = itemLinks(o.name); return `<li>${info ? `<a class="name-link" href="${info}">${esc(o.name)}</a>` : esc(o.name)} — ${esc(o.item.dosage)}${o.active ? "" : " (paused)"}${mix ? ` · <a class="lk mix" href="${mix}">⚗ Mixing</a>` : ""}${PRODUCTS[o.name] ? ` · ${productLink(o.name)}` : ""}</li>`; };
   let b = `<div class="max4"><div class="pagehead"><h1>Vendors</h1><p class="lead">Vendor is shown for items where the regimen names one. Items with no vendor recorded are listed separately.</p></div>`;
   for (const [v, url] of Object.entries(VENDORS)) {
     const inUse = uniq.filter((o) => vendorOf(o.item) === v);
@@ -298,8 +301,8 @@ page({
     const usage = D.weeklyVialUsage.filter(([a]) => compoundId(a) === id);
     const mix = mixHref(id, "../");
     let body = `<div class="max3"><a class="backlink" href="../index.html">${ICON.back}BACK TO REGIMEN</a>
-<div class="pagehead"><div class="idtag">COMPOUND_ID: ${esc(id.toUpperCase())}</div><h1 class="big">${esc(c.name)}</h1><p class="lead">${esc(c.description)}</p>
-<div class="links big"><a class="lk info" href="../compounds.html">ⓘ All info</a>${mix ? `<a class="lk mix" href="${mix}">⚗ Mixing</a>` : ""}<a class="lk" href="../index.html">Today</a></div></div>`;
+<div class="pagehead"><div class="idtag">COMPOUND_ID: ${esc(id.toUpperCase())}</div><h1 class="big">${esc(c.name)}</h1><p class="lead">${linkifyDesc(c.description)}</p>
+<div class="links big"><a class="lk info" href="../compounds.html">ⓘ All info</a>${mix ? `<a class="lk mix" href="${mix}">⚗ Mixing</a>` : ""}${Object.entries(PRODUCTS).filter(([n]) => compoundId(n) === id).map(([, u]) => `<a class="lk prod" href="${u}" target="_blank" rel="noopener">Product ↗</a>`).join("")}<a class="lk" href="../index.html">Today</a></div></div>`;
     if (mine.length) {
       body += `<section class="glass pad cy"><h3 class="ph">YOUR DOSAGE</h3>`;
       for (const o0 of mine) for (const o1 of Object.values(o0.variants)) {
@@ -339,7 +342,7 @@ const clientData = {
   weekdays: WD,
   schedule: Object.fromEntries(WD.map((d) => [d, Object.fromEntries(["morning", "evening"].map((s) => [s, D.schedule[d][s].map((i) => {
     const id = compoundId(i.name);
-    return { ...i, vendor: vendorOf(i), slug: id ? slug(id) : null, mix: id && mixIds.has(id) ? `mixing.html#mix-${slug(id)}` : null, injectable: injectable(i.name) };
+    return { ...i, vendor: vendorOf(i), slug: id ? slug(id) : null, mix: id && mixIds.has(id) ? `mixing.html#mix-${slug(id)}` : null, injectable: injectable(i.name), product: PRODUCTS[i.name] || null };
   })]))])),
   vendors: VENDORS,
   historicalLogs: D.historicalLogs,

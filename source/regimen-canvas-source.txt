@@ -68,6 +68,7 @@ const DAILY_MORNING_ORALS: Item[] = [
   { name: "Creatine (Thorne)", dosage: "5 g", notes: "1 scoop, anytime", active: true },
   { name: "DHEA Sulfate", dosage: "25 mg", notes: "1 cap", active: true },
   { name: "COQ10", dosage: "200 mg", notes: "2 caps", active: true },
+  { name: "Infinite Premium Longevity Support", dosage: "3 caps (1 sachet) · AgelessRx", notes: "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.", active: true },
 ];
 
 const ARMOUR_THYROID: Item = {
@@ -453,6 +454,15 @@ const COMPOUNDS: Record<string, Compound> = {
     mechanism:
       "Supplies thyroid hormones (T4 and T3) to replace or supplement what the thyroid gland makes.",
   },
+  "infinite-longevity": {
+    id: "infinite-longevity",
+    name: "Infinite Premium Longevity Support (AgelessRx)",
+    description:
+      "An AgelessRx dietary supplement (not FDA-approved) taken as 3 capsules (1 sachet) daily. Per sachet: calcium alpha-ketoglutarate 1,000 mg, L-carnosine 500 mg, glucosamine sulfate 250 mg (shellfish-derived), quercetin 200 mg, curcumin 150 mg, pterostilbene 75 mg, and astaxanthin 2 mg. Source: https://agelessrxsupport.zendesk.com/hc/en-us/articles/51453249823763-How-to-Take-Infinite-Ingredients",
+    benefits: ["Longevity-focused supplement blend", "Antioxidant support"],
+    mechanism:
+      "A blend of metabolic, antioxidant, and anti-inflammatory ingredients marketed for healthy aging.",
+  },
 };
 
 const RECONSTITUTION: { item: string; instruction: string }[] = [
@@ -814,6 +824,7 @@ function compoundIdFor(name: string): string | undefined {
   if (i.includes("coq")) return "coq10";
   if (i.includes("nutrafol")) return "nutrafol";
   if (i.includes("armour")) return "armour-thyroid";
+  if (i.includes("infinite")) return "infinite-longevity";
   return undefined;
 }
 

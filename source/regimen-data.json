@@ -106,6 +106,12 @@
      "dosage": "200 mg",
      "notes": "2 caps",
      "active": true
+    },
+    {
+     "name": "Infinite Premium Longevity Support",
+     "dosage": "3 caps (1 sachet) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
+     "active": true
     }
    ],
    "evening": [
@@ -231,6 +237,12 @@
      "name": "COQ10",
      "dosage": "200 mg",
      "notes": "2 caps",
+     "active": true
+    },
+    {
+     "name": "Infinite Premium Longevity Support",
+     "dosage": "3 caps (1 sachet) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
      "active": true
     }
    ],
@@ -358,6 +370,12 @@
      "dosage": "200 mg",
      "notes": "2 caps",
      "active": true
+    },
+    {
+     "name": "Infinite Premium Longevity Support",
+     "dosage": "3 caps (1 sachet) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
+     "active": true
     }
    ],
    "evening": [
@@ -483,6 +501,12 @@
      "name": "COQ10",
      "dosage": "200 mg",
      "notes": "2 caps",
+     "active": true
+    },
+    {
+     "name": "Infinite Premium Longevity Support",
+     "dosage": "3 caps (1 sachet) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
      "active": true
     }
    ],
@@ -616,6 +640,12 @@
      "dosage": "200 mg",
      "notes": "2 caps",
      "active": true
+    },
+    {
+     "name": "Infinite Premium Longevity Support",
+     "dosage": "3 caps (1 sachet) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
+     "active": true
     }
    ],
    "evening": [
@@ -706,6 +736,12 @@
      "dosage": "200 mg",
      "notes": "2 caps",
      "active": true
+    },
+    {
+     "name": "Infinite Premium Longevity Support",
+     "dosage": "3 caps (1 sachet) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
+     "active": true
     }
    ],
    "evening": [
@@ -783,6 +819,12 @@
      "name": "COQ10",
      "dosage": "200 mg",
      "notes": "2 caps",
+     "active": true
+    },
+    {
+     "name": "Infinite Premium Longevity Support",
+     "dosage": "3 caps (1 sachet) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
      "active": true
     }
    ],
@@ -1107,6 +1149,16 @@
     "Supports metabolism"
    ],
    "mechanism": "Supplies thyroid hormones (T4 and T3) to replace or supplement what the thyroid gland makes."
+  },
+  "infinite-longevity": {
+   "id": "infinite-longevity",
+   "name": "Infinite Premium Longevity Support (AgelessRx)",
+   "description": "An AgelessRx dietary supplement (not FDA-approved) taken as 3 capsules (1 sachet) daily. Per sachet: calcium alpha-ketoglutarate 1,000 mg, L-carnosine 500 mg, glucosamine sulfate 250 mg (shellfish-derived), quercetin 200 mg, curcumin 150 mg, pterostilbene 75 mg, and astaxanthin 2 mg. Source: https://agelessrxsupport.zendesk.com/hc/en-us/articles/51453249823763-How-to-Take-Infinite-Ingredients",
+   "benefits": [
+    "Longevity-focused supplement blend",
+    "Antioxidant support"
+   ],
+   "mechanism": "A blend of metabolic, antioxidant, and anti-inflammatory ingredients marketed for healthy aging."
   }
  },
  "reconstitution": [
@@ -1471,6 +1523,7 @@
   "Creatine (Thorne)": "creatine",
   "DHEA Sulfate": "dhea",
   "COQ10": "coq10",
+  "Infinite Premium Longevity Support": "infinite-longevity",
   "Ipamorelin": "ipamorelin",
   "CJC-1295": "cjc-1295",
   "TB-500": "tb-500",

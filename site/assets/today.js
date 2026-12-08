@@ -37,7 +37,7 @@
     var cls = slot.toLowerCase();
     var name = it.slug ? '<a class="name-link" href="peptide/' + it.slug + '.html">' + F.esc(it.name) + "</a>" : F.esc(it.name);
     var links = '<div class="links">' + (it.slug ? '<a class="lk info" href="peptide/' + it.slug + '.html">ⓘ Info</a>' : "") + (it.mix ? '<a class="lk mix" href="' + it.mix + '">⚗ Mixing</a>' : "") +
-      (it.vendor && it.dosage.indexOf(it.vendor) < 0 ? '<a class="badge vendor" href="' + F.vendors[it.vendor] + '" target="_blank" rel="noopener">' + it.vendor + " ↗</a>" : "") + "</div>";
+      (it.product ? '<a class="lk prod" href="' + it.product + '" target="_blank" rel="noopener">Product ↗</a>' : "") + (it.vendor && it.dosage.indexOf(it.vendor) < 0 ? '<a class="badge vendor" href="' + F.vendors[it.vendor] + '" target="_blank" rel="noopener">' + it.vendor + " ↗</a>" : "") + "</div>";
     var btn = '<button class="taken' + (on ? " is-on" : "") + '" data-key="' + F.esc(key) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Taken, tap to undo " : "Mark taken ") + F.esc(it.name) + '">' +
       (on ? '<span class="tk-ic">' + ICON.check + '</span><span class="tk-t"><b>Taken</b><small>' + (ts ? F.fmtTime(ts, id) + " · " : "") + "tap to undo</small></span>"
           : '<span class="tk-ic empty"></span><span class="tk-t"><b>Taken</b><small>tap to confirm</small></span>') + "</button>";
