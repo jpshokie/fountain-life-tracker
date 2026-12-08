@@ -1,0 +1,1378 @@
+{
+ "weekdays": [
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+  "Sunday"
+ ],
+ "schedule": {
+  "Monday": {
+   "morning": [
+    {
+     "name": "HGH",
+     "dosage": "12u (2.0 IU) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.",
+     "active": true
+    },
+    {
+     "name": "Fragment 176-191",
+     "dosage": "15 units (daily)",
+     "notes": "Paused for now — can be turned back on. 5 mg vial reconstituted with 2 mL bacteriostatic water — fat loss",
+     "active": false
+    },
+    {
+     "name": "Glutathione",
+     "dosage": "50u (100 mg) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL, 10 mL vial, no mixing. 50u (0.50 mL) = 100 mg. Mon–Fri AM, alone. Use up the AgelessRx bottles first. Kits4Less 1,500 mg × 10 is frozen reserve (see Reserve stock).",
+     "active": true
+    },
+    {
+     "name": "BPC-157",
+     "dosage": "15 units",
+     "notes": "Paused for now — keep for injury. Gut lining, tendon/ligament repair",
+     "active": false
+    },
+    {
+     "name": "NAD+",
+     "dosage": "40u (0.40 mL) = 80 mg (AgelessRx 200 mg/mL) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL. 40u (0.40 mL) = 80 mg, Mon/Wed/Fri AM, alone, inject slowly. If you want more, 50u (0.50 mL) = 100 mg. Use up the AgelessRx bottles first. Kits4Less NAD+ 1,000 mg × 10 is frozen reserve (see Reserve stock).",
+     "active": true
+    },
+    {
+     "name": "Testosterone Cypionate",
+     "dosage": "38u (0.38 mL; 76 mg if 200 mg/mL)",
+     "notes": "200 mg/mL oil — IM, own syringe. Twice weekly: Sunday or Monday plus Wednesday or Thursday, 3–4 days apart. Listed here on Monday and Thursday mornings.",
+     "active": true
+    },
+    {
+     "name": "HCG",
+     "dosage": "10u (500 IU) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 10,000 IU vial = 5,000 IU/mL. 500 IU = 10u (0.10 mL). On the Test Cyp days, AM, own syringe. Check estradiol.",
+     "active": true
+    },
+    {
+     "name": "Finasteride",
+     "dosage": "5 mg",
+     "notes": "1 cap, prostate health",
+     "active": true
+    },
+    {
+     "name": "Hormone Advantage",
+     "dosage": "2 caps",
+     "notes": "With food — estrogen metabolism",
+     "active": true
+    },
+    {
+     "name": "ProOmega 2000",
+     "dosage": "2 caps",
+     "notes": "With food — omega-3",
+     "active": true
+    },
+    {
+     "name": "Homocysteine Supreme",
+     "dosage": "2 caps",
+     "notes": "With food — methylated B vitamins",
+     "active": true
+    },
+    {
+     "name": "O.N.E. Multivitamin",
+     "dosage": "1 cap",
+     "notes": "With food",
+     "active": true
+    },
+    {
+     "name": "Creatine (Thorne)",
+     "dosage": "5 g",
+     "notes": "1 scoop, anytime",
+     "active": true
+    },
+    {
+     "name": "DHEA Sulfate",
+     "dosage": "25 mg",
+     "notes": "1 cap",
+     "active": true
+    },
+    {
+     "name": "COQ10",
+     "dosage": "200 mg",
+     "notes": "2 caps",
+     "active": true
+    }
+   ],
+   "evening": [
+    {
+     "name": "Ipamorelin",
+     "dosage": "10 units",
+     "notes": "Paused for now — keep for injury. Natural GH production and sleep",
+     "active": false
+    },
+    {
+     "name": "BPC-157",
+     "dosage": "15 units",
+     "notes": "Paused for now — keep for injury. Gut lining, tendon/ligament repair",
+     "active": false
+    },
+    {
+     "name": "CJC-1295",
+     "dosage": "40 units",
+     "notes": "Paused for now — keep for injury. GH/IGF-1 and sleep — mix with Ipamorelin",
+     "active": false
+    },
+    {
+     "name": "TB-500",
+     "dosage": "50 units",
+     "notes": "Paused for now — keep for injury. Injury healing, inflammation, flexibility",
+     "active": false
+    },
+    {
+     "name": "GHK-Cu",
+     "dosage": "6u (1.2 mg) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Vial size not yet confirmed; if the vial is under 3 mL, use 2 mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. 2.5 mL per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg, then 10u = 2.0 mg. 30 days on, 30 days off. Own syringe. If it stings, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u.",
+     "active": true
+    },
+    {
+     "name": "Tadalafil",
+     "dosage": "5 mg",
+     "notes": "1 cap, evening — prostate health",
+     "active": true
+    }
+   ]
+  },
+  "Tuesday": {
+   "morning": [
+    {
+     "name": "HGH",
+     "dosage": "12u (2.0 IU) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.",
+     "active": true
+    },
+    {
+     "name": "Fragment 176-191",
+     "dosage": "15 units (daily)",
+     "notes": "Paused for now — can be turned back on. 5 mg vial reconstituted with 2 mL bacteriostatic water — fat loss",
+     "active": false
+    },
+    {
+     "name": "Glutathione",
+     "dosage": "50u (100 mg) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL, 10 mL vial, no mixing. 50u (0.50 mL) = 100 mg. Mon–Fri AM, alone. Use up the AgelessRx bottles first. Kits4Less 1,500 mg × 10 is frozen reserve (see Reserve stock).",
+     "active": true
+    },
+    {
+     "name": "BPC-157",
+     "dosage": "15 units",
+     "notes": "Paused for now — keep for injury. Gut lining, tendon/ligament repair",
+     "active": false
+    },
+    {
+     "name": "Finasteride",
+     "dosage": "5 mg",
+     "notes": "1 cap, prostate health",
+     "active": true
+    },
+    {
+     "name": "Hormone Advantage",
+     "dosage": "2 caps",
+     "notes": "With food — estrogen metabolism",
+     "active": true
+    },
+    {
+     "name": "ProOmega 2000",
+     "dosage": "2 caps",
+     "notes": "With food — omega-3",
+     "active": true
+    },
+    {
+     "name": "Homocysteine Supreme",
+     "dosage": "2 caps",
+     "notes": "With food — methylated B vitamins",
+     "active": true
+    },
+    {
+     "name": "O.N.E. Multivitamin",
+     "dosage": "1 cap",
+     "notes": "With food",
+     "active": true
+    },
+    {
+     "name": "Creatine (Thorne)",
+     "dosage": "5 g",
+     "notes": "1 scoop, anytime",
+     "active": true
+    },
+    {
+     "name": "DHEA Sulfate",
+     "dosage": "25 mg",
+     "notes": "1 cap",
+     "active": true
+    },
+    {
+     "name": "COQ10",
+     "dosage": "200 mg",
+     "notes": "2 caps",
+     "active": true
+    }
+   ],
+   "evening": [
+    {
+     "name": "Ipamorelin",
+     "dosage": "10 units",
+     "notes": "Paused for now — keep for injury. Natural GH production and sleep",
+     "active": false
+    },
+    {
+     "name": "BPC-157",
+     "dosage": "15 units",
+     "notes": "Paused for now — keep for injury. Gut lining, tendon/ligament repair",
+     "active": false
+    },
+    {
+     "name": "Cagrilintide",
+     "dosage": "6u (0.3 mg) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Vial size not yet confirmed. 2 mL per 10 mg vial = 5 mg/mL. Tuesday evening, weekly, own syringe (never with Retatrutide). Current step: weeks 1–4 6u = 0.3 mg. Ramp: weeks 5–8 10u = 0.5 mg. Later vials, 1 mL (10 mg/mL): 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg. Don't titrate Cagrilintide and Retatrutide at the same time. Vials last 28 days after mixing.",
+     "active": true
+    },
+    {
+     "name": "GHK-Cu",
+     "dosage": "6u (1.2 mg) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Vial size not yet confirmed; if the vial is under 3 mL, use 2 mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. 2.5 mL per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg, then 10u = 2.0 mg. 30 days on, 30 days off. Own syringe. If it stings, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u.",
+     "active": true
+    },
+    {
+     "name": "Tadalafil",
+     "dosage": "5 mg",
+     "notes": "1 cap, evening — prostate health",
+     "active": true
+    }
+   ]
+  },
+  "Wednesday": {
+   "morning": [
+    {
+     "name": "HGH",
+     "dosage": "12u (2.0 IU) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.",
+     "active": true
+    },
+    {
+     "name": "Fragment 176-191",
+     "dosage": "15 units (daily)",
+     "notes": "Paused for now — can be turned back on. 5 mg vial reconstituted with 2 mL bacteriostatic water — fat loss",
+     "active": false
+    },
+    {
+     "name": "Glutathione",
+     "dosage": "50u (100 mg) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL, 10 mL vial, no mixing. 50u (0.50 mL) = 100 mg. Mon–Fri AM, alone. Use up the AgelessRx bottles first. Kits4Less 1,500 mg × 10 is frozen reserve (see Reserve stock).",
+     "active": true
+    },
+    {
+     "name": "BPC-157",
+     "dosage": "15 units",
+     "notes": "Paused for now — keep for injury. Gut lining, tendon/ligament repair",
+     "active": false
+    },
+    {
+     "name": "NAD+",
+     "dosage": "40u (0.40 mL) = 80 mg (AgelessRx 200 mg/mL) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL. 40u (0.40 mL) = 80 mg, Mon/Wed/Fri AM, alone, inject slowly. If you want more, 50u (0.50 mL) = 100 mg. Use up the AgelessRx bottles first. Kits4Less NAD+ 1,000 mg × 10 is frozen reserve (see Reserve stock).",
+     "active": true
+    },
+    {
+     "name": "Finasteride",
+     "dosage": "5 mg",
+     "notes": "1 cap, prostate health",
+     "active": true
+    },
+    {
+     "name": "Hormone Advantage",
+     "dosage": "2 caps",
+     "notes": "With food — estrogen metabolism",
+     "active": true
+    },
+    {
+     "name": "ProOmega 2000",
+     "dosage": "2 caps",
+     "notes": "With food — omega-3",
+     "active": true
+    },
+    {
+     "name": "Homocysteine Supreme",
+     "dosage": "2 caps",
+     "notes": "With food — methylated B vitamins",
+     "active": true
+    },
+    {
+     "name": "O.N.E. Multivitamin",
+     "dosage": "1 cap",
+     "notes": "With food",
+     "active": true
+    },
+    {
+     "name": "Creatine (Thorne)",
+     "dosage": "5 g",
+     "notes": "1 scoop, anytime",
+     "active": true
+    },
+    {
+     "name": "DHEA Sulfate",
+     "dosage": "25 mg",
+     "notes": "1 cap",
+     "active": true
+    },
+    {
+     "name": "COQ10",
+     "dosage": "200 mg",
+     "notes": "2 caps",
+     "active": true
+    }
+   ],
+   "evening": [
+    {
+     "name": "Ipamorelin",
+     "dosage": "10 units",
+     "notes": "Paused for now — keep for injury. Natural GH production and sleep",
+     "active": false
+    },
+    {
+     "name": "BPC-157",
+     "dosage": "15 units",
+     "notes": "Paused for now — keep for injury. Gut lining, tendon/ligament repair",
+     "active": false
+    },
+    {
+     "name": "GHK-Cu",
+     "dosage": "6u (1.2 mg) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Vial size not yet confirmed; if the vial is under 3 mL, use 2 mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. 2.5 mL per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg, then 10u = 2.0 mg. 30 days on, 30 days off. Own syringe. If it stings, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u.",
+     "active": true
+    },
+    {
+     "name": "Tadalafil",
+     "dosage": "5 mg",
+     "notes": "1 cap, evening — prostate health",
+     "active": true
+    }
+   ]
+  },
+  "Thursday": {
+   "morning": [
+    {
+     "name": "HGH",
+     "dosage": "12u (2.0 IU) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.",
+     "active": true
+    },
+    {
+     "name": "Fragment 176-191",
+     "dosage": "15 units (daily)",
+     "notes": "Paused for now — can be turned back on. 5 mg vial reconstituted with 2 mL bacteriostatic water — fat loss",
+     "active": false
+    },
+    {
+     "name": "Glutathione",
+     "dosage": "50u (100 mg) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL, 10 mL vial, no mixing. 50u (0.50 mL) = 100 mg. Mon–Fri AM, alone. Use up the AgelessRx bottles first. Kits4Less 1,500 mg × 10 is frozen reserve (see Reserve stock).",
+     "active": true
+    },
+    {
+     "name": "BPC-157",
+     "dosage": "15 units",
+     "notes": "Paused for now — keep for injury. Gut lining, tendon/ligament repair",
+     "active": false
+    },
+    {
+     "name": "Testosterone Cypionate",
+     "dosage": "38u (0.38 mL; 76 mg if 200 mg/mL)",
+     "notes": "200 mg/mL oil — IM, own syringe. Twice weekly: Sunday or Monday plus Wednesday or Thursday, 3–4 days apart. Listed here on Monday and Thursday mornings.",
+     "active": true
+    },
+    {
+     "name": "HCG",
+     "dosage": "10u (500 IU) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 10,000 IU vial = 5,000 IU/mL. 500 IU = 10u (0.10 mL). On the Test Cyp days, AM, own syringe. Check estradiol.",
+     "active": true
+    },
+    {
+     "name": "Finasteride",
+     "dosage": "5 mg",
+     "notes": "1 cap, prostate health",
+     "active": true
+    },
+    {
+     "name": "Hormone Advantage",
+     "dosage": "2 caps",
+     "notes": "With food — estrogen metabolism",
+     "active": true
+    },
+    {
+     "name": "ProOmega 2000",
+     "dosage": "2 caps",
+     "notes": "With food — omega-3",
+     "active": true
+    },
+    {
+     "name": "Homocysteine Supreme",
+     "dosage": "2 caps",
+     "notes": "With food — methylated B vitamins",
+     "active": true
+    },
+    {
+     "name": "O.N.E. Multivitamin",
+     "dosage": "1 cap",
+     "notes": "With food",
+     "active": true
+    },
+    {
+     "name": "Creatine (Thorne)",
+     "dosage": "5 g",
+     "notes": "1 scoop, anytime",
+     "active": true
+    },
+    {
+     "name": "DHEA Sulfate",
+     "dosage": "25 mg",
+     "notes": "1 cap",
+     "active": true
+    },
+    {
+     "name": "COQ10",
+     "dosage": "200 mg",
+     "notes": "2 caps",
+     "active": true
+    }
+   ],
+   "evening": [
+    {
+     "name": "Ipamorelin",
+     "dosage": "10 units",
+     "notes": "Paused for now — keep for injury. Natural GH production and sleep",
+     "active": false
+    },
+    {
+     "name": "BPC-157",
+     "dosage": "15 units",
+     "notes": "Paused for now — keep for injury. Gut lining, tendon/ligament repair",
+     "active": false
+    },
+    {
+     "name": "CJC-1295",
+     "dosage": "40 units",
+     "notes": "Paused for now — keep for injury. GH/IGF-1 and sleep — mix with Ipamorelin",
+     "active": false
+    },
+    {
+     "name": "Retatrutide",
+     "dosage": "14u (4.2 mg) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 60 mg vial = 30 mg/mL. Thursday, with or after dinner: 14u (0.14 mL) = 4.2 mg. Split 20u Sun (6.0 mg) / 14u Thu (4.2 mg). Starting at about 10 mg/week (10.2 mg on 2-unit marks). Own syringe; never with Cagrilintide.",
+     "active": true
+    },
+    {
+     "name": "GHK-Cu",
+     "dosage": "6u (1.2 mg) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Vial size not yet confirmed; if the vial is under 3 mL, use 2 mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. 2.5 mL per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg, then 10u = 2.0 mg. 30 days on, 30 days off. Own syringe. If it stings, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u.",
+     "active": true
+    },
+    {
+     "name": "Tadalafil",
+     "dosage": "5 mg",
+     "notes": "1 cap, evening — prostate health",
+     "active": true
+    }
+   ]
+  },
+  "Friday": {
+   "morning": [
+    {
+     "name": "HGH",
+     "dosage": "12u (2.0 IU) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). HGH Titan ~33.6 IU vial, confirmed 3 mL vial. + 2.0 mL BAC = 16.8 IU/mL. 2 IU = 12u (0.12 mL). Mon–Fri AM fasted, alone. If cloudy, add 1 mL and use 18u.",
+     "active": true
+    },
+    {
+     "name": "Fragment 176-191",
+     "dosage": "15 units (daily)",
+     "notes": "Paused for now — can be turned back on. 5 mg vial reconstituted with 2 mL bacteriostatic water — fat loss",
+     "active": false
+    },
+    {
+     "name": "Glutathione",
+     "dosage": "50u (100 mg) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL, 10 mL vial, no mixing. 50u (0.50 mL) = 100 mg. Mon–Fri AM, alone. Use up the AgelessRx bottles first. Kits4Less 1,500 mg × 10 is frozen reserve (see Reserve stock).",
+     "active": true
+    },
+    {
+     "name": "BPC-157",
+     "dosage": "15 units",
+     "notes": "Paused for now — keep for injury. Gut lining, tendon/ligament repair",
+     "active": false
+    },
+    {
+     "name": "NAD+",
+     "dosage": "40u (0.40 mL) = 80 mg (AgelessRx 200 mg/mL) · AgelessRx",
+     "notes": "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL. 40u (0.40 mL) = 80 mg, Mon/Wed/Fri AM, alone, inject slowly. If you want more, 50u (0.50 mL) = 100 mg. Use up the AgelessRx bottles first. Kits4Less NAD+ 1,000 mg × 10 is frozen reserve (see Reserve stock).",
+     "active": true
+    },
+    {
+     "name": "Finasteride",
+     "dosage": "5 mg",
+     "notes": "1 cap, prostate health",
+     "active": true
+    },
+    {
+     "name": "Hormone Advantage",
+     "dosage": "2 caps",
+     "notes": "With food — estrogen metabolism",
+     "active": true
+    },
+    {
+     "name": "ProOmega 2000",
+     "dosage": "2 caps",
+     "notes": "With food — omega-3",
+     "active": true
+    },
+    {
+     "name": "Homocysteine Supreme",
+     "dosage": "2 caps",
+     "notes": "With food — methylated B vitamins",
+     "active": true
+    },
+    {
+     "name": "O.N.E. Multivitamin",
+     "dosage": "1 cap",
+     "notes": "With food",
+     "active": true
+    },
+    {
+     "name": "Creatine (Thorne)",
+     "dosage": "5 g",
+     "notes": "1 scoop, anytime",
+     "active": true
+    },
+    {
+     "name": "DHEA Sulfate",
+     "dosage": "25 mg",
+     "notes": "1 cap",
+     "active": true
+    },
+    {
+     "name": "COQ10",
+     "dosage": "200 mg",
+     "notes": "2 caps",
+     "active": true
+    }
+   ],
+   "evening": [
+    {
+     "name": "Ipamorelin",
+     "dosage": "10 units",
+     "notes": "Paused for now — keep for injury. Natural GH production and sleep",
+     "active": false
+    },
+    {
+     "name": "BPC-157",
+     "dosage": "15 units",
+     "notes": "Paused for now — keep for injury. Gut lining, tendon/ligament repair",
+     "active": false
+    },
+    {
+     "name": "GHK-Cu",
+     "dosage": "6u (1.2 mg) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Vial size not yet confirmed; if the vial is under 3 mL, use 2 mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. 2.5 mL per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg, then 10u = 2.0 mg. 30 days on, 30 days off. Own syringe. If it stings, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u.",
+     "active": true
+    },
+    {
+     "name": "Tadalafil",
+     "dosage": "5 mg",
+     "notes": "1 cap, evening — prostate health",
+     "active": true
+    }
+   ]
+  },
+  "Saturday": {
+   "morning": [
+    {
+     "name": "Finasteride",
+     "dosage": "5 mg",
+     "notes": "1 cap, prostate health",
+     "active": true
+    },
+    {
+     "name": "Hormone Advantage",
+     "dosage": "2 caps",
+     "notes": "With food — estrogen metabolism",
+     "active": true
+    },
+    {
+     "name": "ProOmega 2000",
+     "dosage": "2 caps",
+     "notes": "With food — omega-3",
+     "active": true
+    },
+    {
+     "name": "Homocysteine Supreme",
+     "dosage": "2 caps",
+     "notes": "With food — methylated B vitamins",
+     "active": true
+    },
+    {
+     "name": "O.N.E. Multivitamin",
+     "dosage": "1 cap",
+     "notes": "With food",
+     "active": true
+    },
+    {
+     "name": "Creatine (Thorne)",
+     "dosage": "5 g",
+     "notes": "1 scoop, anytime",
+     "active": true
+    },
+    {
+     "name": "DHEA Sulfate",
+     "dosage": "25 mg",
+     "notes": "1 cap",
+     "active": true
+    },
+    {
+     "name": "COQ10",
+     "dosage": "200 mg",
+     "notes": "2 caps",
+     "active": true
+    }
+   ],
+   "evening": [
+    {
+     "name": "GHK-Cu",
+     "dosage": "6u (1.2 mg) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Vial size not yet confirmed; if the vial is under 3 mL, use 2 mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. 2.5 mL per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg, then 10u = 2.0 mg. 30 days on, 30 days off. Own syringe. If it stings, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u.",
+     "active": true
+    },
+    {
+     "name": "Tadalafil",
+     "dosage": "5 mg",
+     "notes": "1 cap, evening — prostate health",
+     "active": true
+    }
+   ]
+  },
+  "Sunday": {
+   "morning": [
+    {
+     "name": "Finasteride",
+     "dosage": "5 mg",
+     "notes": "1 cap, prostate health",
+     "active": true
+    },
+    {
+     "name": "Hormone Advantage",
+     "dosage": "2 caps",
+     "notes": "With food — estrogen metabolism",
+     "active": true
+    },
+    {
+     "name": "ProOmega 2000",
+     "dosage": "2 caps",
+     "notes": "With food — omega-3",
+     "active": true
+    },
+    {
+     "name": "Homocysteine Supreme",
+     "dosage": "2 caps",
+     "notes": "With food — methylated B vitamins",
+     "active": true
+    },
+    {
+     "name": "O.N.E. Multivitamin",
+     "dosage": "1 cap",
+     "notes": "With food",
+     "active": true
+    },
+    {
+     "name": "Creatine (Thorne)",
+     "dosage": "5 g",
+     "notes": "1 scoop, anytime",
+     "active": true
+    },
+    {
+     "name": "DHEA Sulfate",
+     "dosage": "25 mg",
+     "notes": "1 cap",
+     "active": true
+    },
+    {
+     "name": "COQ10",
+     "dosage": "200 mg",
+     "notes": "2 caps",
+     "active": true
+    }
+   ],
+   "evening": [
+    {
+     "name": "Tirzepatide (Mounjaro)",
+     "dosage": "10-15 mg",
+     "notes": "Subcutaneous, once weekly — titrate from 10mg to 15mg",
+     "active": false
+    },
+    {
+     "name": "Retatrutide",
+     "dosage": "20u (6.0 mg) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Confirmed 3 mL vial. 2 mL per 60 mg vial = 30 mg/mL. Sunday, with or after dinner: 20u (0.20 mL) = 6.0 mg. Split 20u Sun (6.0 mg) / 14u Thu (4.2 mg). Starting at about 10 mg/week (10.2 mg on 2-unit marks). Own syringe; never with Cagrilintide.",
+     "active": true
+    },
+    {
+     "name": "GHK-Cu",
+     "dosage": "6u (1.2 mg) · Kits4Less",
+     "notes": "Vendor: Kits4Less (in use). Vial size not yet confirmed; if the vial is under 3 mL, use 2 mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. 2.5 mL per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg, then 10u = 2.0 mg. 30 days on, 30 days off. Own syringe. If it stings, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u.",
+     "active": true
+    },
+    {
+     "name": "Tadalafil",
+     "dosage": "5 mg",
+     "notes": "1 cap, evening — prostate health",
+     "active": true
+    }
+   ]
+  }
+ },
+ "compounds": {
+  "hgh": {
+   "id": "hgh",
+   "name": "Human Growth Hormone (HGH)",
+   "description": "A vital peptide hormone that stimulates growth, cell reproduction, and cell regeneration.",
+   "benefits": [
+    "Accelerated muscle recovery",
+    "Fat loss (lipolysis)",
+    "Improved skin elasticity",
+    "Enhanced sleep quality",
+    "Increased bone density"
+   ],
+   "mechanism": "Stimulates the liver to produce IGF-1, which drives anabolic and regenerative effects throughout the body."
+  },
+  "frag-176-191": {
+   "id": "frag-176-191",
+   "name": "Fragment 176-191",
+   "description": "A modified fragment of the HGH molecule isolated for its fat-burning properties without the glycemic side effects of full HGH.",
+   "benefits": [
+    "Targeted fat loss",
+    "Inhibits fat formation",
+    "No effect on insulin sensitivity",
+    "Does not increase appetite"
+   ],
+   "mechanism": "Directly stimulates lipolysis and inhibits lipogenesis by mimicking the fat-metabolizing portion of the GH molecule."
+  },
+  "testosterone": {
+   "id": "testosterone",
+   "name": "Testosterone Cypionate",
+   "description": "Long-acting injectable testosterone ester used for testosterone replacement therapy.",
+   "benefits": [
+    "Increased muscle mass and strength",
+    "Enhanced libido and sexual function",
+    "Improved mood and cognition",
+    "Better energy levels"
+   ],
+   "mechanism": "Binds to androgen receptors to promote protein synthesis and androgenic effects."
+  },
+  "glutathione": {
+   "id": "glutathione",
+   "name": "Glutathione",
+   "description": "The body's master antioxidant, crucial for detoxification and immune health.",
+   "benefits": [
+    "Liver detoxification",
+    "Reduces oxidative stress",
+    "Brightens skin",
+    "Supports immune function"
+   ],
+   "mechanism": "Neutralizes free radicals and reactive oxygen species, and facilitates the excretion of toxins."
+  },
+  "nad+": {
+   "id": "nad+",
+   "name": "NAD+",
+   "description": "Nicotinamide Adenine Dinucleotide, a coenzyme found in all living cells, essential for energy production.",
+   "benefits": [
+    "DNA repair",
+    "Mental clarity and focus",
+    "Cellular energy (ATP)",
+    "Metabolic function"
+   ],
+   "mechanism": "Crucial for mitochondrial function and serves as a substrate for sirtuins and PARPs (DNA repair enzymes)."
+  },
+  "ipamorelin": {
+   "id": "ipamorelin",
+   "name": "Ipamorelin",
+   "description": "A selective Growth Hormone Secretagogue that stimulates the release of natural growth hormone.",
+   "benefits": [
+    "Increases natural GH production",
+    "Improves sleep quality",
+    "No significant rise in cortisol or hunger",
+    "Supports recovery and anti-aging"
+   ],
+   "mechanism": "Mimics ghrelin and binds the GHS receptor to pulse the pituitary into releasing GH."
+  },
+  "cjc-1295": {
+   "id": "cjc-1295",
+   "name": "CJC-1295",
+   "description": "A synthetic GHRH analog that elevates growth hormone and IGF-1.",
+   "benefits": [
+    "Elevated GH and IGF-1",
+    "Increased protein synthesis",
+    "Deeper sleep"
+   ],
+   "mechanism": "Stimulates the pituitary to secrete growth hormone over an extended window."
+  },
+  "tb-500": {
+   "id": "tb-500",
+   "name": "TB-500",
+   "description": "A synthetic version of Thymosin Beta-4, a naturally occurring peptide involved in healing.",
+   "benefits": [
+    "Tendon, ligament, and muscle healing",
+    "Reduces inflammation",
+    "Improves flexibility",
+    "Promotes cell migration"
+   ],
+   "mechanism": "Upregulates actin to promote tissue repair and reduce inflammation."
+  },
+  "bpc-157": {
+   "id": "bpc-157",
+   "name": "BPC-157",
+   "description": "Body Protection Compound-157, a peptide derived from gastric juice known for healing.",
+   "benefits": [
+    "Heals gut lining",
+    "Tendon and ligament repair",
+    "Protects organs",
+    "Reduces inflammation"
+   ],
+   "mechanism": "Promotes angiogenesis and upregulates growth hormone receptors in tendon fibroblasts."
+  },
+  "retatrutide": {
+   "id": "retatrutide",
+   "name": "Retatrutide (LY3437943)",
+   "description": "A once-weekly triple agonist of GIP, GLP-1, and glucagon receptors. Still investigational (Phase 3, not FDA-approved). Half-life is about 6 days. Take on the same days and time each week; evening is often preferred so gastrointestinal side effects can be slept through. 12 mg/week total equals the top dose studied in trials, which was given once weekly.",
+   "benefits": [
+    "Weight and fat loss",
+    "Appetite suppression",
+    "Improved glycemic control",
+    "Liver fat reduction"
+   ],
+   "mechanism": "Activates GIP and GLP-1 receptors (satiety, insulin) plus the glucagon receptor (energy expenditure, hepatic fat oxidation)."
+  },
+  "mounjaro": {
+   "id": "mounjaro",
+   "name": "Tirzepatide (Mounjaro)",
+   "description": "A dual GIP and GLP-1 receptor agonist used for body recomposition and blood sugar control.",
+   "benefits": [
+    "Body recomposition",
+    "Appetite suppression",
+    "Improved insulin sensitivity",
+    "Blood sugar regulation"
+   ],
+   "mechanism": "Mimics GLP-1 and GIP to signal satiety to the brain and improve how the body handles sugar."
+  },
+  "tadalafil": {
+   "id": "tadalafil",
+   "name": "Tadalafil",
+   "description": "Long-acting PDE5 inhibitor used here for prostate health.",
+   "benefits": [
+    "Prostate health",
+    "Improved urinary flow",
+    "Vascular support"
+   ],
+   "mechanism": "Inhibits PDE5, relaxing smooth muscle and improving blood flow."
+  },
+  "finasteride": {
+   "id": "finasteride",
+   "name": "Finasteride",
+   "description": "5-alpha-reductase inhibitor used for prostate health.",
+   "benefits": [
+    "Reduces prostate size",
+    "Supports urinary symptoms"
+   ],
+   "mechanism": "Blocks conversion of testosterone to dihydrotestosterone (DHT)."
+  },
+  "hormone-advantage": {
+   "id": "hormone-advantage",
+   "name": "Hormone Advantage",
+   "description": "Supplement supporting healthy estrogen metabolism while on testosterone.",
+   "benefits": [
+    "Estrogen metabolism support",
+    "Hormone balance"
+   ],
+   "mechanism": "Provides DIM and other co-factors that shift estrogen metabolism toward favorable pathways."
+  },
+  "proomega": {
+   "id": "proomega",
+   "name": "ProOmega 2000",
+   "description": "High-potency fish oil providing concentrated EPA and DHA.",
+   "benefits": [
+    "Cardiovascular support",
+    "Anti-inflammatory",
+    "Brain and joint health"
+   ],
+   "mechanism": "Supplies long-chain omega-3 fatty acids that modulate inflammatory pathways."
+  },
+  "homocysteine-supreme": {
+   "id": "homocysteine-supreme",
+   "name": "Homocysteine Supreme",
+   "description": "Methylated B-vitamin complex targeting healthy homocysteine levels.",
+   "benefits": [
+    "Supports methylation",
+    "Cardiovascular health",
+    "Cognitive support"
+   ],
+   "mechanism": "Delivers active forms of B6, B12, and folate that drive homocysteine remethylation."
+  },
+  "creatine": {
+   "id": "creatine",
+   "name": "Creatine (Thorne)",
+   "description": "Creatine monohydrate, the most studied performance supplement.",
+   "benefits": [
+    "Strength and power output",
+    "Lean muscle support",
+    "Cognitive support"
+   ],
+   "mechanism": "Saturates muscle phosphocreatine stores, accelerating ATP regeneration during high-intensity work."
+  },
+  "one-multi": {
+   "id": "one-multi",
+   "name": "O.N.E. Multivitamin",
+   "description": "Once-daily multivitamin replacing 10x Optimize.",
+   "benefits": [
+    "Daily micronutrient coverage",
+    "Methylated B vitamins",
+    "Antioxidant support"
+   ],
+   "mechanism": "Comprehensive vitamin and mineral blend in bioavailable forms."
+  },
+  "dhea": {
+   "id": "dhea",
+   "name": "DHEA Sulfate",
+   "description": "Adrenal-derived hormone precursor supporting hormonal balance.",
+   "benefits": [
+    "Hormone precursor support",
+    "Energy and mood"
+   ],
+   "mechanism": "Serves as a precursor for both androgens and estrogens in target tissues."
+  },
+  "hcg": {
+   "id": "hcg",
+   "name": "HCG (Human Chorionic Gonadotropin)",
+   "description": "A hormone that mimics LH and signals the testes to keep producing testosterone and sperm. Often paired with testosterone to limit testicular shrinkage and preserve fertility. Mixing: 2 mL BAC per 10,000 IU vial = 5,000 IU/mL, so 500 IU = 10u (0.10 mL). Taken on the Test Cyp days in the morning, in its own syringe. HCG may raise estradiol, so check estradiol labs.",
+   "benefits": [
+    "Supports natural testosterone production in the testes",
+    "Helps preserve fertility and testicular size on TRT"
+   ],
+   "mechanism": "Binds LH receptors on testicular Leydig cells, stimulating intratesticular testosterone."
+  },
+  "cagrilintide": {
+   "id": "cagrilintide",
+   "name": "Cagrilintide",
+   "description": "A long-acting amylin analogue, injected once weekly, that increases fullness and reduces appetite. Mixing: 2 mL BAC per 10 mg vial = 5 mg/mL, Tuesday evening, own syringe, never with Retatrutide. Ramp, rounded to 2-unit marks: weeks 1–4 6u = 0.3 mg; weeks 5–8 10u = 0.5 mg; later vials mixed with 1 mL (10 mg/mL): 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg. Do not titrate Cagrilintide and Retatrutide at the same time, because both cause GI side effects. Mixed vials last 28 days.",
+   "benefits": [
+    "Appetite and portion control",
+    "Added weight loss when combined with GLP-1-type drugs in trials"
+   ],
+   "mechanism": "Activates amylin receptors in the brain to slow gastric emptying and increase satiety."
+  },
+  "ghk-cu": {
+   "id": "ghk-cu",
+   "name": "GHK-Cu (Copper Peptide)",
+   "description": "A copper-binding tripeptide studied for skin, wound healing and tissue remodeling. Subcutaneous dosing of about 1–2 mg daily is clinic convention, not trial data. Mixing: 2.5 mL BAC per 50 mg vial = 20 mg/mL. Nightly at bedtime, 2+ hours after food. Days 1–14: 6u = 1.2 mg; then 10u = 2.0 mg. Cycle 30 days on, 30 days off. Own syringe. It often stings; if so, dilute to 5 mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u. Inject slowly, at room temperature, and rotate sites.",
+   "benefits": [
+    "Skin quality and collagen support",
+    "Wound healing and tissue repair"
+   ],
+   "mechanism": "Delivers copper and modulates genes involved in collagen production and tissue remodeling."
+  },
+  "sildenafil": {
+   "id": "sildenafil",
+   "name": "Sildenafil (Viagra) 100 mg",
+   "description": "An oral PDE5 inhibitor taken as needed, not on a schedule. Max 1 dose per 24 hours. Do not take it alongside daily Tadalafil without the prescriber's OK, and never with nitrates.",
+   "benefits": [
+    "Supports erectile function when sexually stimulated"
+   ],
+   "mechanism": "Inhibits PDE5, increasing blood flow to erectile tissue."
+  },
+  "coq10": {
+   "id": "coq10",
+   "name": "CoQ10",
+   "description": "Ubiquinone, a mitochondrial coenzyme essential for cellular energy production.",
+   "benefits": [
+    "Mitochondrial energy",
+    "Cardiovascular support",
+    "Antioxidant"
+   ],
+   "mechanism": "Shuttles electrons in the mitochondrial electron transport chain and quenches free radicals."
+  }
+ },
+ "reconstitution": [
+  {
+   "item": "HGH Titan (~33.6 IU Vial) · Kits4Less",
+   "instruction": "Confirmed 3 mL vial. Add 2.0mL BAC → 16.8 IU/mL → 2 IU = 12u (0.12mL). If cloudy, add 1mL and use 18u."
+  },
+  {
+   "item": "Glutathione · AgelessRx (in use)",
+   "instruction": "Premixed 200 mg/mL, 10 mL vial. No mixing. 50u (0.50mL) = 100 mg."
+  },
+  {
+   "item": "NAD+ · AgelessRx (in use)",
+   "instruction": "AgelessRx 200 mg/mL. No mixing. 40u (0.40mL) = 80 mg, Mon/Wed/Fri. If you want more, 50u (0.50mL) = 100 mg. Inject slowly."
+  },
+  {
+   "item": "Retatrutide (60mg Vial) · Kits4Less",
+   "instruction": "Confirmed 3 mL vial. Add 2mL BAC → 30 mg/mL → Sun 20u (0.20mL) = 6.0 mg, Thu 14u (0.14mL) = 4.2 mg. Starting at about 10 mg/week (10.2 mg on 2-unit marks)."
+  },
+  {
+   "item": "HCG (10,000 IU Vial) · Kits4Less",
+   "instruction": "Confirmed 3 mL vial. Add 2mL BAC → 5,000 IU/mL → 500 IU = 10u (0.10mL)"
+  },
+  {
+   "item": "Cagrilintide (10mg Vial) · Kits4Less",
+   "instruction": "Vial size not yet confirmed. Add 2mL BAC → 5 mg/mL → Weeks 1–4: 6u = 0.3 mg; weeks 5–8: 10u = 0.5 mg. Later vials 1mL (10 mg/mL): 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg."
+  },
+  {
+   "item": "GHK-Cu (50mg Vial) · Kits4Less",
+   "instruction": "Vial size not yet confirmed. Add 2.5mL BAC → 20 mg/mL → Days 1–14: 6u = 1.2 mg; then 10u = 2.0 mg. If the vial is under 3 mL, use 2mL (25 mg/mL): 6u = 1.2 mg, then 8u = 2 mg. If it stings, use 5mL (10 mg/mL): 1 mg = 10u, 2 mg = 20u."
+  },
+  {
+   "item": "Testosterone Cypionate (oil, 200 mg/mL)",
+   "instruction": "No mixing. 0.38mL = 38u per shot, twice weekly, own syringe, IM."
+  },
+  {
+   "item": "Frag 176-191 (2mg)",
+   "instruction": "Add 2.0mL water → 10u = 100mcg"
+  },
+  {
+   "item": "Ipamorelin (10mg)",
+   "instruction": "Add 3.0mL water → 10u ≈ 333mcg"
+  },
+  {
+   "item": "CJC-1295 DAC (5mg)",
+   "instruction": "Add 2.5mL water → 40u = 0.8mg"
+  },
+  {
+   "item": "BPC-157 (5mg Vial)",
+   "instruction": "Add 1.0mL water → 10u = 500mcg"
+  },
+  {
+   "item": "TB-500 (10mg Vial)",
+   "instruction": "Add 1.0mL water → 10u = 1mg"
+  }
+ ],
+ "administrationNotes": [
+  "Morning, fasted on waking, Mon–Fri: HGH 12u (2.0 IU, Kits4Less); Glutathione 50u (100 mg, AgelessRx); NAD+ 40u (0.40 mL) = 80 mg (AgelessRx 200 mg/mL) (Mon/Wed/Fri); Test Cyp 38u (0.38 mL) and HCG 10u (500 IU) (Mon/Thu). Each in its own syringe. Wait 30–60 minutes before eating.",
+  "Evening, with or after dinner: Retatrutide Sun 20u (6.0 mg), Thu 14u (4.2 mg). Bedtime, 2–3 hours after food: GHK-Cu nightly (6u = 1.2 mg for days 1–14, then 10u = 2.0 mg; 30 days on, 30 days off); Cagrilintide Tuesday (current step 6u = 0.3 mg).",
+  "Test Cyp: 0.38 mL (38u) twice weekly, Sunday or Monday plus Wednesday or Thursday, 3–4 days apart. Kept on Monday and Thursday in this tracker. HCG goes on the same days, in its own syringe.",
+  "Syringe rules: never blend HGH, glutathione, NAD+, HCG, Test Cyp, GHK-Cu, Retatrutide or Cagrilintide with anything. Test Cyp is an oil and is always alone. Rotate sites around the abdomen, thighs and flanks, about 2 inches apart. U-100 syringes: 100u = 1 mL.",
+  "Cagrilintide ramp: weeks 1–4 6u (0.3 mg); weeks 5–8 10u (0.5 mg); later vials at 1 mL: 10u = 1.0 mg, 18u = 1.8 mg, 24u = 2.4 mg. Don't titrate Cagrilintide and Retatrutide at the same time; hold a step if nauseous. Mixed vials last 28 days.",
+  "Sildenafil 100 mg (as needed, not a scheduled daily item): max 1 dose per 24 hours. Not alongside daily Tadalafil without the prescriber's OK. No nitrates.",
+  "Paused for now (kept so they can be turned back on): Fragment 176-191, BPC-157 (AM and PM), TB-500, Ipamorelin, CJC-1295. Tirzepatide stays paused.",
+  "Retatrutide: 20u (6.0 mg) Sunday and 14u (4.2 mg) Thursday, with or after dinner. Starting at about 10 mg/week (10.2 mg on 2-unit marks).",
+  "Rounding: doses are rounded up to the 2-unit marks of 1 mL U-100 syringes (100u = 1 mL). The mg shown is what the rounded draw actually delivers."
+ ],
+ "weeklyVialUsage": [
+  [
+   "HGH Titan (~33.6 IU)",
+   "~3.4 wks/vial (10 IU/wk); kit of 10 ~34 wks"
+  ],
+  [
+   "Glutathione · AgelessRx (10 mL, 200 mg/mL)",
+   "20 doses = 4 wks/vial (2,000 mg per vial, 100 mg Mon–Fri); almost 2 bottles on hand"
+  ],
+  [
+   "NAD+ · AgelessRx (10 mL, 200 mg/mL)",
+   "25 doses = ~8 wks/vial (2,000 mg per vial, 80 mg Mon/Wed/Fri); almost 2 bottles on hand"
+  ],
+  [
+   "Retatrutide (60 mg)",
+   "~5.9 wks/vial by amount (10.2 mg/wk), but the 28-day use window applies, so each vial is used for about 4 weeks"
+  ],
+  [
+   "HCG (10,000 IU)",
+   "~10 wks/vial at 1,000 IU/wk, limited by 30–60 day use window"
+  ],
+  [
+   "Cagrilintide (10 mg)",
+   "28-day window after mixing: ~4 weekly shots per vial"
+  ],
+  [
+   "GHK-Cu (50 mg)",
+   "~1 vial per 30-day cycle"
+  ],
+  [
+   "Paused: BPC-157, TB-500, Ipamorelin, CJC-1295, Frag 176-191",
+   "not in use"
+  ]
+ ],
+ "reserveStock": [
+  "Kits4Less NAD+ 1,000 mg × 10 and Glutathione 1,500 mg × 10: kept as reserve. Use the AgelessRx bottles first.",
+  "Storage: all unmixed Kits4Less powder is stored frozen on arrival. Thaw to room temperature before adding BAC. Reconstitute one vial at a time.",
+  "When starting the reserve, confirm the vial size.",
+  "Kits4Less NAD+ planned mix: 4 mL (250 mg/mL, 40u = 100 mg), or 3 mL (333 mg/mL, 30u = 100 mg) if it is a 3 mL vial.",
+  "Kits4Less Glutathione planned mix: 5 mL (300 mg/mL, 34u = 102 mg) if the vial holds it; otherwise transfer to a larger sterile vial."
+ ],
+ "futureProtocol": [
+  "HGH → 18u (3 IU)",
+  "Frag → 75u (750mcg)",
+  "Ipamorelin → 15u + Full CJC Vial",
+  "TB-500 → 60u (after 6 weeks)"
+ ],
+ "historicalLogs": {
+  "2026-05-25": {
+   "Morning_HGH": true,
+   "Morning_NAD+": true,
+   "Morning_BPC-157": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Fragment 176-191": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true,
+   "Morning_Testosterone Cypionate": true
+  },
+  "2026-07-03": {
+   "Morning_NAD+": true,
+   "Morning_BPC-157": true,
+   "Evening_Tadalafil": true,
+   "Evening_Ipamorelin": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Creatine (Thorne)": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-07-05": {
+   "Morning_Finasteride": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-07-08": {
+   "Morning_NAD+": true,
+   "Morning_BPC-157": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Creatine (Thorne)": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-08-01": {
+   "Morning_Finasteride": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Creatine (Thorne)": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-08-03": {
+   "Morning_NAD+": true,
+   "Morning_COQ10": true,
+   "Evening_TB-500": true,
+   "Evening_BPC-157": true,
+   "Morning_BPC-157": true,
+   "Evening_Tadalafil": true,
+   "Evening_Ipamorelin": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Hormone Advantage": false,
+   "Morning_Homocysteine Supreme": true,
+   "Morning_Testosterone Cypionate": true
+  },
+  "2026-08-06": {
+   "Evening_BPC-157": true,
+   "Morning_BPC-157": false,
+   "Evening_CJC-1295": true,
+   "Evening_Ipamorelin": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-08-07": {
+   "Morning_NAD+": true,
+   "Morning_COQ10": true,
+   "Evening_BPC-157": true,
+   "Morning_BPC-157": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-08-09": {
+   "Evening_Tadalafil": true,
+   "Morning_Finasteride": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-08-10": {
+   "Evening_TB-500": true,
+   "Evening_BPC-157": true,
+   "Evening_CJC-1295": true,
+   "Evening_Ipamorelin": true
+  },
+  "2026-08-12": {
+   "Morning_NAD+": true,
+   "Evening_BPC-157": true,
+   "Morning_BPC-157": true,
+   "Evening_Tadalafil": true,
+   "Evening_Ipamorelin": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Creatine (Thorne)": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-08-13": {
+   "Morning_COQ10": true,
+   "Evening_BPC-157": true,
+   "Morning_BPC-157": true,
+   "Evening_Tadalafil": true,
+   "Evening_Ipamorelin": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true,
+   "Morning_Testosterone Cypionate": true
+  },
+  "2026-08-17": {
+   "Morning_HGH": true,
+   "Morning_NAD+": true,
+   "Morning_COQ10": true,
+   "Evening_TB-500": true,
+   "Evening_BPC-157": true,
+   "Morning_BPC-157": true,
+   "Evening_CJC-1295": true,
+   "Evening_Tadalafil": true,
+   "Evening_Ipamorelin": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Fragment 176-191": true,
+   "Morning_Creatine (Thorne)": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true,
+   "Morning_Testosterone Cypionate": true
+  },
+  "2026-08-19": {
+   "Morning_NAD+": true,
+   "Morning_COQ10": true,
+   "Evening_BPC-157": true,
+   "Morning_BPC-157": false,
+   "Evening_Tadalafil": true,
+   "Evening_Ipamorelin": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-08-21": {
+   "Morning_NAD+": true,
+   "Morning_COQ10": true,
+   "Evening_Tadalafil": true,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Creatine (Thorne)": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-08-22": {
+   "Morning_Finasteride": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Creatine (Thorne)": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true
+  },
+  "2026-08-24": {
+   "Morning_HGH": true,
+   "Morning_NAD+": true,
+   "Morning_COQ10": true,
+   "Evening_TB-500": true,
+   "Evening_CJC-1295": true,
+   "Evening_Tadalafil": true,
+   "Evening_Ipamorelin": false,
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Fragment 176-191": true,
+   "Morning_Creatine (Thorne)": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true,
+   "Morning_Testosterone Cypionate": true
+  },
+  "2026-09-10": {
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true,
+   "Morning_Testosterone Cypionate": true
+  },
+  "2026-09-15": {
+   "Morning_Finasteride": true,
+   "Morning_Glutathione": true,
+   "Morning_DHEA Sulfate": true,
+   "Morning_ProOmega 2000": true,
+   "Morning_Creatine (Thorne)": true,
+   "Morning_Hormone Advantage": true,
+   "Morning_O.N.E. Multivitamin": true,
+   "Morning_Homocysteine Supreme": true
+  }
+ },
+ "compoundMap": {
+  "HGH": "hgh",
+  "Fragment 176-191": "frag-176-191",
+  "Glutathione": "glutathione",
+  "BPC-157": "bpc-157",
+  "NAD+": "nad+",
+  "Testosterone Cypionate": "testosterone",
+  "HCG": "hcg",
+  "Finasteride": "finasteride",
+  "Hormone Advantage": "hormone-advantage",
+  "ProOmega 2000": "proomega",
+  "Homocysteine Supreme": "homocysteine-supreme",
+  "O.N.E. Multivitamin": "one-multi",
+  "Creatine (Thorne)": "creatine",
+  "DHEA Sulfate": "dhea",
+  "COQ10": "coq10",
+  "Ipamorelin": "ipamorelin",
+  "CJC-1295": "cjc-1295",
+  "TB-500": "tb-500",
+  "GHK-Cu": "ghk-cu",
+  "Tadalafil": "tadalafil",
+  "Cagrilintide": "cagrilintide",
+  "Retatrutide": "retatrutide",
+  "Tirzepatide (Mounjaro)": "mounjaro"
+ }
+}
