@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="Fountain Life Tracker" />
 <meta name="theme-color" content="#080c16" />
@@ -15,26 +16,34 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="robots" content="noindex, nofollow" />
 <link rel="icon" type="image/png" href="../favicon.png" />
+<link rel="apple-touch-icon" href="../favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/style.css" />
+<link rel="stylesheet" href="../assets/style.css?v=2" />
 </head>
 <body data-rel="../">
-<div class="bg"></div>
+<div class="bgimg" style="background-image:url(../assets/hud-bg.png)"></div>
+<div class="scan"></div>
+<div class="wrap">
 <header class="top">
-  <a class="brand" href="../index.html"><span class="logo">FOUNTAIN</span> <span class="logo2">LIFE</span><small>Bio-Metric Regimen Tracker</small></a>
-  <nav><a href="../index.html">Today</a><a href="../week.html">Week</a><a href="../protocol.html">Protocol</a><a href="../mixing.html">Mixing</a><a href="../notes.html">Notes</a><a href="../reserve.html">Reserve stock</a><a href="../vendors.html">Vendors</a><a href="../compounds.html" class="active">Compounds</a><a href="../history.html">History</a></nav>
+  <a class="brand" href="../index.html"><svg class="ic shield" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><div><h1>FOUNTAIN<span> LIFE</span> TRACKER</h1><p>Bio-Metric Regimen Tracker</p></div></a>
+  <nav class="mainnav" aria-label="Main"><a href="../index.html">Today</a><a href="../week.html">Week</a><a href="../compounds.html" class="active">Info</a><a href="../mixing.html">Mixing</a><a href="../protocol.html">Protocol</a><a href="../vendors.html">Vendors</a><a href="../reserve.html">Reserve</a><a href="../notes.html">Notes</a><a href="../history.html">History</a></nav>
+  <div class="sys"><span><svg class="ic " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>SYS.OPTIMAL</span><svg class="ic " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></svg></div>
 </header>
-<main>
-<section class="panel"><p><a href="../index.html">← Return to dashboard</a> · <a href="../compounds.html">All compounds</a></p>
-<h1>HCG (Human Chorionic Gonadotropin)</h1><p class="lead">A hormone that mimics LH and signals the testes to keep producing testosterone and sperm. Often paired with testosterone to limit testicular shrinkage and preserve fertility. Mixing: 2 mL BAC per 10,000 IU vial = 5,000 IU/mL, so 500 IU = 10u (0.10 mL). Taken on the Test Cyp days in the morning, in its own syringe. HCG may raise estradiol, so check estradiol labs.</p></section><section class="panel"><h2>Dosage in your protocol</h2><div class="card" data-item="HCG" data-default-active="true"><div class="card-main"><div class="card-head"><span class="name">HCG</span><span class="badges"><span class="badge paused-badge">Paused</span><a class="badge vendor" href="https://kits4less.is" target="_blank" rel="noopener">Kits4Less ↗</a></span></div>
-<div class="mono cyan">Mon, Thu morning</div><div class="dose">10u (500 IU) · <a class="vendor-link" href="https://kits4less.is" target="_blank" rel="noopener">Kits4Less</a></div><div class="notes">Vendor: <a class="vendor-link" href="https://kits4less.is" target="_blank" rel="noopener">Kits4Less</a> (in use). Confirmed 3 mL vial. 2 mL per 10,000 IU vial = 5,000 IU/mL. 500 IU = 10u (0.10 mL). On the Test Cyp days, AM, own syringe. Check estradiol.</div></div></div></section><section class="panel"><h2>Mixing</h2><div class="tablewrap"><table><tbody><tr><td><b>HCG (10,000 IU Vial) · <a class="vendor-link" href="https://kits4less.is" target="_blank" rel="noopener">Kits4Less</a></b></td><td>Confirmed 3 mL vial. Add 2mL BAC → 5,000 IU/mL → 500 IU = 10u (0.10mL)</td></tr></tbody></table></div></section><section class="panel"><h2>Vial usage</h2><ul><li>HCG (10,000 IU): ~10 wks/vial at 1,000 IU/wk, limited by 30–60 day use window</li></ul></section><section class="panel"><h2>Primary benefits</h2><ul><li>Supports natural testosterone production in the testes</li><li>Helps preserve fertility and testicular size on TRT</li></ul></section>
-<section class="panel"><h2>Mechanism of action</h2><p>Binds LH receptors on testicular Leydig cells, stimulating intratesticular testosterone.</p></section>
+
+<main class="">
+<div class="max3"><a class="backlink" href="../index.html"><svg class="ic " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>BACK TO REGIMEN</a>
+<div class="pagehead"><div class="idtag">COMPOUND_ID: HCG</div><h1 class="big">HCG (Human Chorionic Gonadotropin)</h1><p class="lead">A hormone that mimics LH and signals the testes to keep producing testosterone and sperm. Often paired with testosterone to limit testicular shrinkage and preserve fertility. Mixing: 2 mL BAC per 10,000 IU vial = 5,000 IU/mL, so 500 IU = 10u (0.10 mL). Taken on the Test Cyp days in the morning, in its own syringe. HCG may raise estradiol, so check estradiol labs.</p>
+<div class="links big"><a class="lk info" href="../compounds.html">ⓘ All info</a><a class="lk mix" href="../mixing.html#mix-hcg">⚗ Mixing</a><a class="lk" href="../index.html">Today</a></div></div><section class="glass pad cy"><h3 class="ph">YOUR DOSAGE</h3><div class="dosebox" data-item="HCG"><div class="gc-title"><h3>HCG</h3><span class="badges"><span class="badge paused-badge">Paused</span><a class="badge vendor" href="https://kits4less.is" target="_blank" rel="noopener">Kits4Less ↗</a></span></div>
+<div class="mono cyan">Mon, Thu morning</div><div class="gc-dose"><span class="lbl">Dosage:</span> <span class="val">10u (500 IU) · <a class="vendor-link" href="https://kits4less.is" target="_blank" rel="noopener">Kits4Less</a></span></div><div class="notes">Vendor: <a class="vendor-link" href="https://kits4less.is" target="_blank" rel="noopener">Kits4Less</a> (in use). Confirmed 3 mL vial. 2 mL per 10,000 IU vial = 5,000 IU/mL. 500 IU = 10u (0.10 mL). On the Test Cyp days, AM, own syringe. Check estradiol.</div></div></section><section class="glass pad pu" id="mixing"><h3 class="ph">MIXING INSTRUCTIONS</h3><div class="tablewrap"><table><tbody><tr><td><b>HCG (10,000 IU Vial) · <a class="vendor-link" href="https://kits4less.is" target="_blank" rel="noopener">Kits4Less</a></b></td><td>Confirmed 3 mL vial. Add 2mL BAC → 5,000 IU/mL → 500 IU = 10u (0.10mL)</td></tr></tbody></table></div><p><a class="lk mix" href="../mixing.html#mix-hcg">⚗ See on the Mixing page</a></p></section><section class="glass pad cy"><h3 class="ph">VIAL USAGE</h3><ul><li>HCG (10,000 IU): ~10 wks/vial at 1,000 IU/wk, limited by 30–60 day use window</li></ul></section><section class="glass pad cy"><h3 class="ph">PRIMARY BENEFITS</h3><ul class="benefits"><li><i></i><span>Supports natural testosterone production in the testes</span></li><li><i></i><span>Helps preserve fertility and testicular size on TRT</span></li></ul></section>
+<section class="glass pad pu"><h3 class="ph">MECHANISM OF ACTION</h3><p class="mono-p">Binds LH receptors on testicular Leydig cells, stimulating intratesticular testosterone.</p></section></div>
 </main>
-<footer>System Version 2.4.1 // Authorized Personnel Only. Verify all dosage units on an insulin syringe (100 units = 1 mL) before administration.</footer>
-<script src="../assets/data.js"></script>
-<script src="../assets/app.js"></script>
+<footer><p>System Version 2.4.1 // Authorized Personnel Only</p><p class="adv">Verify all dosage units on an insulin syringe (100 units = 1 mL) before administration.</p></footer>
+</div>
+<nav class="tabbar" aria-label="Quick"><a href="../index.html"><svg class="ic " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg><span>Today</span></a><a href="../week.html"><svg class="ic " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg><span>Week</span></a><a href="../compounds.html" class="active"><svg class="ic " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Info</span></a><a href="../mixing.html"><svg class="ic " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2v6l5 9a3 3 0 0 1-2.6 4.5H7.6A3 3 0 0 1 5 17l5-9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg><span>Mixing</span></a><a href="../history.html"><svg class="ic " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg><span>History</span></a></nav>
+<script src="../assets/data.js?v=2"></script>
+<script src="../assets/app.js?v=2"></script>
 
 </body>
 </html>
