@@ -65,10 +65,11 @@ const DAILY_MORNING_ORALS: Item[] = [
   { name: "ProOmega 2000", dosage: "2 caps", notes: "With food — omega-3", active: true },
   { name: "Homocysteine Supreme", dosage: "2 caps", notes: "With food — methylated B vitamins", active: true },
   { name: "O.N.E. Multivitamin", dosage: "1 cap", notes: "With food", active: true },
-  { name: "Creatine (Thorne)", dosage: "5 g", notes: "1 scoop, anytime", active: true },
+  { name: "Creatine (Thorne)", dosage: "5 g", notes: "1 scoop, anytime. Brand: Thorne Creatine (450 g). Vendor: Thorne.", active: true },
   { name: "DHEA Sulfate", dosage: "25 mg", notes: "1 cap", active: true },
   { name: "COQ10", dosage: "200 mg", notes: "2 caps", active: true },
   { name: "Infinite Premium Longevity Support", dosage: "3 caps (1 sachet) · AgelessRx", notes: "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.", active: true },
+  { name: "Electrolyte Synergy", dosage: "1 serving (8 g, approx. one scoop) in 10–12 oz water · Designs for Health", notes: "Vendor: Designs for Health. Lemon-orange powder, 240 g tub. Per serving (8 g): vitamin C 1,734 mg, sodium 110 mg, potassium 170 mg, magnesium 80 mg. Late morning, at least 4 hours after Armour Thyroid (the magnesium can reduce thyroid absorption).", active: true },
 ];
 
 const ARMOUR_THYROID: Item = {
@@ -380,7 +381,7 @@ const COMPOUNDS: Record<string, Compound> = {
   creatine: {
     id: "creatine",
     name: "Creatine (Thorne)",
-    description: "Creatine monohydrate, the most studied performance supplement.",
+    description: "Creatine monohydrate, the most studied performance supplement. Brand: Thorne Creatine, 16 oz / 450 g tub. Vendor: Thorne.",
     benefits: ["Strength and power output", "Lean muscle support", "Cognitive support"],
     mechanism:
       "Saturates muscle phosphocreatine stores, accelerating ATP regeneration during high-intensity work.",
@@ -468,6 +469,15 @@ const COMPOUNDS: Record<string, Compound> = {
     benefits: ["Longevity-focused supplement blend", "Antioxidant support"],
     mechanism:
       "A blend of metabolic, antioxidant, and anti-inflammatory ingredients marketed for healthy aging.",
+  },
+  "electrolyte-synergy": {
+    id: "electrolyte-synergy",
+    name: "Electrolyte Synergy (Designs for Health)",
+    description:
+      "A Designs for Health electrolyte powder (lemon-orange, 240 g tub, 30 servings). Serving size 8 g (approx. one scoop), mixed in 10–12 oz water. Per serving: vitamin C 1,734 mg, sodium 110 mg, potassium 170 mg, magnesium 80 mg, chloride 170 mg, plus D-ribose, taurine and bioflavonoids. Your dose: 1 serving daily, late morning, at least 4 hours after Armour Thyroid. Source: https://www.designsforhealth.com/products/electrolyte-synergy",
+    benefits: ["Replaces electrolytes lost through sweat", "Supports hydration", "Vitamin C and antioxidant support"],
+    mechanism:
+      "Supplies sodium, potassium, magnesium and chloride, the electrolytes lost in sweat, to support fluid balance.",
   },
   "mic-b12": {
     id: "mic-b12",
@@ -842,6 +852,7 @@ function compoundIdFor(name: string): string | undefined {
   if (i.includes("armour")) return "armour-thyroid";
   if (i.includes("infinite")) return "infinite-longevity";
   if (i.includes("mic")) return "mic-b12";
+  if (i.includes("electrolyte")) return "electrolyte-synergy";
   return undefined;
 }
 
