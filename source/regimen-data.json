@@ -66,6 +66,12 @@
      "active": true
     },
     {
+     "name": "Vitamin C (Thorne)",
+     "dosage": "1,000 mg (1 cap) · Thorne",
+     "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
+     "active": true
+    },
+    {
      "name": "Finasteride",
      "dosage": "5 mg",
      "notes": "1 cap, prostate health",
@@ -204,6 +210,12 @@
      "active": false
     },
     {
+     "name": "Vitamin C (Thorne)",
+     "dosage": "1,000 mg (1 cap) · Thorne",
+     "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
+     "active": true
+    },
+    {
      "name": "Finasteride",
      "dosage": "5 mg",
      "notes": "1 cap, prostate health",
@@ -339,6 +351,12 @@
      "name": "NAD+",
      "dosage": "40u (0.40 mL) = 80 mg (AgelessRx 200 mg/mL) · AgelessRx",
      "notes": "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL. 40u (0.40 mL) = 80 mg, Mon/Wed/Fri AM, alone, inject slowly. If you want more, 50u (0.50 mL) = 100 mg. Use up the AgelessRx bottles first. Kits4Less NAD+ 1,000 mg × 10 is frozen reserve (see Reserve stock).",
+     "active": true
+    },
+    {
+     "name": "Vitamin C (Thorne)",
+     "dosage": "1,000 mg (1 cap) · Thorne",
+     "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
      "active": true
     },
     {
@@ -486,6 +504,12 @@
      "active": true
     },
     {
+     "name": "Vitamin C (Thorne)",
+     "dosage": "1,000 mg (1 cap) · Thorne",
+     "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
+     "active": true
+    },
+    {
      "name": "Finasteride",
      "dosage": "5 mg",
      "notes": "1 cap, prostate health",
@@ -630,6 +654,12 @@
      "active": true
     },
     {
+     "name": "Vitamin C (Thorne)",
+     "dosage": "1,000 mg (1 cap) · Thorne",
+     "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
+     "active": true
+    },
+    {
      "name": "Finasteride",
      "dosage": "5 mg",
      "notes": "1 cap, prostate health",
@@ -732,6 +762,12 @@
      "active": true
     },
     {
+     "name": "Vitamin C (Thorne)",
+     "dosage": "1,000 mg (1 cap) · Thorne",
+     "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
+     "active": true
+    },
+    {
      "name": "Finasteride",
      "dosage": "5 mg",
      "notes": "1 cap, prostate health",
@@ -819,6 +855,12 @@
      "name": "Armour Thyroid",
      "dosage": "90 mg (1 tablet)",
      "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "active": true
+    },
+    {
+     "name": "Vitamin C (Thorne)",
+     "dosage": "1,000 mg (1 cap) · Thorne",
+     "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
      "active": true
     },
     {
@@ -1214,6 +1256,17 @@
    ],
    "mechanism": "A blend of metabolic, antioxidant, and anti-inflammatory ingredients marketed for healthy aging."
   },
+  "vitamin-c": {
+   "id": "vitamin-c",
+   "name": "Vitamin C 1,000 mg (Thorne)",
+   "description": "Thorne Vitamin C 1,000 mg: vitamin C as ascorbic acid, 1 capsule (1 g) per serving, 60 capsules. Unbuffered ascorbic acid. Supports antioxidant defenses, immune function and collagen production. Your dose: 1,000 mg (1 cap) every morning, with your other morning items, not with Armour Thyroid. Source: https://www.thorne.com/products/dp/ascorbic-acid",
+   "benefits": [
+    "Antioxidant support",
+    "Immune support",
+    "Collagen production"
+   ],
+   "mechanism": "Ascorbic acid is an antioxidant and a cofactor for enzymes that make collagen."
+  },
   "electrolyte-synergy": {
    "id": "electrolyte-synergy",
    "name": "Electrolyte Synergy (Designs for Health)",
@@ -1592,6 +1645,7 @@
   "Testosterone Cypionate": "testosterone",
   "HCG": "hcg",
   "MIC + B12 (Lipo)": "mic-b12",
+  "Vitamin C (Thorne)": "vitamin-c",
   "Finasteride": "finasteride",
   "Hormone Advantage": "hormone-advantage",
   "ProOmega 2000": "proomega",

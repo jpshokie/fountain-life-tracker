@@ -60,6 +60,7 @@ const WEEKDAYS: Weekday[] = [
 ];
 
 const DAILY_MORNING_ORALS: Item[] = [
+  { name: "Vitamin C (Thorne)", dosage: "1,000 mg (1 cap) · Thorne", notes: "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.", active: true },
   { name: "Finasteride", dosage: "5 mg", notes: "1 cap, prostate health", active: true },
   { name: "Hormone Advantage", dosage: "2 caps", notes: "With food — estrogen metabolism", active: true },
   { name: "ProOmega 2000", dosage: "2 caps", notes: "With food — omega-3", active: true },
@@ -470,6 +471,15 @@ const COMPOUNDS: Record<string, Compound> = {
     mechanism:
       "A blend of metabolic, antioxidant, and anti-inflammatory ingredients marketed for healthy aging.",
   },
+  "vitamin-c": {
+    id: "vitamin-c",
+    name: "Vitamin C 1,000 mg (Thorne)",
+    description:
+      "Thorne Vitamin C 1,000 mg: vitamin C as ascorbic acid, 1 capsule (1 g) per serving, 60 capsules. Unbuffered ascorbic acid. Supports antioxidant defenses, immune function and collagen production. Your dose: 1,000 mg (1 cap) every morning, with your other morning items, not with Armour Thyroid. Source: https://www.thorne.com/products/dp/ascorbic-acid",
+    benefits: ["Antioxidant support", "Immune support", "Collagen production"],
+    mechanism:
+      "Ascorbic acid is an antioxidant and a cofactor for enzymes that make collagen.",
+  },
   "electrolyte-synergy": {
     id: "electrolyte-synergy",
     name: "Electrolyte Synergy (Designs for Health)",
@@ -853,6 +863,7 @@ function compoundIdFor(name: string): string | undefined {
   if (i.includes("infinite")) return "infinite-longevity";
   if (i.includes("mic")) return "mic-b12";
   if (i.includes("electrolyte")) return "electrolyte-synergy";
+  if (i.includes("vitamin c")) return "vitamin-c";
   return undefined;
 }
 
