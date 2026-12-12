@@ -120,12 +120,6 @@
      "active": true
     },
     {
-     "name": "COQ10",
-     "dosage": "200 mg",
-     "notes": "2 caps",
-     "active": true
-    },
-    {
      "name": "Infinite Premium Longevity Support",
      "dosage": "3 caps (1 sachet) · AgelessRx",
      "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
@@ -270,12 +264,6 @@
      "active": true
     },
     {
-     "name": "COQ10",
-     "dosage": "200 mg",
-     "notes": "2 caps",
-     "active": true
-    },
-    {
      "name": "Infinite Premium Longevity Support",
      "dosage": "3 caps (1 sachet) · AgelessRx",
      "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
@@ -417,12 +405,6 @@
      "name": "DHEA Sulfate",
      "dosage": "25 mg",
      "notes": "1 cap",
-     "active": true
-    },
-    {
-     "name": "COQ10",
-     "dosage": "200 mg",
-     "notes": "2 caps",
      "active": true
     },
     {
@@ -576,12 +558,6 @@
      "active": true
     },
     {
-     "name": "COQ10",
-     "dosage": "200 mg",
-     "notes": "2 caps",
-     "active": true
-    },
-    {
      "name": "Infinite Premium Longevity Support",
      "dosage": "3 caps (1 sachet) · AgelessRx",
      "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
@@ -732,12 +708,6 @@
      "active": true
     },
     {
-     "name": "COQ10",
-     "dosage": "200 mg",
-     "notes": "2 caps",
-     "active": true
-    },
-    {
      "name": "Infinite Premium Longevity Support",
      "dosage": "3 caps (1 sachet) · AgelessRx",
      "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
@@ -846,12 +816,6 @@
      "active": true
     },
     {
-     "name": "COQ10",
-     "dosage": "200 mg",
-     "notes": "2 caps",
-     "active": true
-    },
-    {
      "name": "Infinite Premium Longevity Support",
      "dosage": "3 caps (1 sachet) · AgelessRx",
      "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
@@ -945,12 +909,6 @@
      "name": "DHEA Sulfate",
      "dosage": "25 mg",
      "notes": "1 cap",
-     "active": true
-    },
-    {
-     "name": "COQ10",
-     "dosage": "200 mg",
-     "notes": "2 caps",
      "active": true
     },
     {
@@ -1256,17 +1214,6 @@
     "Supports erectile function when sexually stimulated"
    ],
    "mechanism": "Inhibits PDE5, increasing blood flow to erectile tissue."
-  },
-  "coq10": {
-   "id": "coq10",
-   "name": "CoQ10",
-   "description": "Ubiquinone, a mitochondrial coenzyme essential for cellular energy production.",
-   "benefits": [
-    "Mitochondrial energy",
-    "Cardiovascular support",
-    "Antioxidant"
-   ],
-   "mechanism": "Shuttles electrons in the mitochondrial electron transport chain and quenches free radicals."
   },
   "nutrafol": {
    "id": "nutrafol",
@@ -1707,7 +1654,6 @@
   "O.N.E. Multivitamin": "one-multi",
   "Creatine (Thorne)": "creatine",
   "DHEA Sulfate": "dhea",
-  "COQ10": "coq10",
   "Infinite Premium Longevity Support": "infinite-longevity",
   "Electrolyte Synergy": "electrolyte-synergy",
   "Ipamorelin": "ipamorelin",

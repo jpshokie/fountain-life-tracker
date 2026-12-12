@@ -69,7 +69,6 @@ const DAILY_MORNING_ORALS: Item[] = [
   { name: "O.N.E. Multivitamin", dosage: "1 cap", notes: "With food", active: true },
   { name: "Creatine (Thorne)", dosage: "5 g", notes: "1 scoop, anytime. Brand: Thorne Creatine (450 g). Vendor: Thorne.", active: true },
   { name: "DHEA Sulfate", dosage: "25 mg", notes: "1 cap", active: true },
-  { name: "COQ10", dosage: "200 mg", notes: "2 caps", active: true },
   { name: "Infinite Premium Longevity Support", dosage: "3 caps (1 sachet) · AgelessRx", notes: "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.", active: true },
   { name: "Electrolyte Synergy", dosage: "1 serving (8 g, approx. one scoop) in 10–12 oz water · Designs for Health", notes: "Vendor: Designs for Health. Lemon-orange powder, 240 g tub. Per serving (8 g): vitamin C 1,734 mg, sodium 110 mg, potassium 170 mg, magnesium 80 mg. Late morning, at least 4 hours after Armour Thyroid (the magnesium can reduce thyroid absorption).", active: true },
 ];
@@ -436,14 +435,6 @@ const COMPOUNDS: Record<string, Compound> = {
       "An oral PDE5 inhibitor taken as needed, not on a schedule. Max 1 dose per 24 hours. Do not take it alongside daily Tadalafil without the prescriber's OK, and never with nitrates.",
     benefits: ["Supports erectile function when sexually stimulated"],
     mechanism: "Inhibits PDE5, increasing blood flow to erectile tissue.",
-  },
-  coq10: {
-    id: "coq10",
-    name: "CoQ10",
-    description: "Ubiquinone, a mitochondrial coenzyme essential for cellular energy production.",
-    benefits: ["Mitochondrial energy", "Cardiovascular support", "Antioxidant"],
-    mechanism:
-      "Shuttles electrons in the mitochondrial electron transport chain and quenches free radicals.",
   },
   nutrafol: {
     id: "nutrafol",
@@ -867,7 +858,6 @@ function compoundIdFor(name: string): string | undefined {
   if (i.includes("creatine")) return "creatine";
   if (i.includes("multivitamin") || i.includes("o.n.e")) return "one-multi";
   if (i.includes("dhea")) return "dhea";
-  if (i.includes("coq")) return "coq10";
   if (i.includes("nutrafol")) return "nutrafol";
   if (i.includes("armour")) return "armour-thyroid";
   if (i.includes("infinite")) return "infinite-longevity";
