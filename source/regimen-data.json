@@ -66,6 +66,12 @@
      "active": true
     },
     {
+     "name": "Vitamin D3 (Nature Made)",
+     "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "active": true
+    },
+    {
      "name": "Vitamin C (Thorne)",
      "dosage": "1,000 mg (1 cap) · Thorne",
      "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
@@ -210,6 +216,12 @@
      "active": false
     },
     {
+     "name": "Vitamin D3 (Nature Made)",
+     "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "active": true
+    },
+    {
      "name": "Vitamin C (Thorne)",
      "dosage": "1,000 mg (1 cap) · Thorne",
      "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
@@ -351,6 +363,12 @@
      "name": "NAD+",
      "dosage": "40u (0.40 mL) = 80 mg (AgelessRx 200 mg/mL) · AgelessRx",
      "notes": "Vendor: AgelessRx (in use). AgelessRx 200 mg/mL. 40u (0.40 mL) = 80 mg, Mon/Wed/Fri AM, alone, inject slowly. If you want more, 50u (0.50 mL) = 100 mg. Use up the AgelessRx bottles first. Kits4Less NAD+ 1,000 mg × 10 is frozen reserve (see Reserve stock).",
+     "active": true
+    },
+    {
+     "name": "Vitamin D3 (Nature Made)",
+     "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
      "active": true
     },
     {
@@ -504,6 +522,12 @@
      "active": true
     },
     {
+     "name": "Vitamin D3 (Nature Made)",
+     "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "active": true
+    },
+    {
      "name": "Vitamin C (Thorne)",
      "dosage": "1,000 mg (1 cap) · Thorne",
      "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
@@ -654,6 +678,12 @@
      "active": true
     },
     {
+     "name": "Vitamin D3 (Nature Made)",
+     "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "active": true
+    },
+    {
      "name": "Vitamin C (Thorne)",
      "dosage": "1,000 mg (1 cap) · Thorne",
      "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
@@ -762,6 +792,12 @@
      "active": true
     },
     {
+     "name": "Vitamin D3 (Nature Made)",
+     "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "active": true
+    },
+    {
      "name": "Vitamin C (Thorne)",
      "dosage": "1,000 mg (1 cap) · Thorne",
      "notes": "Vendor: Thorne. Thorne Vitamin C 1,000 mg, as ascorbic acid, capsule. Morning with your other morning items, not with Armour Thyroid. Total vitamin C with Electrolyte Synergy (~1,734 mg per scoop) is about 2,700 mg/day, above the 2,000 mg upper limit. If you get loose stools, drop this on electrolyte days or use a half scoop of electrolytes.",
@@ -855,6 +891,12 @@
      "name": "Armour Thyroid",
      "dosage": "90 mg (1 tablet)",
      "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "active": true
+    },
+    {
+     "name": "Vitamin D3 (Nature Made)",
+     "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
      "active": true
     },
     {
@@ -1256,6 +1298,17 @@
    ],
    "mechanism": "A blend of metabolic, antioxidant, and anti-inflammatory ingredients marketed for healthy aging."
   },
+  "vitamin-d3": {
+   "id": "vitamin-d3",
+   "name": "Vitamin D3 Extra Strength (Nature Made)",
+   "description": "Nature Made D3 Extra Strength, 5,000 IU (125 mcg) per softgel, 360 softgels, USP Verified. Your dose: 1 softgel every morning. Vitamin D3 is fat-soluble, so take it with breakfast, at least 30–60 minutes after Armour Thyroid. Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+   "benefits": [
+    "Supports bone health and calcium absorption",
+    "Supports immune function",
+    "Helps maintain healthy vitamin D levels"
+   ],
+   "mechanism": "Cholecalciferol (vitamin D3) is converted in the liver and kidneys to the active hormone that regulates calcium and phosphorus."
+  },
   "vitamin-c": {
    "id": "vitamin-c",
    "name": "Vitamin C 1,000 mg (Thorne)",
@@ -1645,6 +1698,7 @@
   "Testosterone Cypionate": "testosterone",
   "HCG": "hcg",
   "MIC + B12 (Lipo)": "mic-b12",
+  "Vitamin D3 (Nature Made)": "vitamin-d3",
   "Vitamin C (Thorne)": "vitamin-c",
   "Finasteride": "finasteride",
   "Hormone Advantage": "hormone-advantage",
