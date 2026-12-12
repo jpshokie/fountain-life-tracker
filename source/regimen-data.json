@@ -14,7 +14,7 @@
     {
      "name": "Armour Thyroid",
      "dosage": "90 mg (1 tablet)",
-     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron.",
      "active": true
     },
     {
@@ -66,9 +66,15 @@
      "active": true
     },
     {
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "2 caps (1,000 mg gluc / 500 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
      "name": "Vitamin D3 (Nature Made)",
      "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
-     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). O.N.E. Multi also has vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
      "active": true
     },
     {
@@ -117,12 +123,6 @@
      "name": "DHEA Sulfate",
      "dosage": "25 mg",
      "notes": "1 cap",
-     "active": true
-    },
-    {
-     "name": "Infinite Premium Longevity Support",
-     "dosage": "3 caps (1 sachet) · AgelessRx",
-     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
      "active": true
     },
     {
@@ -170,9 +170,15 @@
      "active": true
     },
     {
-     "name": "Nutrafol",
-     "dosage": "4 caps",
-     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "1 cap (500 mg gluc / 250 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
+     "name": "Curcumin Phytosome (Thorne)",
+     "dosage": "1 cap (500 mg complex) to start · Thorne",
+     "notes": "Vendor: Thorne (1,000 mg per 2-cap serving, 120 caps). Take with dinner—meal fat helps absorption and is easier on the stomach with Retatrutide. Start with 1 cap for a week, then move to 2 caps (2 PM or 1 AM / 1 PM) if it sits well. Mild blood-thinning effect—pause 1 week before any procedure. May slightly nudge Tadalafil levels.",
      "active": true
     }
    ]
@@ -182,7 +188,7 @@
     {
      "name": "Armour Thyroid",
      "dosage": "90 mg (1 tablet)",
-     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron.",
      "active": true
     },
     {
@@ -210,9 +216,15 @@
      "active": false
     },
     {
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "2 caps (1,000 mg gluc / 500 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
      "name": "Vitamin D3 (Nature Made)",
      "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
-     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). O.N.E. Multi also has vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
      "active": true
     },
     {
@@ -261,12 +273,6 @@
      "name": "DHEA Sulfate",
      "dosage": "25 mg",
      "notes": "1 cap",
-     "active": true
-    },
-    {
-     "name": "Infinite Premium Longevity Support",
-     "dosage": "3 caps (1 sachet) · AgelessRx",
-     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
      "active": true
     },
     {
@@ -308,9 +314,15 @@
      "active": true
     },
     {
-     "name": "Nutrafol",
-     "dosage": "4 caps",
-     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "1 cap (500 mg gluc / 250 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
+     "name": "Curcumin Phytosome (Thorne)",
+     "dosage": "1 cap (500 mg complex) to start · Thorne",
+     "notes": "Vendor: Thorne (1,000 mg per 2-cap serving, 120 caps). Take with dinner—meal fat helps absorption and is easier on the stomach with Retatrutide. Start with 1 cap for a week, then move to 2 caps (2 PM or 1 AM / 1 PM) if it sits well. Mild blood-thinning effect—pause 1 week before any procedure. May slightly nudge Tadalafil levels.",
      "active": true
     }
    ]
@@ -320,7 +332,7 @@
     {
      "name": "Armour Thyroid",
      "dosage": "90 mg (1 tablet)",
-     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron.",
      "active": true
     },
     {
@@ -354,9 +366,15 @@
      "active": true
     },
     {
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "2 caps (1,000 mg gluc / 500 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
      "name": "Vitamin D3 (Nature Made)",
      "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
-     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). O.N.E. Multi also has vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
      "active": true
     },
     {
@@ -408,12 +426,6 @@
      "active": true
     },
     {
-     "name": "Infinite Premium Longevity Support",
-     "dosage": "3 caps (1 sachet) · AgelessRx",
-     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
-     "active": true
-    },
-    {
      "name": "Electrolyte Synergy",
      "dosage": "1 serving (8 g, approx. one scoop) in 10–12 oz water · Designs for Health",
      "notes": "Vendor: Designs for Health. Lemon-orange powder, 240 g tub. Per serving (8 g): vitamin C 1,734 mg, sodium 110 mg, potassium 170 mg, magnesium 80 mg. Late morning, at least 4 hours after Armour Thyroid (the magnesium can reduce thyroid absorption).",
@@ -446,9 +458,15 @@
      "active": true
     },
     {
-     "name": "Nutrafol",
-     "dosage": "4 caps",
-     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "1 cap (500 mg gluc / 250 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
+     "name": "Curcumin Phytosome (Thorne)",
+     "dosage": "1 cap (500 mg complex) to start · Thorne",
+     "notes": "Vendor: Thorne (1,000 mg per 2-cap serving, 120 caps). Take with dinner—meal fat helps absorption and is easier on the stomach with Retatrutide. Start with 1 cap for a week, then move to 2 caps (2 PM or 1 AM / 1 PM) if it sits well. Mild blood-thinning effect—pause 1 week before any procedure. May slightly nudge Tadalafil levels.",
      "active": true
     }
    ]
@@ -458,7 +476,7 @@
     {
      "name": "Armour Thyroid",
      "dosage": "90 mg (1 tablet)",
-     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron.",
      "active": true
     },
     {
@@ -504,9 +522,15 @@
      "active": true
     },
     {
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "2 caps (1,000 mg gluc / 500 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
      "name": "Vitamin D3 (Nature Made)",
      "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
-     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). O.N.E. Multi also has vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
      "active": true
     },
     {
@@ -555,12 +579,6 @@
      "name": "DHEA Sulfate",
      "dosage": "25 mg",
      "notes": "1 cap",
-     "active": true
-    },
-    {
-     "name": "Infinite Premium Longevity Support",
-     "dosage": "3 caps (1 sachet) · AgelessRx",
-     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
      "active": true
     },
     {
@@ -608,9 +626,15 @@
      "active": true
     },
     {
-     "name": "Nutrafol",
-     "dosage": "4 caps",
-     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "1 cap (500 mg gluc / 250 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
+     "name": "Curcumin Phytosome (Thorne)",
+     "dosage": "1 cap (500 mg complex) to start · Thorne",
+     "notes": "Vendor: Thorne (1,000 mg per 2-cap serving, 120 caps). Take with dinner—meal fat helps absorption and is easier on the stomach with Retatrutide. Start with 1 cap for a week, then move to 2 caps (2 PM or 1 AM / 1 PM) if it sits well. Mild blood-thinning effect—pause 1 week before any procedure. May slightly nudge Tadalafil levels.",
      "active": true
     }
    ]
@@ -620,7 +644,7 @@
     {
      "name": "Armour Thyroid",
      "dosage": "90 mg (1 tablet)",
-     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron.",
      "active": true
     },
     {
@@ -654,9 +678,15 @@
      "active": true
     },
     {
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "2 caps (1,000 mg gluc / 500 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
      "name": "Vitamin D3 (Nature Made)",
      "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
-     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). O.N.E. Multi also has vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
      "active": true
     },
     {
@@ -705,12 +735,6 @@
      "name": "DHEA Sulfate",
      "dosage": "25 mg",
      "notes": "1 cap",
-     "active": true
-    },
-    {
-     "name": "Infinite Premium Longevity Support",
-     "dosage": "3 caps (1 sachet) · AgelessRx",
-     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
      "active": true
     },
     {
@@ -746,9 +770,15 @@
      "active": true
     },
     {
-     "name": "Nutrafol",
-     "dosage": "4 caps",
-     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "1 cap (500 mg gluc / 250 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
+     "name": "Curcumin Phytosome (Thorne)",
+     "dosage": "1 cap (500 mg complex) to start · Thorne",
+     "notes": "Vendor: Thorne (1,000 mg per 2-cap serving, 120 caps). Take with dinner—meal fat helps absorption and is easier on the stomach with Retatrutide. Start with 1 cap for a week, then move to 2 caps (2 PM or 1 AM / 1 PM) if it sits well. Mild blood-thinning effect—pause 1 week before any procedure. May slightly nudge Tadalafil levels.",
      "active": true
     }
    ]
@@ -758,13 +788,19 @@
     {
      "name": "Armour Thyroid",
      "dosage": "90 mg (1 tablet)",
-     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron.",
+     "active": true
+    },
+    {
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "2 caps (1,000 mg gluc / 500 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
      "active": true
     },
     {
      "name": "Vitamin D3 (Nature Made)",
      "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
-     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). O.N.E. Multi also has vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
      "active": true
     },
     {
@@ -813,12 +849,6 @@
      "name": "DHEA Sulfate",
      "dosage": "25 mg",
      "notes": "1 cap",
-     "active": true
-    },
-    {
-     "name": "Infinite Premium Longevity Support",
-     "dosage": "3 caps (1 sachet) · AgelessRx",
-     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
      "active": true
     },
     {
@@ -842,9 +872,15 @@
      "active": true
     },
     {
-     "name": "Nutrafol",
-     "dosage": "4 caps",
-     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "1 cap (500 mg gluc / 250 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
+     "name": "Curcumin Phytosome (Thorne)",
+     "dosage": "1 cap (500 mg complex) to start · Thorne",
+     "notes": "Vendor: Thorne (1,000 mg per 2-cap serving, 120 caps). Take with dinner—meal fat helps absorption and is easier on the stomach with Retatrutide. Start with 1 cap for a week, then move to 2 caps (2 PM or 1 AM / 1 PM) if it sits well. Mild blood-thinning effect—pause 1 week before any procedure. May slightly nudge Tadalafil levels.",
      "active": true
     }
    ]
@@ -854,13 +890,19 @@
     {
      "name": "Armour Thyroid",
      "dosage": "90 mg (1 tablet)",
-     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron. Pause Nutrafol (biotin) 2–3 days before thyroid labs.",
+     "notes": "Take on an empty stomach with water, 30–60 min before food/coffee; keep 4 hrs from calcium/iron.",
+     "active": true
+    },
+    {
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "2 caps (1,000 mg gluc / 500 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
      "active": true
     },
     {
      "name": "Vitamin D3 (Nature Made)",
      "dosage": "5,000 IU (125 mcg), 1 softgel · Nature Made",
-     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+     "notes": "Vendor: Nature Made (Extra Strength, 360 softgels, USP Verified). Fat-soluble—take with breakfast (at least 30–60 min after Armour Thyroid). O.N.E. Multi also has vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
      "active": true
     },
     {
@@ -909,12 +951,6 @@
      "name": "DHEA Sulfate",
      "dosage": "25 mg",
      "notes": "1 cap",
-     "active": true
-    },
-    {
-     "name": "Infinite Premium Longevity Support",
-     "dosage": "3 caps (1 sachet) · AgelessRx",
-     "notes": "Vendor: AgelessRx (in use). Late morning with food or water, at least 4 hrs after Armour Thyroid (contains 1,000 mg calcium AKG, which blocks thyroid absorption). Quercetin may slightly raise Tadalafil/Sildenafil levels.",
      "active": true
     },
     {
@@ -950,9 +986,15 @@
      "active": true
     },
     {
-     "name": "Nutrafol",
-     "dosage": "4 caps",
-     "notes": "Every evening — hair-growth nutraceutical, normally taken with a meal. No mixing.",
+     "name": "Glucosamine & Chondroitin (Thorne)",
+     "dosage": "1 cap (500 mg gluc / 250 mg chond) · Thorne",
+     "notes": "Vendor: Thorne (Sulfate Formula, 90 caps; contains shellfish). Split AM/PM (2 morning with breakfast + 1 night with dinner = 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily) to avoid midday dosing. Takes 4–8 weeks to build up.",
+     "active": true
+    },
+    {
+     "name": "Curcumin Phytosome (Thorne)",
+     "dosage": "1 cap (500 mg complex) to start · Thorne",
+     "notes": "Vendor: Thorne (1,000 mg per 2-cap serving, 120 caps). Take with dinner—meal fat helps absorption and is easier on the stomach with Retatrutide. Start with 1 cap for a week, then move to 2 caps (2 PM or 1 AM / 1 PM) if it sits well. Mild blood-thinning effect—pause 1 week before any procedure. May slightly nudge Tadalafil levels.",
      "active": true
     }
    ]
@@ -1215,16 +1257,6 @@
    ],
    "mechanism": "Inhibits PDE5, increasing blood flow to erectile tissue."
   },
-  "nutrafol": {
-   "id": "nutrafol",
-   "name": "Nutrafol",
-   "description": "A hair-growth nutraceutical, taken orally as capsules. Normally taken with a meal. Your dose: 4 caps every evening.",
-   "benefits": [
-    "Supports hair growth",
-    "Supports hair health"
-   ],
-   "mechanism": "Oral nutraceutical formulated with vitamins, minerals, and botanical extracts associated with hair growth."
-  },
   "armour-thyroid": {
    "id": "armour-thyroid",
    "name": "Armour Thyroid",
@@ -1235,20 +1267,30 @@
    ],
    "mechanism": "Supplies thyroid hormones (T4 and T3) to replace or supplement what the thyroid gland makes."
   },
-  "infinite-longevity": {
-   "id": "infinite-longevity",
-   "name": "Infinite Premium Longevity Support (AgelessRx)",
-   "description": "An AgelessRx dietary supplement (not FDA-approved) taken as 3 capsules (1 sachet) daily. Per sachet: calcium alpha-ketoglutarate 1,000 mg, L-carnosine 500 mg, glucosamine sulfate 250 mg (shellfish-derived), quercetin 200 mg, curcumin 150 mg, pterostilbene 75 mg, and astaxanthin 2 mg. Source: https://agelessrxsupport.zendesk.com/hc/en-us/articles/51453249823763-How-to-Take-Infinite-Ingredients",
+  "glucosamine-chondroitin": {
+   "id": "glucosamine-chondroitin",
+   "name": "Glucosamine & Chondroitin (Thorne)",
+   "description": "Thorne Glucosamine & Chondroitin, Sulfate Formula, 90 capsules. Per capsule: Glucosamine Sulfate (potassium chloride complex) 500 mg and Chondroitin Sulfate (bovine) 250 mg. Contains shellfish (crab/shrimp). Your dose: 2 capsules in the morning with breakfast and 1 capsule at night with dinner, for 1,500 mg glucosamine sulfate / 750 mg chondroitin sulfate daily. Takes 4–8 weeks to build up. Source: https://www.thorne.com/products/dp/glucosamine-chondroitin",
    "benefits": [
-    "Longevity-focused supplement blend",
-    "Antioxidant support"
+    "Joint comfort and mobility support",
+    "Supports cartilage health"
    ],
-   "mechanism": "A blend of metabolic, antioxidant, and anti-inflammatory ingredients marketed for healthy aging."
+   "mechanism": "Supplies glucosamine and chondroitin, building blocks of cartilage, studied for joint comfort."
+  },
+  "curcumin-phytosome": {
+   "id": "curcumin-phytosome",
+   "name": "Curcumin Phytosome (Thorne)",
+   "description": "Thorne Curcumin Phytosome, 1,000 mg per 2-capsule serving (about 200 mg active curcuminoids per 2 capsules), 120 capsules. Curcumin bound to phospholipids (phytosome) for better absorption. Your dose: 1 capsule at night with dinner to start, then up to 2 capsules if it sits well.",
+   "benefits": [
+    "Joint comfort support",
+    "Anti-inflammatory and antioxidant support"
+   ],
+   "mechanism": "Curcumin modulates inflammatory pathways; the phytosome form improves absorption."
   },
   "vitamin-d3": {
    "id": "vitamin-d3",
    "name": "Vitamin D3 Extra Strength (Nature Made)",
-   "description": "Nature Made D3 Extra Strength, 5,000 IU (125 mcg) per softgel, 360 softgels, USP Verified. Your dose: 1 softgel every morning. Vitamin D3 is fat-soluble, so take it with breakfast, at least 30–60 minutes after Armour Thyroid. Nutrafol also contains vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
+   "description": "Nature Made D3 Extra Strength, 5,000 IU (125 mcg) per softgel, 360 softgels, USP Verified. Your dose: 1 softgel every morning. Vitamin D3 is fat-soluble, so take it with breakfast, at least 30–60 minutes after Armour Thyroid. O.N.E. Multi also has vitamin D, so keep an eye on 25-OH vitamin D levels on labs.",
    "benefits": [
     "Supports bone health and calcium absorption",
     "Supports immune function",
@@ -1654,16 +1696,16 @@
   "O.N.E. Multivitamin": "one-multi",
   "Creatine (Thorne)": "creatine",
   "DHEA Sulfate": "dhea",
-  "Infinite Premium Longevity Support": "infinite-longevity",
   "Electrolyte Synergy": "electrolyte-synergy",
   "Ipamorelin": "ipamorelin",
   "CJC-1295": "cjc-1295",
   "TB-500": "tb-500",
   "GHK-Cu": "ghk-cu",
   "Tadalafil": "tadalafil",
-  "Nutrafol": "nutrafol",
   "Cagrilintide": "cagrilintide",
   "Retatrutide": "retatrutide",
-  "Tirzepatide (Mounjaro)": "mounjaro"
+  "Tirzepatide (Mounjaro)": "mounjaro",
+  "Glucosamine & Chondroitin (Thorne)": "glucosamine-chondroitin",
+  "Curcumin Phytosome (Thorne)": "curcumin-phytosome"
  }
 }

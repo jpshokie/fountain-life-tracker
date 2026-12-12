@@ -8,7 +8,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 const D = JSON.parse(fs.readFileSync(path.join(root, "source/regimen-data.json"), "utf8"));
 const OUT = path.join(root, "site");
 const VENDORS = { Kits4Less: "https://kits4less.is", AgelessRx: "https://www.agelessrx.com" };
-const PRODUCTS = { "Infinite Premium Longevity Support": "https://agelessrx.com/infinite-longevity-support/" };
+const PRODUCTS = { "Glucosamine & Chondroitin (Thorne)": "https://www.thorne.com/products/dp/glucosamine-chondroitin" };
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const slug = (id) => id.replace(/\+/g, "-plus");
@@ -51,7 +51,7 @@ const TABS = [
 const WD = D.weekdays;
 const compoundId = (n) => {
   const i = n.toLowerCase();
-  const r = [["frag", "frag-176-191"], ["hgh", "hgh"], ["testosterone", "testosterone"], ["glutathione", "glutathione"], ["nad", "nad+"], ["ipamorelin", "ipamorelin"], ["cjc", "cjc-1295"], ["tb-500", "tb-500"], ["bpc", "bpc-157"], ["retatrutide", "retatrutide"], ["hcg", "hcg"], ["cagrilintide", "cagrilintide"], ["ghk", "ghk-cu"], ["sildenafil", "sildenafil"], ["mounjaro", "mounjaro"], ["tirzepatide", "mounjaro"], ["tadalafil", "tadalafil"], ["finasteride", "finasteride"], ["hormone advantage", "hormone-advantage"], ["proomega", "proomega"], ["omega", "proomega"], ["homocysteine", "homocysteine-supreme"], ["creatine", "creatine"], ["multivitamin", "one-multi"], ["o.n.e", "one-multi"], ["dhea", "dhea"], ["nutrafol", "nutrafol"], ["armour", "armour-thyroid"], ["infinite", "infinite-longevity"], ["mic", "mic-b12"], ["electrolyte", "electrolyte-synergy"], ["vitamin c", "vitamin-c"], ["vitamin d3", "vitamin-d3"], ["nature made", "vitamin-d3"]];
+  const r = [["frag", "frag-176-191"], ["hgh", "hgh"], ["testosterone", "testosterone"], ["glutathione", "glutathione"], ["nad", "nad+"], ["ipamorelin", "ipamorelin"], ["cjc", "cjc-1295"], ["tb-500", "tb-500"], ["bpc", "bpc-157"], ["retatrutide", "retatrutide"], ["hcg", "hcg"], ["cagrilintide", "cagrilintide"], ["ghk", "ghk-cu"], ["sildenafil", "sildenafil"], ["mounjaro", "mounjaro"], ["tirzepatide", "mounjaro"], ["tadalafil", "tadalafil"], ["finasteride", "finasteride"], ["hormone advantage", "hormone-advantage"], ["proomega", "proomega"], ["omega", "proomega"], ["homocysteine", "homocysteine-supreme"], ["creatine", "creatine"], ["multivitamin", "one-multi"], ["o.n.e", "one-multi"], ["dhea", "dhea"], ["armour", "armour-thyroid"], ["glucosamine", "glucosamine-chondroitin"], ["curcumin", "curcumin-phytosome"], ["mic", "mic-b12"], ["electrolyte", "electrolyte-synergy"], ["vitamin c", "vitamin-c"], ["vitamin d3", "vitamin-d3"], ["nature made", "vitamin-d3"]];
   for (const [k, v] of r) if (i.includes(k)) return v;
   return null;
 };
