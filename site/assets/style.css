@@ -170,3 +170,10 @@ footer p{color:#cbd5e1}
 /* text that sits directly on the background image */
 .pagehead .lead,.backlink,.pagehead h1,.dayh{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.85)}
 .pagehead .lead{color:#f1f5f9}
+/* How to administer (Info page) */
+.admin{margin-top:1.5rem}
+.admin h2{color:#fff}
+.admin ul{margin:.2rem 0 .6rem}
+.admin li,.admin p{color:#f1f5f9;font-size:1rem;line-height:1.5}
+.admin li b{color:#fff}
+.admin .admin-who{color:#67e8f9;font-family:"JetBrains Mono",monospace;font-size:.85rem;margin:.1rem 0 .3rem}

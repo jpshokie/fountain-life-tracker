@@ -1447,6 +1447,41 @@ export default function App() {
           Verify all dosage units on an insulin syringe (100 units = 1 mL) before administration.
         </Callout>
       </Section>
+      <Section heading="How to administer">
+        <Section heading="1. Clean prep & drawing">
+          <BulletList items={[
+            "Wash your hands. Wipe the vial's rubber stopper and the injection site with an alcohol swab and let both dry.",
+            "Use a fresh syringe/needle every time.",
+            "To avoid foaming fragile peptides (HGH, HCG): with the vial upright, inject an amount of air equal to your dose into the top air space, then flip the vial to draw. On tiny 6–12u draws, skip adding air until you feel resistance pulling the plunger back.",
+            "Never shake reconstituted vials—swirl gently.",
+            "Verify units on a 100-unit insulin syringe (100u = 1 mL).",
+          ]} />
+        </Section>
+        <Section heading="2. Subcutaneous (SubQ) injections — HGH, Glutathione, NAD+, HCG, Retatrutide, Cagrilintide, GHK-Cu">
+          <BulletList items={[
+            "Pinch a fold of skin and inject into the fat layer at 90°. Rotate sites every shot.",
+            "Best spots: lower belly (at least 2 inches from the belly button), outer thigh, or upper outer glute/hip (\"love handle\").",
+            "GHK-Cu tip: the upper outer glute/hip stings the least. Let the filled syringe warm in your hand for about 1 minute and inject slowly.",
+            "NAD+ tip: inject slowly to minimize flushing or heaviness.",
+            "Never mix in one syringe: give Retatrutide and Cagrilintide in separate syringes on their own days. Keep peptides separate unless specified.",
+          ]} />
+        </Section>
+        <Section heading="3. Intramuscular (IM) injections — Testosterone Cypionate & MIC + B12">
+          <BulletList items={[
+            "Use separate syringes: Test Cyp is an oil—never mix it with water-based MIC + B12.",
+            "Common IM sites: ventrogluteal (side hip), upper outer glute, or outer middle thigh (vastus lateralis).",
+            "Use the larger syringe for MIC + B12 (1.5 mL).",
+          ]} />
+        </Section>
+        <Section heading="4. Storage & safety">
+          <BulletList items={[
+            "Keep reconstituted peptides and MIC + B12 refrigerated and out of light.",
+            "Keep Testosterone Cypionate at room temperature (do not refrigerate).",
+            "Discard any vial that turns cloudy, develops floaters, or changes color.",
+            "Watch the 28-day sterility window after the first puncture.",
+          ]} />
+        </Section>
+      </Section>
     </Page>
   );
 }

@@ -298,7 +298,30 @@ page({
 {
   const ids = Object.keys(D.compounds);
   const b = `<div class="max4"><div class="pagehead"><h1>Compound info</h1><p class="lead">Intel for each compound in the regimen. Tap a compound for benefits, mechanism, your dose and mixing.</p></div>
-<div class="linkgrid">${ids.map((id) => `<a href="peptide/${slug(id)}.html"><b>${esc(D.compounds[id].name)}</b><span>${esc(D.compounds[id].description.slice(0, 90))}${D.compounds[id].description.length > 90 ? "…" : ""}</span>${mixIds.has(id) ? '<em>⚗ has mixing instructions</em>' : ""}</a>`).join("")}</div></div>`;
+<div class="linkgrid">${ids.map((id) => `<a href="peptide/${slug(id)}.html"><b>${esc(D.compounds[id].name)}</b><span>${esc(D.compounds[id].description.slice(0, 90))}${D.compounds[id].description.length > 90 ? "…" : ""}</span>${mixIds.has(id) ? '<em>⚗ has mixing instructions</em>' : ""}</a>`).join("")}</div>
+<section class="glass pad cy admin" id="how-to-administer"><h2>How to administer</h2>
+<h3 class="subh">1. Clean prep &amp; drawing</h3><ul>
+<li>Wash your hands. Wipe the vial's rubber stopper and the injection site with an alcohol swab and let both dry.</li>
+<li>Use a fresh syringe/needle every time.</li>
+<li>To avoid foaming fragile peptides (HGH, HCG): with the vial upright, inject an amount of air equal to your dose into the top air space, then flip the vial to draw. On tiny 6–12u draws, skip adding air until you feel resistance pulling the plunger back.</li>
+<li>Never shake reconstituted vials—swirl gently.</li>
+<li>Verify units on a 100-unit insulin syringe (100u = 1 mL).</li></ul>
+<h3 class="subh">2. Subcutaneous (SubQ) injections</h3><p class="admin-who">HGH, Glutathione, NAD+, HCG, Retatrutide, Cagrilintide, GHK-Cu</p><ul>
+<li>Pinch a fold of skin and inject into the fat layer at 90°. Rotate sites every shot.</li>
+<li>Best spots: lower belly (at least 2 inches from the belly button), outer thigh, or upper outer glute/hip ("love handle").</li>
+<li><b>GHK-Cu tip:</b> The upper outer glute/hip stings the least. Let the filled syringe warm in your hand for about 1 minute and inject slowly.</li>
+<li><b>NAD+ tip:</b> Inject slowly to minimize flushing or heaviness.</li>
+<li><b>Never mix in one syringe:</b> Give Retatrutide and Cagrilintide in separate syringes on their own days. Keep peptides separate unless specified.</li></ul>
+<h3 class="subh">3. Intramuscular (IM) injections</h3><p class="admin-who">Testosterone Cypionate &amp; MIC + B12</p><ul>
+<li>Use separate syringes: Test Cyp is an oil—never mix it with water-based MIC + B12.</li>
+<li>Common IM sites: ventrogluteal (side hip), upper outer glute, or outer middle thigh (vastus lateralis).</li>
+<li>Use the larger syringe for MIC + B12 (1.5 mL).</li></ul>
+<h3 class="subh">4. Storage &amp; safety</h3><ul>
+<li>Keep reconstituted peptides and MIC + B12 refrigerated and out of light.</li>
+<li>Keep Testosterone Cypionate at room temperature (do not refrigerate).</li>
+<li>Discard any vial that turns cloudy, develops floaters, or changes color.</li>
+<li>Watch the 28-day sterility window after the first puncture.</li></ul>
+<div class="jump"><a href="mixing.html">Mixing instructions</a><a href="notes.html">Administration notes</a><a href="reserve.html">Reserve stock</a></div></section></div>`;
   page({ file: "compounds.html", title: "Info", body: b });
   for (const id of ids) {
     const c = D.compounds[id];
