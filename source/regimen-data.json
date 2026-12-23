@@ -120,15 +120,15 @@
      "active": true
     },
     {
-     "name": "DHEA Sulfate",
-     "dosage": "25 mg",
-     "notes": "1 cap",
-     "active": true
-    },
-    {
      "name": "Electrolyte Synergy",
      "dosage": "1 serving (8 g, approx. one scoop) in 10–12 oz water · Designs for Health",
      "notes": "Vendor: Designs for Health. Lemon-orange powder, 240 g tub. Per serving (8 g): vitamin C 1,734 mg, sodium 110 mg, potassium 170 mg, magnesium 80 mg. Late morning, at least 4 hours after Armour Thyroid (the magnesium can reduce thyroid absorption).",
+     "active": true
+    },
+    {
+     "name": "DHEA Sulfate",
+     "dosage": "25 mg",
+     "notes": "1 cap. Mon / Wed / Fri AM only (3×/week), with your morning items.",
      "active": true
     }
    ],
@@ -267,12 +267,6 @@
      "name": "Creatine (Thorne)",
      "dosage": "5 g",
      "notes": "1 scoop, anytime. Brand: Thorne Creatine (450 g). Vendor: Thorne.",
-     "active": true
-    },
-    {
-     "name": "DHEA Sulfate",
-     "dosage": "25 mg",
-     "notes": "1 cap",
      "active": true
     },
     {
@@ -420,15 +414,15 @@
      "active": true
     },
     {
-     "name": "DHEA Sulfate",
-     "dosage": "25 mg",
-     "notes": "1 cap",
-     "active": true
-    },
-    {
      "name": "Electrolyte Synergy",
      "dosage": "1 serving (8 g, approx. one scoop) in 10–12 oz water · Designs for Health",
      "notes": "Vendor: Designs for Health. Lemon-orange powder, 240 g tub. Per serving (8 g): vitamin C 1,734 mg, sodium 110 mg, potassium 170 mg, magnesium 80 mg. Late morning, at least 4 hours after Armour Thyroid (the magnesium can reduce thyroid absorption).",
+     "active": true
+    },
+    {
+     "name": "DHEA Sulfate",
+     "dosage": "25 mg",
+     "notes": "1 cap. Mon / Wed / Fri AM only (3×/week), with your morning items.",
      "active": true
     }
    ],
@@ -573,12 +567,6 @@
      "name": "Creatine (Thorne)",
      "dosage": "5 g",
      "notes": "1 scoop, anytime. Brand: Thorne Creatine (450 g). Vendor: Thorne.",
-     "active": true
-    },
-    {
-     "name": "DHEA Sulfate",
-     "dosage": "25 mg",
-     "notes": "1 cap",
      "active": true
     },
     {
@@ -732,15 +720,15 @@
      "active": true
     },
     {
-     "name": "DHEA Sulfate",
-     "dosage": "25 mg",
-     "notes": "1 cap",
-     "active": true
-    },
-    {
      "name": "Electrolyte Synergy",
      "dosage": "1 serving (8 g, approx. one scoop) in 10–12 oz water · Designs for Health",
      "notes": "Vendor: Designs for Health. Lemon-orange powder, 240 g tub. Per serving (8 g): vitamin C 1,734 mg, sodium 110 mg, potassium 170 mg, magnesium 80 mg. Late morning, at least 4 hours after Armour Thyroid (the magnesium can reduce thyroid absorption).",
+     "active": true
+    },
+    {
+     "name": "DHEA Sulfate",
+     "dosage": "25 mg",
+     "notes": "1 cap. Mon / Wed / Fri AM only (3×/week), with your morning items.",
      "active": true
     }
    ],
@@ -846,12 +834,6 @@
      "active": true
     },
     {
-     "name": "DHEA Sulfate",
-     "dosage": "25 mg",
-     "notes": "1 cap",
-     "active": true
-    },
-    {
      "name": "Electrolyte Synergy",
      "dosage": "1 serving (8 g, approx. one scoop) in 10–12 oz water · Designs for Health",
      "notes": "Vendor: Designs for Health. Lemon-orange powder, 240 g tub. Per serving (8 g): vitamin C 1,734 mg, sodium 110 mg, potassium 170 mg, magnesium 80 mg. Late morning, at least 4 hours after Armour Thyroid (the magnesium can reduce thyroid absorption).",
@@ -945,12 +927,6 @@
      "name": "Creatine (Thorne)",
      "dosage": "5 g",
      "notes": "1 scoop, anytime. Brand: Thorne Creatine (450 g). Vendor: Thorne.",
-     "active": true
-    },
-    {
-     "name": "DHEA Sulfate",
-     "dosage": "25 mg",
-     "notes": "1 cap",
      "active": true
     },
     {
@@ -1211,7 +1187,7 @@
   "dhea": {
    "id": "dhea",
    "name": "DHEA Sulfate",
-   "description": "Adrenal-derived hormone precursor supporting hormonal balance.",
+   "description": "Adrenal-derived hormone precursor supporting hormonal balance. Your dose: 25 mg (1 cap), Monday, Wednesday and Friday mornings only (3×/week), instead of daily.",
    "benefits": [
     "Hormone precursor support",
     "Energy and mood"

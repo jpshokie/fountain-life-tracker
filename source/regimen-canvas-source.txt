@@ -69,7 +69,6 @@ const DAILY_MORNING_ORALS: Item[] = [
   { name: "Homocysteine Supreme", dosage: "2 caps", notes: "With food — methylated B vitamins", active: true },
   { name: "O.N.E. Multivitamin", dosage: "1 cap", notes: "With food", active: true },
   { name: "Creatine (Thorne)", dosage: "5 g", notes: "1 scoop, anytime. Brand: Thorne Creatine (450 g). Vendor: Thorne.", active: true },
-  { name: "DHEA Sulfate", dosage: "25 mg", notes: "1 cap", active: true },
   { name: "Electrolyte Synergy", dosage: "1 serving (8 g, approx. one scoop) in 10–12 oz water · Designs for Health", notes: "Vendor: Designs for Health. Lemon-orange powder, 240 g tub. Per serving (8 g): vitamin C 1,734 mg, sodium 110 mg, potassium 170 mg, magnesium 80 mg. Late morning, at least 4 hours after Armour Thyroid (the magnesium can reduce thyroid absorption).", active: true },
 ];
 
@@ -171,9 +170,17 @@ const MIC_B12: Item = {
   active: true,
 };
 
+// DHEA Sulfate: Mon / Wed / Fri mornings only (3x/week), instead of daily.
+const DHEA_MWF: Item = {
+  name: "DHEA Sulfate",
+  dosage: "25 mg",
+  notes: "1 cap. Mon / Wed / Fri AM only (3×/week), with your morning items.",
+  active: true,
+};
+
 const WEEKLY_SCHEDULE: Record<Weekday, { morning: Item[]; evening: Item[] }> = {
   Monday: {
-    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, TESTOSTERONE, HCG, MIC_B12, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, TESTOSTERONE, HCG, MIC_B12, ...DAILY_MORNING_ORALS, DHEA_MWF],
     evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, TB500, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Tuesday: {
@@ -181,7 +188,7 @@ const WEEKLY_SCHEDULE: Record<Weekday, { morning: Item[]; evening: Item[] }> = {
     evening: [...WEEKDAY_EVENING_INJECTABLES, CAGRILINTIDE, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Wednesday: {
-    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS, DHEA_MWF],
     evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Thursday: {
@@ -189,7 +196,7 @@ const WEEKLY_SCHEDULE: Record<Weekday, { morning: Item[]; evening: Item[] }> = {
     evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, RETATRUTIDE_THU, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Friday: {
-    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS, DHEA_MWF],
     evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Saturday: {
@@ -398,7 +405,7 @@ const COMPOUNDS: Record<string, Compound> = {
   dhea: {
     id: "dhea",
     name: "DHEA Sulfate",
-    description: "Adrenal-derived hormone precursor supporting hormonal balance.",
+    description: "Adrenal-derived hormone precursor supporting hormonal balance. Your dose: 25 mg (1 cap), Monday, Wednesday and Friday mornings only (3×/week), instead of daily.",
     benefits: ["Hormone precursor support", "Energy and mood"],
     mechanism: "Serves as a precursor for both androgens and estrogens in target tissues.",
   },
