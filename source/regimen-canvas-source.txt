@@ -66,7 +66,6 @@ const DAILY_MORNING_ORALS: Item[] = [
   { name: "Finasteride", dosage: "5 mg", notes: "1 cap, prostate health", active: true },
   { name: "Hormone Advantage", dosage: "2 caps", notes: "With food — estrogen metabolism", active: true },
   { name: "ProOmega 2000", dosage: "2 caps", notes: "With food — omega-3", active: true },
-  { name: "Homocysteine Supreme", dosage: "2 caps", notes: "With food — methylated B vitamins", active: true },
   { name: "O.N.E. Multivitamin", dosage: "1 cap", notes: "With food", active: true },
   { name: "Creatine (Thorne)", dosage: "5 g", notes: "1 scoop, anytime. Brand: Thorne Creatine (450 g). Vendor: Thorne.", active: true },
   { name: "Electrolyte Synergy", dosage: "1 serving (8 g, approx. one scoop) in 10–12 oz water · Designs for Health", notes: "Vendor: Designs for Health. Lemon-orange powder, 240 g tub. Per serving (8 g): vitamin C 1,734 mg, sodium 110 mg, potassium 170 mg, magnesium 80 mg. Late morning, at least 4 hours after Armour Thyroid (the magnesium can reduce thyroid absorption).", active: true },
@@ -178,33 +177,44 @@ const DHEA_MWF: Item = {
   active: true,
 };
 
+// Homocysteine Supreme: Tue, Wed, Fri, Sat, Sun mornings only (5x/week); skip Mon & Thu MIC + B12 shot days.
+const HOMOCYSTEINE: Item = {
+  name: "Homocysteine Supreme",
+  dosage: "2 caps",
+  notes: "With food — methylated B vitamins. Tue, Wed, Fri, Sat, Sun AM only (5×/week); skip Mon & Thu MIC + B12 shot days.",
+  active: true,
+};
+const MORNING_ORALS_BEFORE_HOMO: Item[] = DAILY_MORNING_ORALS.slice(0, DAILY_MORNING_ORALS.findIndex((i) => i.name === "ProOmega 2000") + 1);
+const MORNING_ORALS_AFTER_HOMO: Item[] = DAILY_MORNING_ORALS.slice(DAILY_MORNING_ORALS.findIndex((i) => i.name === "ProOmega 2000") + 1);
+const MORNING_ORALS_WITH_HOMO: Item[] = [...MORNING_ORALS_BEFORE_HOMO, HOMOCYSTEINE, ...MORNING_ORALS_AFTER_HOMO];
+
 const WEEKLY_SCHEDULE: Record<Weekday, { morning: Item[]; evening: Item[] }> = {
   Monday: {
-    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, TESTOSTERONE, HCG, MIC_B12, ...DAILY_MORNING_ORALS, DHEA_MWF],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, TESTOSTERONE, HCG, MIC_B12, ...DAILY_MORNING_ORALS, DHEA_MWF], // Monday: no Homocysteine Supreme (MIC + B12 shot day)
     evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, TB500, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Tuesday: {
-    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, ...MORNING_ORALS_WITH_HOMO],
     evening: [...WEEKDAY_EVENING_INJECTABLES, CAGRILINTIDE, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Wednesday: {
-    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS, DHEA_MWF],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, ...MORNING_ORALS_WITH_HOMO, DHEA_MWF],
     evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Thursday: {
-    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, TESTOSTERONE, HCG, MIC_B12, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, TESTOSTERONE, HCG, MIC_B12, ...DAILY_MORNING_ORALS], // Thursday: no Homocysteine Supreme (MIC + B12 shot day)
     evening: [...WEEKDAY_EVENING_INJECTABLES, CJC, RETATRUTIDE_THU, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Friday: {
-    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, ...DAILY_MORNING_ORALS, DHEA_MWF],
+    morning: [ARMOUR_THYROID, ...WEEKDAY_MORNING_INJECTABLES, NAD, ...MORNING_ORALS_WITH_HOMO, DHEA_MWF],
     evening: [...WEEKDAY_EVENING_INJECTABLES, GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Saturday: {
-    morning: [ARMOUR_THYROID, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...MORNING_ORALS_WITH_HOMO],
     evening: [GHK_CU, ...DAILY_EVENING_ORALS],
   },
   Sunday: {
-    morning: [ARMOUR_THYROID, ...DAILY_MORNING_ORALS],
+    morning: [ARMOUR_THYROID, ...MORNING_ORALS_WITH_HOMO],
     evening: [TIRZEPATIDE, RETATRUTIDE_SUN, GHK_CU, ...DAILY_EVENING_ORALS],
   },
 };
@@ -383,7 +393,7 @@ const COMPOUNDS: Record<string, Compound> = {
   "homocysteine-supreme": {
     id: "homocysteine-supreme",
     name: "Homocysteine Supreme",
-    description: "Methylated B-vitamin complex targeting healthy homocysteine levels.",
+    description: "Methylated B-vitamin complex targeting healthy homocysteine levels. Your dose: 2 caps, Tuesday, Wednesday, Friday, Saturday and Sunday mornings only (5×/week); skip Monday and Thursday, the MIC + B12 shot days.",
     benefits: ["Supports methylation", "Cardiovascular health", "Cognitive support"],
     mechanism: "Delivers active forms of B6, B12, and folate that drive homocysteine remethylation.",
   },

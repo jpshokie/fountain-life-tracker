@@ -102,12 +102,6 @@
      "active": true
     },
     {
-     "name": "Homocysteine Supreme",
-     "dosage": "2 caps",
-     "notes": "With food — methylated B vitamins",
-     "active": true
-    },
-    {
      "name": "O.N.E. Multivitamin",
      "dosage": "1 cap",
      "notes": "With food",
@@ -254,7 +248,7 @@
     {
      "name": "Homocysteine Supreme",
      "dosage": "2 caps",
-     "notes": "With food — methylated B vitamins",
+     "notes": "With food — methylated B vitamins. Tue, Wed, Fri, Sat, Sun AM only (5×/week); skip Mon & Thu MIC + B12 shot days.",
      "active": true
     },
     {
@@ -398,7 +392,7 @@
     {
      "name": "Homocysteine Supreme",
      "dosage": "2 caps",
-     "notes": "With food — methylated B vitamins",
+     "notes": "With food — methylated B vitamins. Tue, Wed, Fri, Sat, Sun AM only (5×/week); skip Mon & Thu MIC + B12 shot days.",
      "active": true
     },
     {
@@ -552,12 +546,6 @@
      "active": true
     },
     {
-     "name": "Homocysteine Supreme",
-     "dosage": "2 caps",
-     "notes": "With food — methylated B vitamins",
-     "active": true
-    },
-    {
      "name": "O.N.E. Multivitamin",
      "dosage": "1 cap",
      "notes": "With food",
@@ -704,7 +692,7 @@
     {
      "name": "Homocysteine Supreme",
      "dosage": "2 caps",
-     "notes": "With food — methylated B vitamins",
+     "notes": "With food — methylated B vitamins. Tue, Wed, Fri, Sat, Sun AM only (5×/week); skip Mon & Thu MIC + B12 shot days.",
      "active": true
     },
     {
@@ -818,7 +806,7 @@
     {
      "name": "Homocysteine Supreme",
      "dosage": "2 caps",
-     "notes": "With food — methylated B vitamins",
+     "notes": "With food — methylated B vitamins. Tue, Wed, Fri, Sat, Sun AM only (5×/week); skip Mon & Thu MIC + B12 shot days.",
      "active": true
     },
     {
@@ -914,7 +902,7 @@
     {
      "name": "Homocysteine Supreme",
      "dosage": "2 caps",
-     "notes": "With food — methylated B vitamins",
+     "notes": "With food — methylated B vitamins. Tue, Wed, Fri, Sat, Sun AM only (5×/week); skip Mon & Thu MIC + B12 shot days.",
      "active": true
     },
     {
@@ -1154,7 +1142,7 @@
   "homocysteine-supreme": {
    "id": "homocysteine-supreme",
    "name": "Homocysteine Supreme",
-   "description": "Methylated B-vitamin complex targeting healthy homocysteine levels.",
+   "description": "Methylated B-vitamin complex targeting healthy homocysteine levels. Your dose: 2 caps, Tuesday, Wednesday, Friday, Saturday and Sunday mornings only (5×/week); skip Monday and Thursday, the MIC + B12 shot days.",
    "benefits": [
     "Supports methylation",
     "Cardiovascular health",
